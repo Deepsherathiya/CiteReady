@@ -12,7 +12,7 @@ from fastapi.testclient import TestClient
 from api.index import app
 from core.report_docx import build_docx, clean, filename
 
-EXAMPLES = Path(__file__).parent.parent / "examples"
+EXAMPLES = Path(__file__).parent.parent / "public" / "examples"
 client = TestClient(app)
 
 

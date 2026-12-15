@@ -1,0 +1,825 @@
+{
+ "meta": {
+  "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+  "final_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+  "query": "how does the browser decide if a cached response is still fresh",
+  "title": "HTTP caching - HTTP | MDN",
+  "lang": "en-US",
+  "fetched_at": "2026-12-15T16:30:44+00:00",
+  "word_count": 5205,
+  "main_source": "trafilatura",
+  "warnings": [],
+  "models": {
+   "llm": "gemini-3.1-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.33,
+   "extract": 0.3,
+   "embed": 3.36,
+   "llm": 23.39,
+   "total": 27.38
+  }
+ },
+ "score": {
+  "total": 72,
+  "max_available": 100.0,
+  "partial": false,
+  "components": {
+   "relevance": 25,
+   "structure": 15,
+   "evidence": 19,
+   "credibility": 5,
+   "coverage": 8
+  },
+  "breakdown": {
+   "relevance": {
+    "points": 25,
+    "max": 25,
+    "max_available": 25.0,
+    "items": [
+     {
+      "label": "Best passage match strength",
+      "points": 9.72,
+      "max": 10.0,
+      "detail": "top cosine 0.794 (0 pts at ≤0.6, full at ≥0.8)"
+     },
+     {
+      "label": "Passages that strongly match",
+      "points": 5.0,
+      "max": 5.0,
+      "detail": "8 passages at ≥0.72 cosine"
+     },
+     {
+      "label": "Answers the query directly",
+      "points": 10.0,
+      "max": 10.0,
+      "detail": "a passage answers the query on its own"
+     }
+    ]
+   },
+   "structure": {
+    "points": 15,
+    "max": 25,
+    "max_available": 25.0,
+    "items": [
+     {
+      "label": "Heading hierarchy",
+      "points": 5.0,
+      "max": 5.0,
+      "detail": "32 headings, no skips"
+     },
+     {
+      "label": "Question-style headings",
+      "points": 0.0,
+      "max": 6.0,
+      "detail": "0 question headings (2 pts each, max 3)"
+     },
+     {
+      "label": "FAQ section or schema",
+      "points": 0.0,
+      "max": 4.0,
+      "detail": "No FAQ section or FAQPage schema"
+     },
+     {
+      "label": "Passages of quotable length",
+      "points": 6.0,
+      "max": 6.0,
+      "detail": "34 of 34 passages are 40–300 words"
+     },
+     {
+      "label": "Single H1",
+      "points": 4.0,
+      "max": 4.0,
+      "detail": "1 found"
+     }
+    ]
+   },
+   "evidence": {
+    "points": 19,
+    "max": 20,
+    "max_available": 20.0,
+    "items": [
+     {
+      "label": "Specific figures in passages",
+      "points": 10.0,
+      "max": 10.0,
+      "detail": "62% of passages contain a figure (full points at 50%)"
+     },
+     {
+      "label": "Links to outside sources",
+      "points": 5.0,
+      "max": 5.0,
+      "detail": "8 outbound links in the main content"
+     },
+     {
+      "label": "Few vague claims",
+      "points": 4.0,
+      "max": 5.0,
+      "detail": "1 verified vague claim (−1 pt each)"
+     }
+    ]
+   },
+   "credibility": {
+    "points": 5,
+    "max": 15,
+    "max_available": 15.0,
+    "items": [
+     {
+      "label": "Author",
+      "points": 0.0,
+      "max": 4.0,
+      "detail": "No author found"
+     },
+     {
+      "label": "Published or updated date",
+      "points": 2.0,
+      "max": 4.0,
+      "detail": "published 2026-08-14 guessed from page text; not in markup"
+     },
+     {
+      "label": "Structured data",
+      "points": 0.0,
+      "max": 4.0,
+      "detail": "No JSON-LD found"
+     },
+     {
+      "label": "Title",
+      "points": 1.5,
+      "max": 1.5,
+      "detail": "25 characters"
+     },
+     {
+      "label": "Meta description",
+      "points": 1.5,
+      "max": 1.5,
+      "detail": "114 characters"
+     }
+    ]
+   },
+   "coverage": {
+    "points": 8,
+    "max": 15,
+    "max_available": 15.0,
+    "items": [
+     {
+      "label": "Covers the expected subtopics",
+      "points": 4.0,
+      "max": 10.0,
+      "detail": "3 missing subtopics (−2 pts each)"
+     },
+     {
+      "label": "Uses the searcher's words",
+      "points": 3.83,
+      "max": 5.0,
+      "detail": "query terms found: 83% on the page, 67% in the top passage"
+     }
+    ]
+   }
+  },
+  "calibrated": false
+ },
+ "rules": [
+  {
+   "id": "title",
+   "label": "Title present, 10–60 characters",
+   "status": "pass",
+   "detail": "25 characters",
+   "value": 25
+  },
+  {
+   "id": "meta_description",
+   "label": "Meta description, 50–160 characters",
+   "status": "pass",
+   "detail": "114 characters",
+   "value": 114
+  },
+  {
+   "id": "single_h1",
+   "label": "Exactly one H1",
+   "status": "pass",
+   "detail": "1 found",
+   "value": 1
+  },
+  {
+   "id": "heading_hierarchy",
+   "label": "Heading hierarchy has no skipped levels",
+   "status": "pass",
+   "detail": "32 headings, no skips",
+   "value": 0
+  },
+  {
+   "id": "question_headings",
+   "label": "At least one H2/H3 phrased as a question",
+   "status": "warn",
+   "detail": "No question-style H2/H3: answer engines match questions to headings",
+   "value": 0
+  },
+  {
+   "id": "faq",
+   "label": "FAQ section or FAQPage schema",
+   "status": "warn",
+   "detail": "No FAQ section or FAQPage schema",
+   "value": 0
+  },
+  {
+   "id": "structured_data",
+   "label": "Structured data (JSON-LD)",
+   "status": "fail",
+   "detail": "No JSON-LD found",
+   "value": 0
+  },
+  {
+   "id": "author",
+   "label": "Author signal",
+   "status": "fail",
+   "detail": "No author found",
+   "value": null
+  },
+  {
+   "id": "date",
+   "label": "Published or updated date",
+   "status": "warn",
+   "detail": "published 2026-08-14 guessed from page text; not in markup",
+   "value": "heuristic"
+  },
+  {
+   "id": "specificity",
+   "label": "Specific numbers and stats in passages",
+   "status": "pass",
+   "detail": "21 of 34 passages (62%) contain a figure",
+   "value": 0.618
+  },
+  {
+   "id": "outbound_citations",
+   "label": "Cites outside sources",
+   "status": "pass",
+   "detail": "8 outbound links in the main content",
+   "value": 8
+  },
+  {
+   "id": "content_depth",
+   "label": "Content depth",
+   "status": "pass",
+   "detail": "5205 words: long",
+   "value": 5205
+  }
+ ],
+ "chunks": [
+  {
+   "id": 0,
+   "heading_path": [
+    "HTTP caching"
+   ],
+   "heading_level": 1,
+   "heading_is_question": false,
+   "word_count": 131,
+   "has_numbers": false,
+   "has_list": false,
+   "relevance": 0.7043,
+   "rank": 11,
+   "text": "The HTTP cache stores a response associated with a request and reuses the stored response for subsequent requests.\n\nThere are several advantages to reusability. First, since there is no need to deliver the request to the origin server, then the closer the client and cache are, the faster the response will be. The most typical example is when the browser itself stores a cache for browser requests.\n\nAlso, when a response is reusable, the origin server does not need to process the request — so it does not need to parse and route the request, restore the session based on the cookie, query the DB for results, or render the template engine. That reduces the load on the server.\n\nProper operation of the cache is critical to the health of the system."
+  },
+  {
+   "id": 1,
+   "heading_path": [
+    "Types of caches"
+   ],
+   "heading_level": 2,
+   "heading_is_question": false,
+   "word_count": 146,
+   "has_numbers": false,
+   "has_list": false,
+   "relevance": 0.6821,
+   "rank": 21,
+   "text": "In the HTTP Caching spec, there are two main types of caches: private caches and shared caches.\nPrivate caches\n\nA private cache is a cache tied to a specific client — typically a browser cache. Since the stored response is not shared with other clients, a private cache can store a personalized response for that user.\n\nOn the other hand, if personalized contents are stored in a cache other than a private cache, then other users may be able to retrieve those contents — which may cause unintentional information leakage.\n\nIf a response contains personalized content and you want to store the response only in the private cache, you must specify a private directive.\n\n\nCache-Control: private\n\nPersonalized contents are usually controlled by cookies, but the presence of a cookie does not always indicate that it is private, and thus a cookie alone does not make the response private."
+  },
+  {
+   "id": 2,
+   "heading_path": [
+    "Types of caches",
+    "Shared cache"
+   ],
+   "heading_level": 3,
+   "heading_is_question": false,
+   "word_count": 300,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.6839,
+   "rank": 20,
+   "text": "The shared cache is located between the client and the server and can store responses that can be shared among users. And shared caches can be further sub-classified into proxy caches and managed caches.\nProxy caches\n\nIn addition to the function of access control, some proxies implement caching to reduce traffic out of the network. This is usually not managed by the service developer, so it must be controlled by appropriate HTTP headers and so on. However, in the past, outdated proxy-cache implementations — such as implementations that do not properly understand the HTTP Caching standard — have often caused problems for developers.\n\nKitchen-sink headers like the following are used to try to work around \"old and not updated proxy cache\" implementations that do not understand current HTTP Caching spec directives like no-store.\n\n\nCache-Control: no-store, no-cache, max-age=0, must-revalidate, proxy-revalidate\n\nHowever, in recent years, as HTTPS has become more common and client/server communication has become encrypted, proxy caches in the path can only tunnel a response and can't behave as a cache, in many cases. So in that scenario, there is no need to worry about outdated proxy cache implementations that cannot even see the response.\n\nOn the other hand, if a TLS bridge proxy decrypts all communications in a person-in-the-middle manner by installing a certificate from a CA (certificate authority) managed by the organization on the PC, and performs access control, etc. — it is possible to see the contents of the response and cache it. However, since CT (certificate transparency) has become widespread in recent years, and some browsers only allow certificates issued with an SCT (signed certificate timestamp), this method requires the application of an enterprise policy. In such a controlled environment, there is no need to worry about the proxy cache being \"out of date and not updated\"."
+  },
+  {
+   "id": 3,
+   "heading_path": [
+    "Types of caches",
+    "Shared cache"
+   ],
+   "heading_level": 3,
+   "heading_is_question": false,
+   "word_count": 287,
+   "has_numbers": false,
+   "has_list": false,
+   "relevance": 0.6592,
+   "rank": 30,
+   "text": "Managed caches\n\nManaged caches are explicitly deployed by service developers to offload the origin server and to deliver content efficiently. Examples include reverse proxies, CDNs, and service workers in combination with the Cache API.\n\nThe characteristics of managed caches vary depending on the product deployed. In most cases, you can control the cache's behavior through the Cache-Control header and your own configuration files or dashboards.\n\nFor example, the HTTP Caching specification essentially does not define a way to explicitly delete a cache — but with a managed cache, the stored response can be deleted at any time through dashboard operations, API calls, restarts, and so on. That allows for a more proactive caching strategy.\n\nIt is also possible to ignore the standard HTTP Caching spec protocols in favor of explicit manipulation. For example, the following can be specified to opt-out of a private cache or proxy cache, while using your own strategy to cache only in a managed cache.\n\n\nCache-Control: no-store\n\nFor example, Varnish Cache uses VCL (Varnish Configuration Language, a type of DSL) logic to handle cache storage, while service workers in combination with the Cache API allow you to create that logic in JavaScript.\n\nThat means if a managed cache intentionally ignores a no-store directive, there is no need to perceive it as being \"non-compliant\" with the standard. What you should do is, avoid using kitchen-sink headers, but carefully read the documentation of whatever managed-cache mechanism you're using, and ensure you're controlling the cache properly in the ways provided by the mechanism you've chosen to use.\n\nNote that some CDNs provide their own headers that are effective only for that CDN (for example, Surrogate-Control). Currently, work is underway to define a CDN-Cache-Control header to standardize those."
+  },
+  {
+   "id": 4,
+   "heading_path": [
+    "Heuristic caching"
+   ],
+   "heading_level": 2,
+   "heading_is_question": false,
+   "word_count": 166,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.7432,
+   "rank": 4,
+   "text": "HTTP is designed to cache as much as possible, so even if no Cache-Control is given, responses will get stored and reused if certain conditions are met. This is called heuristic caching.\n\nFor example, take the following response. This response was last updated 1 year ago.\n\n\nHTTP/1.1 200 OK\nContent-Type: text/html\nContent-Length: 1024\nDate: Tue, 22 Feb 2022 22:22:22 GMT\nLast-Modified: Tue, 22 Feb 2021 22:22:22 GMT\n<!doctype html>\n…\n\nIt is heuristically known that content which has not been updated for a full year will not be updated for some time after that. Therefore, the client stores this response (despite the lack of max-age) and reuses it for a while. How long to reuse is up to the implementation, but the specification recommends about 10% (in this case 0.1 year) of the time after storing.\n\nHeuristic caching is a workaround that came before Cache-Control support became widely adopted, and basically all responses should explicitly specify a Cache-Control header."
+  },
+  {
+   "id": 5,
+   "heading_path": [
+    "Fresh and stale based on age"
+   ],
+   "heading_level": 2,
+   "heading_is_question": false,
+   "word_count": 287,
+   "has_numbers": true,
+   "has_list": true,
+   "relevance": 0.7944,
+   "rank": 1,
+   "text": "Stored HTTP responses have two states: fresh and stale. The fresh state usually indicates that the response is still valid and can be reused, while the stale state means that the cached response has already expired.\n\nThe criterion for determining when a response is fresh and when it is stale is age. In HTTP, age is the time elapsed since the response was generated. This is similar to the TTL in other caching mechanisms.\n\nTake the following example response (604800 seconds is one week):\n\n\nHTTP/1.1 200 OK\nContent-Type: text/html\nContent-Length: 1024\nDate: Tue, 22 Feb 2022 22:22:22 GMT\nCache-Control: max-age=604800\n<!doctype html>\n…\n\nThe cache that stored the example response calculates the time elapsed since the response was generated and uses the result as the response's age.\n\nFor the example response, the meaning of max-age is the following:\nIf the age of the response is less than one week, the response is fresh.\nIf the age of the response is more than one week, the response is stale.\n\nAs long as the stored response remains fresh, it will be used to fulfill client requests.\n\nWhen a response is stored in a shared cache, it is possible to tell the client the age of the response. Continuing with the example, if the shared cache stored the response for one day, the shared cache would send the following response to subsequent client requests.\n\n\nHTTP/1.1 200 OK\nContent-Type: text/html\nContent-Length: 1024\nDate: Tue, 22 Feb 2022 22:22:22 GMT\nCache-Control: max-age=604800\nAge: 86400\n<!doctype html>\n…\n\nThe client which receives that response will find it to be fresh for the remaining 518400 seconds, the difference between the response's max-age and Age."
+  },
+  {
+   "id": 6,
+   "heading_path": [
+    "Expires or max-age"
+   ],
+   "heading_level": 2,
+   "heading_is_question": false,
+   "word_count": 113,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.7378,
+   "rank": 5,
+   "text": "In HTTP/1.0, freshness used to be specified by the Expires header.\n\nThe Expires header specifies the lifetime of the cache using an explicit time rather than by specifying an elapsed time.\n\n\nExpires: Tue, 28 Feb 2022 22:22:22 GMT\n\nHowever, the time format is difficult to parse, many implementation bugs were found, and it is possible to induce problems by intentionally shifting the system clock; therefore, max-age — for specifying an elapsed time — was adopted for Cache-Control in HTTP/1.1.\n\nIf both Expires and Cache-Control: max-age are available, max-age is defined to be preferred. So it is not necessary to provide Expires now that HTTP/1.1 is widely used."
+  },
+  {
+   "id": 7,
+   "heading_path": [
+    "Vary"
+   ],
+   "heading_level": 2,
+   "heading_is_question": false,
+   "word_count": 166,
+   "has_numbers": false,
+   "has_list": false,
+   "relevance": 0.6757,
+   "rank": 23,
+   "text": "The way that responses are distinguished from one another is essentially based on their URLs:\n\n URL Response body \n --- --- \n https://example.com/index.html <!doctype html>... \n https://example.com/style.css body { ... \n https://example.com/script.js function main () { ... \n\nBut the contents of responses are not always the same, even if they have the same URL. Especially when content negotiation is performed, the response from the server can depend on the values of the Accept, Accept-Language, and Accept-Encoding request headers.\n\nFor example, for English content returned with an Accept-Language: en header and cached, it is undesirable to then reuse that cached response for requests that have an Accept-Language: ja request header. In this case, you can cause the responses to be cached separately — based on language — by adding Accept-Language to the value of the Vary header.\n\n\nVary: Accept-Language\n\nThat causes the cache to be keyed based on a composite of the response URL and the Accept-Language request header — rather than being based just on the response URL."
+  },
+  {
+   "id": 8,
+   "heading_path": [
+    "Vary"
+   ],
+   "heading_level": 2,
+   "heading_is_question": false,
+   "word_count": 137,
+   "has_numbers": false,
+   "has_list": false,
+   "relevance": 0.6427,
+   "rank": 33,
+   "text": "URL Accept-Language Response body \n --- --- --- \n https://example.com/index.html ja-JP <!doctype html>... \n https://example.com/index.html en-US <!doctype html>... \n https://example.com/style.css ja-JP body { ... \n https://example.com/script.js ja-JP function main () { ... \n\nAlso, if you are providing content optimization (for example, for responsive design) based on the user agent, you may be tempted to include User-Agent in the value of the Vary header. However, the User-Agent request header generally has a very large number of variations, which drastically reduces the chance that the cache will be reused. So if possible, instead consider a way to vary behavior based on feature detection rather than based on the User-Agent request header.\n\nFor applications that employ cookies to prevent others from reusing cached personalized content, you should specify Cache-Control: private instead of specifying a cookie for Vary."
+  },
+  {
+   "id": 9,
+   "heading_path": [
+    "Validation"
+   ],
+   "heading_level": 2,
+   "heading_is_question": false,
+   "word_count": 47,
+   "has_numbers": false,
+   "has_list": false,
+   "relevance": 0.7635,
+   "rank": 2,
+   "text": "Stale responses are not immediately discarded. HTTP has a mechanism to transform a stale response into a fresh one by asking the origin server. This is called validation, or sometimes, revalidation.\n\nValidation is done by using a conditional request that includes an If-Modified-Since or If-None-Match request header."
+  },
+  {
+   "id": 10,
+   "heading_path": [
+    "Validation",
+    "If-Modified-Since"
+   ],
+   "heading_level": 3,
+   "heading_is_question": false,
+   "word_count": 283,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.7443,
+   "rank": 3,
+   "text": "The following response was generated at 22:22:22 and has a max-age of 1 hour, so you know that it is fresh until 23:22:22.\n\n\nHTTP/1.1 200 OK\nContent-Type: text/html\nContent-Length: 1024\nDate: Tue, 22 Feb 2022 22:22:22 GMT\nLast-Modified: Tue, 22 Feb 2022 22:00:00 GMT\nCache-Control: max-age=3600\n<!doctype html>\n…\n\nAt 23:22:22, the response becomes stale and the cache cannot be reused. So the request below shows a client sending a request with an If-Modified-Since request header, to ask the server if there have been any changes made since the specified time.\n\n\nGET /index.html HTTP/1.1\nHost: example.com\nAccept: text/html\nIf-Modified-Since: Tue, 22 Feb 2022 22:00:00 GMT\n\nThe server will respond with 304 Not Modified if the content has not changed since the specified time.\n\nSince this response only indicates \"no change\", there is no response body — there's just a status code — so the transfer size is extremely small.\n\n\nHTTP/1.1 304 Not Modified\nContent-Type: text/html\nDate: Tue, 22 Feb 2022 23:22:22 GMT\nLast-Modified: Tue, 22 Feb 2022 22:00:00 GMT\nCache-Control: max-age=3600\n\nUpon receiving that response, the client reverts the stored stale response back to being fresh and can reuse it during the remaining 1 hour.\n\nThe server can obtain the modification time from the operating-system file system, which is relatively easy to do for the case of serving static files. However, there are some problems; for example, the time format is complex and difficult to parse, and distributed servers have difficulty synchronizing file-update times.\n\nTo solve such problems, the ETag response header was standardized as an alternative."
+  },
+  {
+   "id": 11,
+   "heading_path": [
+    "Validation",
+    "ETag/If-None-Match"
+   ],
+   "heading_level": 3,
+   "heading_is_question": false,
+   "word_count": 190,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.7129,
+   "rank": 9,
+   "text": "The value of the ETag response header is an arbitrary value generated by the server. There are no restrictions on how the server must generate the value, so servers are free to set the value based on whatever means they choose — such as a hash of the body contents or a version number.\n\nAs an example, if a hash value is used for the ETag header and the hash value of the index.html resource is 33a64df5, the response will be as follows:\n\n\nHTTP/1.1 200 OK\nContent-Type: text/html\nContent-Length: 1024\nDate: Tue, 22 Feb 2022 22:22:22 GMT\nETag: \"33a64df5\"\nCache-Control: max-age=3600\n<!doctype html>\n…\n\nIf that response is stale, the client takes the value of the ETag response header for the cached response, and puts it into the If-None-Match request header, to ask the server if the resource has been modified:\n\n\nGET /index.html HTTP/1.1\nHost: example.com\nAccept: text/html\nIf-None-Match: \"33a64df5\"\n\nThe server will return 304 Not Modified if the value of the ETag header it determines for the requested resource is the same as the If-None-Match value in the request."
+  },
+  {
+   "id": 12,
+   "heading_path": [
+    "Validation",
+    "ETag/If-None-Match"
+   ],
+   "heading_level": 3,
+   "heading_is_question": false,
+   "word_count": 130,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.6969,
+   "rank": 13,
+   "text": "But if the server determines the requested resource should now have a different ETag value, the server will instead respond with a 200 OK and the latest version of the resource.\n\nNote:\nRFC9110 prefers that servers send both ETag and Last-Modified for a 200 response if possible.\nDuring cache revalidation, if both If-Modified-Since and If-None-Match are present, then If-None-Match takes precedence for the validator.\nIf you are only considering caching, you may think that Last-Modified is unnecessary.\nHowever, Last-Modified is not just useful for caching; it is a standard HTTP header that is also used by content-management (CMS) systems to display the last-modified time, by crawlers to adjust crawl frequency, and for other various purposes.\nSo considering the overall HTTP ecosystem, it is better to provide both ETag and Last-Modified."
+  },
+  {
+   "id": 13,
+   "heading_path": [
+    "Validation",
+    "Force Revalidation"
+   ],
+   "heading_level": 3,
+   "heading_is_question": false,
+   "word_count": 202,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.7222,
+   "rank": 8,
+   "text": "If you do not want a response to be reused, but instead want to always fetch the latest content from the server, you can use the no-cache directive to force validation.\n\nBy adding Cache-Control: no-cache to the response along with Last-Modified and ETag — as shown below — the client will receive a 200 OK response if the requested resource has been updated, or will otherwise receive a 304 Not Modified response if the requested resource has not been updated.\n\n\nHTTP/1.1 200 OK\nContent-Type: text/html\nContent-Length: 1024\nDate: Tue, 22 Feb 2022 22:22:22 GMT\nLast-Modified: Tue, 22 Feb 2022 22:00:00 GMT\nETag: \"deadbeef\"\nCache-Control: no-cache\n<!doctype html>\n…\n\nNote:\nThe no-cache directive (or equivalent, such as max-age=0, must-revalidate) does not guarantee revalidation for history navigations — such as those made using the Back button.\nIf the back/forward cache (bfcache) is used, the browser restores a snapshot of the page without revalidating.\nEven when bfcache is not used, the browser may still serve the cached response without revalidating.\nThis is allowed by the specification because history navigations are usually treated as restoring a snapshot of a historical session and not a new request for a previously visited page."
+  },
+  {
+   "id": 14,
+   "heading_path": [
+    "Validation",
+    "Force Revalidation"
+   ],
+   "heading_level": 3,
+   "heading_is_question": false,
+   "word_count": 127,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.6875,
+   "rank": 17,
+   "text": "It is often stated that the combination of max-age=0 and must-revalidate has the same meaning as no-cache.\n\n\nCache-Control: max-age=0, must-revalidate\n\nmax-age=0 means that the response is immediately stale, and must-revalidate means that it must not be reused without revalidation once it is stale — so, in combination, the semantics seem to be the same as no-cache.\n\nHowever, that usage of max-age=0 is a remnant of the fact that many implementations prior to HTTP/1.1 were unable to handle the no-cache directive — and so to deal with that limitation, max-age=0 was used as a workaround.\n\nBut now that HTTP/1.1-conformant servers are widely deployed, there's no reason to ever use that max-age=0 and must-revalidate combination — you should instead just use no-cache."
+  },
+  {
+   "id": 15,
+   "heading_path": [
+    "Don't cache"
+   ],
+   "heading_level": 2,
+   "heading_is_question": false,
+   "word_count": 101,
+   "has_numbers": false,
+   "has_list": true,
+   "relevance": 0.6635,
+   "rank": 29,
+   "text": "The no-cache directive does not prevent the storing of responses but instead prevents the reuse of responses without revalidation.\n\nIf you don't want a response stored in any cache, use no-store.\n\n\nCache-Control: no-store\n\nHowever, in general, a \"do not cache\" requirement in practice amounts to the following set of circumstances:\nDon't want the response stored by anyone other than the specific client, for privacy reasons.\nWant to provide up-to-date information always.\nDon't know what could happen in outdated implementations.\n\nUnder that set of circumstances, no-store is not always the most-appropriate directive.\n\nThe following sections look at the circumstances in more detail."
+  },
+  {
+   "id": 16,
+   "heading_path": [
+    "Don't cache",
+    "Do not share with others"
+   ],
+   "heading_level": 3,
+   "heading_is_question": false,
+   "word_count": 53,
+   "has_numbers": false,
+   "has_list": false,
+   "relevance": 0.6392,
+   "rank": 34,
+   "text": "It would be problematic if a response with personalized content is unexpectedly visible to other users of a cache.\n\nIn such a case, using the private directive will cause the personalized response to only be stored with the specific client and not be leaked to any other user of the cache.\n\n\nCache-Control: private"
+  },
+  {
+   "id": 17,
+   "heading_path": [
+    "Don't cache",
+    "Provide up-to-date content every time"
+   ],
+   "heading_level": 3,
+   "heading_is_question": false,
+   "word_count": 94,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.6928,
+   "rank": 16,
+   "text": "The no-store directive prevents a response from being stored, but does not delete any already-stored response for the same URL.\n\nIn other words, if there is an old response already stored for a particular URL, returning no-store will not prevent the old response from being reused.\n\nHowever, a no-cache directive will force the client to send a validation request before reusing any stored response.\n\n\nCache-Control: no-cache\n\nIf the server does not support conditional requests, you can force the client to access the server every time and always get the latest response with 200 OK."
+  },
+  {
+   "id": 18,
+   "heading_path": [
+    "Don't cache",
+    "Dealing with outdated implementations"
+   ],
+   "heading_level": 3,
+   "heading_is_question": false,
+   "word_count": 89,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.6573,
+   "rank": 31,
+   "text": "As a workaround for outdated implementations that ignore no-store, you may see kitchen-sink headers such as the following being used.\n\n\nCache-Control: no-store, no-cache, max-age=0, must-revalidate, proxy-revalidate\n\nIt is recommended to use no-cache as an alternative for dealing with such outdated implementations, and it is not a problem if no-cache is given from the beginning, since the server will always receive the request.\n\nIf it is the shared cache that you are concerned about, you can make sure to prevent unintended caching by also adding private:\n\n\nCache-Control: no-cache, private"
+  },
+  {
+   "id": 19,
+   "heading_path": [
+    "Don't cache",
+    "What's lost by no-store"
+   ],
+   "heading_level": 3,
+   "heading_is_question": false,
+   "word_count": 61,
+   "has_numbers": false,
+   "has_list": false,
+   "relevance": 0.6516,
+   "rank": 32,
+   "text": "You may think adding no-store would be the right way to opt-out of caching.\n\nHowever, it's not recommended to grant no-store liberally, because you lose many advantages that HTTP and browsers have, including the browser's back/forward cache.\n\nTherefore, to get the advantages of the full feature set of the web platform, prefer the use of no-cache in combination with private."
+  },
+  {
+   "id": 20,
+   "heading_path": [
+    "Reload and force reload"
+   ],
+   "heading_level": 2,
+   "heading_is_question": false,
+   "word_count": 196,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.7247,
+   "rank": 6,
+   "text": "Validation can be performed for requests as well as responses.\n\nThe reload and force reload actions are common examples of validation performed from the browser side.\nReload\n\nFor recovering from window corruption or updating to the latest version of the resource, browsers provide a reload function for users.\n\nA simplified view of the HTTP request sent during a browser reload looks as follows:\n\n\nGET / HTTP/1.1\nHost: example.com\nCache-Control: max-age=0\nIf-None-Match: \"deadbeef\"\nIf-Modified-Since: Tue, 22 Feb 2022 20:20:20 GMT\n\n(The requests from Chrome, Edge, and Firefox look very much like the above; the requests from Safari will look a bit different.)\n\nThe max-age=0 directive in the request specifies \"reuse of responses with an age of 0 or less\" — so, in effect, intermediately stored responses are not reused.\n\nAs a result, a request is validated by If-None-Match and If-Modified-Since.\n\nThat behavior is also defined in the Fetch standard and can be reproduced in JavaScript by calling fetch() with the cache mode set to no-cache (note that reload is not the right mode for this case):\n\n\n// Note: \"reload\" is not the right mode for a normal reload; \"no-cache\" is\nfetch(\"/\", { cache: \"no-cache\" });"
+  },
+  {
+   "id": 21,
+   "heading_path": [
+    "Reload and force reload",
+    "Force reload"
+   ],
+   "heading_level": 3,
+   "heading_is_question": false,
+   "word_count": 153,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.7233,
+   "rank": 7,
+   "text": "Browsers use max-age=0 during reloads for backward-compatibility reasons — because many outdated implementations prior to HTTP/1.1 did not understand no-cache. But no-cache is fine now in this use case, and force reload is an additional way to bypass cached responses.\n\nThe HTTP Request during a browser force reload looks as follows:\n\n\nGET / HTTP/1.1\nHost: example.com\nPragma: no-cache\nCache-Control: no-cache\n\n(The requests from Chrome, Edge, and Firefox look very much like the above; the requests from Safari will look a bit different.)\n\nSince that's not a conditional request with no-cache, you can be sure you'll get a 200 OK from the origin server.\n\nThat behavior is also defined in the Fetch standard and can be reproduced in JavaScript by calling fetch() with the cache mode set to reload (note that it's not force-reload):\n\n\n// Note: \"reload\" — rather than \"no-cache\" — is the right mode for a \"force reload\"\nfetch(\"/\", { cache: \"reload\" });"
+  },
+  {
+   "id": 22,
+   "heading_path": [
+    "Reload and force reload",
+    "Avoiding revalidation"
+   ],
+   "heading_level": 3,
+   "heading_is_question": false,
+   "word_count": 102,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.6671,
+   "rank": 28,
+   "text": "Content that never changes should be given a long max-age by using cache busting — that is, by including a version number, hash value, etc., in the request URL.\n\nHowever, when the user reloads, a revalidation request is sent even though the server knows that the content is immutable.\n\nTo prevent that, the immutable directive can be used to explicitly indicate that revalidation is not required because the content never changes.\n\n\nCache-Control: max-age=31536000, immutable\n\nThat prevents unnecessary revalidation during reloads.\n\nNote that, instead of implementing that directive, Chrome has changed its implementation so that revalidation is not performed during reloads for subresources."
+  },
+  {
+   "id": 23,
+   "heading_path": [
+    "Deleting stored responses"
+   ],
+   "heading_level": 2,
+   "heading_is_question": false,
+   "word_count": 213,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.7081,
+   "rank": 10,
+   "text": "There is no way to delete responses on an intermediate server that have been stored with a long max-age.\n\nImagine that the following response from https://example.com/ was stored.\n\n\nHTTP/1.1 200 OK\nContent-Type: text/html\nContent-Length: 1024\nCache-Control: max-age=31536000\n<!doctype html>\n…\n\nYou may want to overwrite that response once it expired on the server, but there is nothing the server can do once the response is stored — since no more requests reach the server due to caching.\n\nOne of the methods mentioned in the specification is to send a request for the same URL with an unsafe method such as POST, but for many clients that is difficult to do.\n\nThe Clear-Site-Data: cache header and directive value can be used to clear browser caches — but has no effect on intermediate caches.\nOtherwise responses will remain in the browser cache until max-age expires, unless the user manually performs a reload, force-reload, or clear-history action.\n\nCaching reduces access to the server, which means that the server loses control of that URL. If the server does not want to lose control of a URL — for example, in the case that a resource is frequently updated — you should add no-cache so that the server will always receive requests and send the intended responses."
+  },
+  {
+   "id": 24,
+   "heading_path": [
+    "Request collapse"
+   ],
+   "heading_level": 2,
+   "heading_is_question": false,
+   "word_count": 116,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.6705,
+   "rank": 26,
+   "text": "The shared cache is primarily located before the origin server and is intended to reduce traffic to the origin server.\n\nThus, if multiple identical requests arrive at a shared cache at the same time, the intermediate cache will forward a single request on behalf of itself to the origin, which can then reuse the result for all clients. This is called request collapse.\n\nRequest collapse occurs when requests are arriving at the same time, so even if max-age=0 or no-cache is given in the response, it will be reused.\n\nIf the response is personalized to a particular user and you do not want it to be shared in collapse, you should add the private directive:"
+  },
+  {
+   "id": 25,
+   "heading_path": [
+    "Common caching patterns"
+   ],
+   "heading_level": 2,
+   "heading_is_question": false,
+   "word_count": 41,
+   "has_numbers": false,
+   "has_list": false,
+   "relevance": 0.6675,
+   "rank": 27,
+   "text": "There are many directives in the Cache-Control spec, and it may be difficult to understand all of them. But most websites can be covered by a combination of a handful of patterns.\n\nThis section describes the common patterns in designing caches."
+  },
+  {
+   "id": 26,
+   "heading_path": [
+    "Common caching patterns",
+    "Default settings"
+   ],
+   "heading_level": 3,
+   "heading_is_question": false,
+   "word_count": 104,
+   "has_numbers": false,
+   "has_list": false,
+   "relevance": 0.687,
+   "rank": 18,
+   "text": "As mentioned above, the default behavior for caching (that is, for a response without Cache-Control) is not simply \"don't cache\" but implicit caching according to so-called \"heuristic caching\".\n\nTo avoid that heuristic caching, it's preferable to explicitly give all responses a default Cache-Control header.\n\nTo ensure that by default the latest versions of resources will always be transferred, it's common practice to make the default Cache-Control value include no-cache:\n\n\nCache-Control: no-cache\n\nIn addition, if the service implements cookies or other login methods, and the content is personalized for each user, private must be given too, to prevent sharing with other users:\n\n\nCache-Control: no-cache, private"
+  },
+  {
+   "id": 27,
+   "heading_path": [
+    "Common caching patterns",
+    "Cache Busting"
+   ],
+   "heading_level": 3,
+   "heading_is_question": false,
+   "word_count": 159,
+   "has_numbers": false,
+   "has_list": false,
+   "relevance": 0.6752,
+   "rank": 24,
+   "text": "The resources that work best with caching are static immutable files whose contents never change. And for resources that do change, it is a common best practice to change the URL each time the content changes, so that the URL unit can be cached for a longer period.\n\nAs an example, consider the following HTML:\n\n\n<script src=\"bundle.js\"></script>\n<link rel=\"stylesheet\" href=\"build.css\" />\n<body>\n hello\n</body>\n\nIn modern web development, JavaScript and CSS resources are frequently updated as development progresses. Also, if the versions of JavaScript and CSS resources that a client uses are out of sync, the display will break.\n\nSo the HTML above makes it difficult to cache bundle.js and build.css with max-age.\n\nTherefore, you can serve the JavaScript and CSS with URLs that include a changing part based on a version number or hash value. Some of the ways to do that are shown below.\n\n# version in filename\nbundle.v123.js"
+  },
+  {
+   "id": 28,
+   "heading_path": [
+    "version in query"
+   ],
+   "heading_level": 1,
+   "heading_is_question": false,
+   "word_count": 174,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.7005,
+   "rank": 12,
+   "text": "bundle.js?v=123\nhash in filename\n\nbundle.YsAIAAAA-QG4G6kCMAMBAAAAAAAoK.js\nhash in query\n\nbundle.js?v=YsAIAAAA-QG4G6kCMAMBAAAAAAAoK\n\nSince the cache distinguishes resources from one another based on their URLs, the cache will not be reused again if the URL changes when a resource is updated.\n\n\n<script src=\"bundle.v123.js\"></script>\n<link rel=\"stylesheet\" href=\"build.v123.css\" />\n<body>\n hello\n</body>\n\nWith that design, both JavaScript and CSS resources can be cached for a long time. So how long should max-age be set to? The QPACK specification provides an answer to that question.\n\nQPACK is a standard for compressing HTTP header fields, with tables of commonly-used field values defined.\n\nSome commonly-used cache-header values are shown below.\n\n36 cache-control max-age=0\n37 cache-control max-age=604800\n38 cache-control max-age=2592000\n39 cache-control no-cache\n40 cache-control no-store\n41 cache-control public, max-age=31536000\n\nIf you select one of those numbered options, you can compress values in 1 byte when transferred via HTTP3.\n\nNumbers 37, 38, and 41 are for periods of one week, one month, and one year."
+  },
+  {
+   "id": 29,
+   "heading_path": [
+    "version in query"
+   ],
+   "heading_level": 1,
+   "heading_is_question": false,
+   "word_count": 153,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.6769,
+   "rank": 22,
+   "text": "Because the cache removes old entries when new entries are saved, the probability that a stored response still exists after one week is not that high — even if max-age is set to 1 week. Therefore, in practice, it does not make much difference which one you choose.\n\nNote that number 41 has the longest max-age (1 year), but with public.\n\nThe public value has the effect of making the response storable even if the Authorization header is present.\n\nNote:\nThe public directive should only be used if there is a need to store the response when the Authorization header is set.\nIt is not required otherwise, because a response will be stored in the shared cache as long as max-age is given.\n\nSo if the response is personalized with basic authentication, the presence of public may cause problems. If you are concerned about that, you can choose the second-longest value, 38 (1 month)."
+  },
+  {
+   "id": 30,
+   "heading_path": [
+    "If you never personalize responses via Authorization"
+   ],
+   "heading_level": 1,
+   "heading_is_question": false,
+   "word_count": 54,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.6963,
+   "rank": 14,
+   "text": "Cache-Control: public, max-age=31536000\nIf you can't be certain\n\nCache-Control: max-age=2592000\n\nValidation\n\nDon't forget to set the Last-Modified and ETag headers, so that you don't have to re-transmit a resource when reloading. It's easy to generate those headers for pre-built static files.\n\nThe ETag value here may be a hash of the file."
+  },
+  {
+   "id": 31,
+   "heading_path": [
+    "response for bundle.v123.js"
+   ],
+   "heading_level": 1,
+   "heading_is_question": false,
+   "word_count": 150,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.6745,
+   "rank": 25,
+   "text": "Last-Modified: Tue, 22 Feb 2022 20:20:20 GMT\nETag: \"YsAIAAAA-QG4G6kCMAMBAAAAAAAoK\"\n\nIn addition, immutable can be added to prevent validation on reload.\n\nThe combined result is shown below.\n\n\nbundle.v123.js\n\nHTTP/1.1 200 OK\nContent-Type: text/javascript\nContent-Length: 1024\nCache-Control: public, max-age=31536000, immutable\nLast-Modified: Tue, 22 Feb 2022 20:20:20 GMT\nETag: \"YsAIAAAA-QG4G6kCMAMBAAAAAAAoK\"\n\nCache busting is a technique to make a response cacheable over a long period by changing the URL when the content changes. The technique can be applied to all subresources, such as images.\n\nNote:\nWhen evaluating the use of immutable and QPACK:\nIf you're concerned that immutable changes the predefined value provided by QPACK, consider that\nin this case, the immutable part can be encoded separately by splitting the Cache-Control value into two lines — though this is dependent on the encoding algorithm a particular QPACK implementation uses.\n\n\nCache-Control: public, max-age=31536000\nCache-Control: immutable"
+  },
+  {
+   "id": 32,
+   "heading_path": [
+    "bundle.v123.js",
+    "Main resources"
+   ],
+   "heading_level": 3,
+   "heading_is_question": false,
+   "word_count": 234,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.6932,
+   "rank": 15,
+   "text": "Unlike subresources, main resources cannot be cache busted because their URLs can't be decorated in the same way that subresource URLs can be.\n\nIf the following HTML itself is stored, the latest version cannot be displayed even if the content is updated on the server side.\n\n\n<script src=\"bundle.v123.js\"></script>\n<link rel=\"stylesheet\" href=\"build.v123.css\" />\n<body>\n hello\n</body>\n\nFor that case, no-cache would be appropriate — rather than no-store — since we don't want to store HTML, but instead just want it to always be up-to-date.\n\nFurthermore, adding Last-Modified and ETag will allow clients to send conditional requests, and a 304 Not Modified can be returned if there have been no updates to the HTML:\n\n\nHTTP/1.1 200 OK\nContent-Type: text/html\nContent-Length: 1024\nCache-Control: no-cache\nLast-Modified: Tue, 22 Feb 2022 20:20:20 GMT\nETag: \"AAPuIbAOdvAGEETbgAAAAAAABAAE\"\n\nThat setting is appropriate for non-personalized HTML, but for a response that gets personalized using cookies — for example, after a login — don't forget to also specify private:\n\n\nHTTP/1.1 200 OK\nContent-Type: text/html\nContent-Length: 1024\nCache-Control: no-cache, private\nLast-Modified: Tue, 22 Feb 2022 20:20:20 GMT\nETag: \"AAPuIbAOdvAGEETbgAAAAAAABAAE\"\nSet-Cookie: Host-SID=AHNtAyt3fvJrUL5g5tnGwER; Secure; Path=/; HttpOnly\n\nThe same can be used for favicon.ico, manifest.json, .well-known, and API endpoints whose URLs cannot be changed using cache busting.\n\nMost web content can be covered by a combination of the two patterns described above."
+  },
+  {
+   "id": 33,
+   "heading_path": [
+    "bundle.v123.js",
+    "More about managed caches"
+   ],
+   "heading_level": 3,
+   "heading_is_question": false,
+   "word_count": 155,
+   "has_numbers": false,
+   "has_list": false,
+   "relevance": 0.6856,
+   "rank": 19,
+   "text": "With the method described in previous sections, subresources can be cached for a long time by using cache busting, but main resources (which are usually HTML documents) can't be.\n\nCaching main resources is difficult because, using just standard directives from the HTTP Caching specification, there's no way to actively delete cache contents when content is updated on the server.\n\nHowever, it is possible by deploying a managed cache such as a CDN or service worker.\n\nFor example, a CDN that allows cache purging via an API or dashboard operation would allow for a more aggressive caching strategy by storing the main resource and explicitly purging the relevant cache only when an update occurs on the server.\n\nA service worker could do the same if it could delete the contents in the Cache API when an update occurs on the server.\n\nFor more information, see the documentation for your CDN, and consult the service worker documentation."
+  }
+ ],
+ "ranking_method": "dense",
+ "keyword_coverage": {
+  "terms": [
+   "browser",
+   "decid",
+   "cach",
+   "respons",
+   "still",
+   "fresh"
+  ],
+  "page": 0.833,
+  "top_passage": 0.667,
+  "missing_from_page": [
+   "decid"
+  ]
+ },
+ "analysis": {
+  "answers_query_directly": true,
+  "best_passage_chunk_id": 5,
+  "best_passage_reason": "The 'Fresh and stale based on age' section clearly explains that freshness is determined by comparing the response's age (time elapsed since generation) against the max-age directive.",
+  "missing_subtopics": [
+   "Cache-Control: no-cache",
+   "Cache-Control: must-revalidate",
+   "Browser-specific caching behavior"
+  ],
+  "vague_claims": [
+   {
+    "chunk_id": 4,
+    "text": "How long to reuse is up to the implementation, but the specification recommends about 10% (in this case 0.1 year) of the time after storing.",
+    "suggestion": "Browsers typically calculate the heuristic freshness lifetime as [10]% of the time elapsed between the 'Date' header and the 'Last-Modified' header."
+   }
+  ],
+  "suggested_faqs": [
+   {
+    "question": "What happens if both Expires and max-age are present?",
+    "answer": "If both headers are provided, the max-age directive is preferred over the Expires header. It is generally unnecessary to use Expires in modern HTTP/1.1 implementations."
+   },
+   {
+    "question": "Can a stale response be made fresh again?",
+    "answer": "Yes, a stale response can be refreshed through a process called validation. The client sends a conditional request using 'If-Modified-Since' or 'If-None-Match' headers to the server, which returns a 304 Not Modified status if the content remains valid."
+   },
+   {
+    "question": "How is the age of a cached response calculated?",
+    "answer": "The age is the time elapsed since the response was generated by the origin server. If a shared cache is involved, it may also include an 'Age' header to indicate how long the response has been stored."
+   }
+  ],
+  "intro_rewrite": "A browser determines if a cached response is fresh by comparing its current age—the time elapsed since the response was generated—against the 'max-age' directive provided in the 'Cache-Control' header. If the age is less than the 'max-age', the response is considered fresh and can be reused. If the age exceeds this limit, the response is stale and must be revalidated with the origin server before use."
+ },
+ "analysis_info": {
+  "first_try_valid": true,
+  "attempts": 1,
+  "partial": false,
+  "dropped_claims": 0,
+  "dropped_subtopics": [
+   "Vary header impact"
+  ],
+  "best_passage_fallback": false
+ },
+ "errors": [],
+ "example": {
+  "source_note": "MDN Web Docs content, CC BY-SA 2.5, by Mozilla Contributors."
+ }
+}

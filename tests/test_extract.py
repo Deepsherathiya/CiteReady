@@ -145,3 +145,5 @@ def test_markdown_to_text_removes_escapes():
 def test_markdown_to_text_leaves_no_space_before_punctuation():
     from core.extract import markdown_to_text
     assert markdown_to_text("two states: **fresh** and **stale**.") == "two states: fresh and stale."
+    assert markdown_to_text("falling back to `fetch()`.") == "falling back to fetch()."
+    assert markdown_to_text("| a | b |") == "a b"

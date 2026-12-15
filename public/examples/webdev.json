@@ -5,7 +5,7 @@
   "query": "what are the core web vitals metrics and their good thresholds",
   "title": "Web Vitals | Articles | web.dev",
   "lang": "en",
-  "fetched_at": "2026-12-15T14:57:31+00:00",
+  "fetched_at": "2026-12-15T16:30:57+00:00",
   "word_count": 1747,
   "main_source": "trafilatura",
   "warnings": [],
@@ -14,21 +14,21 @@
    "embedding": "gemini-embedding-001"
   },
   "timings": {
-   "fetch": 0.84,
-   "extract": 0.11,
-   "embed": 1.91,
-   "llm": 7.61,
-   "total": 10.47
+   "fetch": 0.96,
+   "extract": 0.1,
+   "embed": 2.11,
+   "llm": 9.76,
+   "total": 12.93
   }
  },
  "score": {
-  "total": 78,
+  "total": 79,
   "max_available": 100.0,
   "partial": false,
   "components": {
    "relevance": 23,
    "structure": 15,
-   "evidence": 13,
+   "evidence": 14,
    "credibility": 12,
    "coverage": 15
   },
@@ -40,7 +40,7 @@
     "items": [
      {
       "label": "Best passage match strength",
-      "points": 9.13,
+      "points": 9.17,
       "max": 10.0,
       "detail": "top cosine 0.783 (0 pts at ≤0.6, full at ≥0.8)"
      },
@@ -96,7 +96,7 @@
     ]
    },
    "evidence": {
-    "points": 13,
+    "points": 14,
     "max": 20,
     "max_available": 20.0,
     "items": [
@@ -114,9 +114,9 @@
      },
      {
       "label": "Few vague claims",
-      "points": 3.0,
+      "points": 4.0,
       "max": 5.0,
-      "detail": "2 verified vague claims (−1 pt each)"
+      "detail": "1 verified vague claim (−1 pt each)"
      }
     ]
    },
@@ -288,9 +288,9 @@
    "word_count": 109,
    "has_numbers": false,
    "has_list": false,
-   "relevance": 0.7156,
+   "relevance": 0.7131,
    "rank": 4,
-   "text": "Web Vitals is an initiative by Google to provide unified guidance for quality signals that are essential to delivering a great user experience on the web.\n\nGoogle has provided a number of tools over the years to measure and report on performance. Some developers are experts at using these tools, while others have found the abundance of both tools and metrics challenging to keep up with.\n\nSite owners shouldn't have to be performance experts to understand the quality of experience they are delivering to their users. The Web Vitals initiative aims to simplify the landscape, and help sites focus on the metrics that matter most, the Core Web Vitals ."
+   "text": "Web Vitals is an initiative by Google to provide unified guidance for quality signals that are essential to delivering a great user experience on the web.\n\nGoogle has provided a number of tools over the years to measure and report on performance. Some developers are experts at using these tools, while others have found the abundance of both tools and metrics challenging to keep up with.\n\nSite owners shouldn't have to be performance experts to understand the quality of experience they are delivering to their users. The Web Vitals initiative aims to simplify the landscape, and help sites focus on the metrics that matter most, the Core Web Vitals."
   },
   {
    "id": 2,
@@ -302,9 +302,9 @@
    "word_count": 233,
    "has_numbers": true,
    "has_list": true,
-   "relevance": 0.7827,
+   "relevance": 0.7834,
    "rank": 1,
-   "text": "Core Web Vitals are the subset of Web Vitals that apply to all web pages, should be measured by all site owners, and will be surfaced across all Google tools. Each of the Core Web Vitals represents a distinct facet of the user experience, is measurable in the field, and reflects the real-world experience of a critical user-centric outcome.\n\nThe metrics that make up Core Web Vitals will evolve over time. The current set focuses on three aspects of the user experience— loading , interactivity , and visual stability —and includes the following metrics (and their respective thresholds):\n Largest Contentful Paint (LCP) : measures loading performance. To provide a good user experience, LCP should occur within 2.5 seconds of when the page first starts loading.\n Interaction to Next Paint (INP) : measures interactivity . To provide a good user experience, pages should have a INP of 200 milliseconds or less.\n Cumulative Layout Shift (CLS) : measures visual stability . To provide a good user experience, pages should maintain a CLS of 0.1. or less.\n\nTo ensure you're hitting the recommended target for these metrics for most of your users, a good threshold to measure is the 75th percentile of page loads, segmented across mobile and desktop devices.\n\nTools that assess Core Web Vitals compliance should consider a page passing if it meets the recommended targets at the 75th percentile for all three of the Core Web Vitals metrics."
+   "text": "Core Web Vitals are the subset of Web Vitals that apply to all web pages, should be measured by all site owners, and will be surfaced across all Google tools. Each of the Core Web Vitals represents a distinct facet of the user experience, is measurable in the field, and reflects the real-world experience of a critical user-centric outcome.\n\nThe metrics that make up Core Web Vitals will evolve over time. The current set focuses on three aspects of the user experience—loading, interactivity, and visual stability—and includes the following metrics (and their respective thresholds):\nLargest Contentful Paint (LCP): measures loading performance. To provide a good user experience, LCP should occur within 2.5 seconds of when the page first starts loading.\nInteraction to Next Paint (INP): measures interactivity. To provide a good user experience, pages should have a INP of 200 milliseconds or less.\nCumulative Layout Shift (CLS): measures visual stability. To provide a good user experience, pages should maintain a CLS of 0.1. or less.\n\nTo ensure you're hitting the recommended target for these metrics for most of your users, a good threshold to measure is the 75th percentile of page loads, segmented across mobile and desktop devices.\n\nTools that assess Core Web Vitals compliance should consider a page passing if it meets the recommended targets at the 75th percentile for all three of the Core Web Vitals metrics."
   },
   {
    "id": 3,
@@ -317,9 +317,9 @@
    "word_count": 225,
    "has_numbers": false,
    "has_list": true,
-   "relevance": 0.7223,
+   "relevance": 0.7212,
    "rank": 2,
-   "text": "Metrics on the Core Web Vitals track go through a lifecycle consisting of three phases: experimental, pending, and stable.\n\nEach phase is designed to signal to developers how they should think about each metric:\n Experimental metrics are prospective Core Web Vitals that may still be undergoing significant changes depending on testing and community feedback.\n Pending metrics are future Core Web Vitals that have passed the testing and feedback stage and have a well-defined timeline to becoming stable.\n Stable metrics are the current set of Core Web Vitals that Chrome considers essential for great user experiences.\n\nThe Core Web Vitals are at the following lifecycle stages:\nExperimental\n\nWhen a metric is initially developed and enters the ecosystem, it is considered an experimental metric .\n\nThe purpose of the experimental phase is to assess a metric's fitness, first by exploring the problem to be solved, and possibly iterate on what previous metrics may have failed to address. For example, Interaction to Next Paint (INP) was initially developed as an experimental metric to address the runtime performance issues present on the web more comprehensively than First Input Delay (FID).\n\nThe experimental phase of Core Web Vitals lifecycle is also intended to give flexibility in a metric's development by identifying bugs and even exploring changes to its initial definition. It's also the phase in which community feedback is most important."
+   "text": "Metrics on the Core Web Vitals track go through a lifecycle consisting of three phases: experimental, pending, and stable.\n\nEach phase is designed to signal to developers how they should think about each metric:\nExperimental metrics are prospective Core Web Vitals that may still be undergoing significant changes depending on testing and community feedback.\nPending metrics are future Core Web Vitals that have passed the testing and feedback stage and have a well-defined timeline to becoming stable.\nStable metrics are the current set of Core Web Vitals that Chrome considers essential for great user experiences.\n\nThe Core Web Vitals are at the following lifecycle stages:\nExperimental\n\nWhen a metric is initially developed and enters the ecosystem, it is considered an experimental metric.\n\nThe purpose of the experimental phase is to assess a metric's fitness, first by exploring the problem to be solved, and possibly iterate on what previous metrics may have failed to address. For example, Interaction to Next Paint (INP) was initially developed as an experimental metric to address the runtime performance issues present on the web more comprehensively than First Input Delay (FID).\n\nThe experimental phase of Core Web Vitals lifecycle is also intended to give flexibility in a metric's development by identifying bugs and even exploring changes to its initial definition. It's also the phase in which community feedback is most important."
   },
   {
    "id": 4,
@@ -332,9 +332,9 @@
    "word_count": 164,
    "has_numbers": false,
    "has_list": false,
-   "relevance": 0.6927,
+   "relevance": 0.6915,
    "rank": 9,
-   "text": "Pending\n\nWhen the Chrome team determines that an experimental metric has received sufficient feedback and proven its efficacy, it becomes a pending metric . For example, INP was promoted in 2023 from experimental to pending status with the intent to eventually retire FID.\n\nPending metrics are held in this phase for a minimum of six months to give the ecosystem time to adapt. Community feedback remains an important aspect of this phase, as more developers begin to use the metric.\nStable\n\nWhen a Core Web Vital candidate metric is finalized, it becomes a stable metric . This is when the metric can become a Core Web Vital.\n\nStable metrics are actively supported, and can be subject to bug fixes and definition changes. Stable Core Web Vitals metrics won't change more than once per year. Any change to a Core Web Vital will be clearly communicated in the metric's official documentation, as well as in the metric's changelog. Core Web Vitals are also included in any assessments."
+   "text": "Pending\n\nWhen the Chrome team determines that an experimental metric has received sufficient feedback and proven its efficacy, it becomes a pending metric. For example, INP was promoted in 2023 from experimental to pending status with the intent to eventually retire FID.\n\nPending metrics are held in this phase for a minimum of six months to give the ecosystem time to adapt. Community feedback remains an important aspect of this phase, as more developers begin to use the metric.\nStable\n\nWhen a Core Web Vital candidate metric is finalized, it becomes a stable metric. This is when the metric can become a Core Web Vital.\n\nStable metrics are actively supported, and can be subject to bug fixes and definition changes. Stable Core Web Vitals metrics won't change more than once per year. Any change to a Core Web Vital will be clearly communicated in the metric's official documentation, as well as in the metric's changelog. Core Web Vitals are also included in any assessments."
   },
   {
    "id": 5,
@@ -362,9 +362,9 @@
    "word_count": 280,
    "has_numbers": true,
    "has_list": false,
-   "relevance": 0.7073,
-   "rank": 6,
-   "text": "import {onCLS, onINP, onLCP} from 'web-vitals';\nfunction sendToAnalytics(metric) {\n const body = JSON.stringify(metric);\n // Use navigator.sendBeacon() if available, falling back to fetch() .\n (navigator.sendBeacon && navigator.sendBeacon('/analytics', body)) \n fetch('/analytics', {body, method: 'POST', keepalive: true});\n}\nonCLS(sendToAnalytics);\nonINP(sendToAnalytics);\nonLCP(sendToAnalytics);\n \nOnce you've configured your site to use the web-vitals library to measure and send your Core Web Vitals data to an analytics endpoint, the next step is to aggregate and report on that data to see if your pages are meeting the recommended thresholds for at least 75% of page visits.\n\nWhile some analytics providers have built-in support for Core Web Vitals metrics, even those that don't should include basic custom metric features that allow you to measure Core Web Vitals in their tool.\n\nDevelopers who prefer to measure these metrics directly using the underlying web APIs can instead use these metric guides for implementation details:\n\nFor additional guidance on measuring these metrics using popular analytics services or your own in-house analytics tools, see Best practices for measuring Web Vitals in the field.\nLab tools to measure Core Web Vitals\n\nWhile all of the Core Web Vitals are, first and foremost, field metrics, many of them are also measurable in the lab.\n\nLab measurement is the best way to test the performance of features during development—before they've been released to users. It's also the best way to catch performance regressions before they happen.\n\nThe following tools can be used to measure the Core Web Vitals in a lab environment:\n\n LCP INP CLS \n --- --- --- --- \n Chrome DevTools \n Lighthouse (use TBT instead) \n\nWhile lab measurement is an essential part of delivering great experiences, it is not a substitute for field measurement."
+   "relevance": 0.7041,
+   "rank": 7,
+   "text": "import {onCLS, onINP, onLCP} from 'web-vitals';\nfunction sendToAnalytics(metric) {\n const body = JSON.stringify(metric);\n // Use navigator.sendBeacon() if available, falling back to fetch().\n (navigator.sendBeacon && navigator.sendBeacon('/analytics', body)) \n fetch('/analytics', {body, method: 'POST', keepalive: true});\n}\nonCLS(sendToAnalytics);\nonINP(sendToAnalytics);\nonLCP(sendToAnalytics);\n\nOnce you've configured your site to use the web-vitals library to measure and send your Core Web Vitals data to an analytics endpoint, the next step is to aggregate and report on that data to see if your pages are meeting the recommended thresholds for at least 75% of page visits.\n\nWhile some analytics providers have built-in support for Core Web Vitals metrics, even those that don't should include basic custom metric features that allow you to measure Core Web Vitals in their tool.\n\nDevelopers who prefer to measure these metrics directly using the underlying web APIs can instead use these metric guides for implementation details:\n\nFor additional guidance on measuring these metrics using popular analytics services or your own in-house analytics tools, see Best practices for measuring Web Vitals in the field.\nLab tools to measure Core Web Vitals\n\nWhile all of the Core Web Vitals are, first and foremost, field metrics, many of them are also measurable in the lab.\n\nLab measurement is the best way to test the performance of features during development—before they've been released to users. It's also the best way to catch performance regressions before they happen.\n\nThe following tools can be used to measure the Core Web Vitals in a lab environment:\n\n LCP INP CLS \n --- --- --- --- \n Chrome DevTools \n Lighthouse (use TBT instead) \n\nWhile lab measurement is an essential part of delivering great experiences, it is not a substitute for field measurement."
   },
   {
    "id": 7,
@@ -421,7 +421,7 @@
    "has_numbers": false,
    "has_list": false,
    "relevance": 0.7054,
-   "rank": 7,
+   "rank": 6,
    "text": "Web Vitals and Core Web Vitals represent the best available signals developers have today to measure quality of experience across the web, but these signals are not perfect and future improvements or additions should be expected.\n\nThe Core Web Vitals are relevant to all web pages and featured across relevant Google tools. Changes to these metrics will have wide-reaching impact; as such, developers should expect the definitions and thresholds of the Core Web Vitals to be stable, and updates to have prior notice and a predictable, annual cadence.\n\nThe other Web Vitals are often context or tool specific, and may be more experimental than the Core Web Vitals. As such, their definitions and thresholds may change with greater frequency.\n\nFor all Web Vitals, changes will be clearly documented in this public CHANGELOG."
   }
  ],
@@ -442,43 +442,26 @@
  "analysis": {
   "answers_query_directly": true,
   "best_passage_chunk_id": 2,
-  "best_passage_reason": "Passage 2 explicitly lists the three core web vitals metrics (LCP, INP, and CLS) along with their exact good thresholds.",
+  "best_passage_reason": "The 'Core Web Vitals' section directly lists the three current metrics (LCP, INP, and CLS) along with their specific good thresholds.",
   "missing_subtopics": [],
   "vague_claims": [
    {
     "chunk_id": 2,
     "text": "The metrics that make up Core Web Vitals will evolve over time.",
-    "suggestion": "Core Web Vitals metrics evolve over time, with past metrics such as [First Input Delay (FID)] being replaced by newer standards like [Interaction to Next Paint (INP)]."
-   },
-   {
-    "chunk_id": 8,
-    "text": "There are many ways to improve Core Web Vitals, and each approach comes with varying levels of impact",
-    "suggestion": "Improving Core Web Vitals involves strategies such as [optimizing server response times, removing render-blocking resources, and avoiding large layout shifts]."
+    "suggestion": "The metrics that make up Core Web Vitals will evolve over [timeframe, e.g., an annual review cycle]."
    }
   ],
   "suggested_faqs": [
    {
-    "question": "What are the three Core Web Vitals metrics?",
-    "answer": "The current Core Web Vitals metrics are Largest Contentful Paint (LCP) for loading performance, Interaction to Next Paint (INP) for interactivity, and Cumulative Layout Shift (CLS) for visual stability."
+    "question": "What percentile of page loads should meet the Core Web Vitals thresholds?",
+    "answer": "A good threshold to measure is the 75th percentile of page loads, segmented across mobile and desktop devices."
    },
    {
-    "question": "What is a good score for Largest Contentful Paint (LCP)?",
-    "answer": "To provide a good user experience, LCP should occur within 2.5 seconds of when the page first starts loading at the 75th percentile of page loads."
-   },
-   {
-    "question": "What is the recommended threshold for Interaction to Next Paint (INP)?",
-    "answer": "Pages should have an INP of 200 milliseconds or less to ensure a good user experience for most users."
-   },
-   {
-    "question": "What constitutes a good Cumulative Layout Shift (CLS) score?",
-    "answer": "Pages should maintain a CLS score of 0.1 or less measured at the 75th percentile across mobile and desktop devices."
-   },
-   {
-    "question": "How are Core Web Vitals thresholds measured across user devices?",
-    "answer": "Good thresholds are measured at the 75th percentile of page loads, segmented across mobile and desktop devices."
+    "question": "What are the three main aspects of user experience measured by Core Web Vitals?",
+    "answer": "The current set focuses on loading performance measured by Largest Contentful Paint (LCP), interactivity measured by Interaction to Next Paint (INP), and visual stability measured by Cumulative Layout Shift (CLS)."
    }
   ],
-  "intro_rewrite": "The core web vitals metrics are Largest Contentful Paint (LCP) measuring loading performance with a threshold of 2.5 seconds or less, Interaction to Next Paint (INP) measuring interactivity with a threshold of 200 milliseconds or less, and Cumulative Layout Shift (CLS) measuring visual stability with a threshold of 0.1 or less. These thresholds are evaluated at the 75th percentile of page loads across mobile and desktop devices."
+  "intro_rewrite": "Core Web Vitals consist of three main metrics: Largest Contentful Paint (LCP) for loading, which should occur within 2.5 seconds; Interaction to Next Paint (INP) for interactivity, which should be 200 milliseconds or less; and Cumulative Layout Shift (CLS) for visual stability, which should be maintained at 0.1 or less."
  },
  "analysis_info": {
   "first_try_valid": true,
@@ -490,6 +473,6 @@
  },
  "errors": [],
  "example": {
-  "source_note": "web.dev content, CC BY 4.0, by Google"
+  "source_note": "web.dev content, CC BY 4.0, by Google."
  }
 }

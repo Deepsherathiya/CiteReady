@@ -188,7 +188,8 @@ def markdown_to_text(md: str) -> str:
     # escaped characters (\*) stay
     # removed outright, not replaced by a space: "**stale**." must become "stale." not "stale ."
     text = re.sub(r"(?<![\w\\])[*_]+|(?<!\\)[*_]+(?!\w)", "", text)
-    text = re.sub(r"(?<!\\)[`|]+", " ", text)
+    text = re.sub(r"(?<!\\)`+", "", text)  # inline code: "`fetch()`." -> "fetch()."
+    text = re.sub(r"(?<!\\)\|+", " ", text)  # table cell separators
     # undo markdown escapes last ("\*" -> "*", "\&" -> "&"); a backslash before a space is dropped
     text = _MD_ESCAPE.sub(lambda m: " " if m.group(1).isspace() else m.group(1), text)
     return re.sub(r"[ \t]+", " ", text).strip()

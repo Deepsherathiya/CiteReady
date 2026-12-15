@@ -1,0 +1,22 @@
+# Vercel installs dependencies from this file when it exists (requirements.txt is then ignored),
+# so the list below must match requirements.txt; tests/test_config.py fails if they drift apart.
+[project]
+name = "citeready"
+version = "0.1.0"
+description = "GEO readiness audit: how likely is a page to be quoted by AI answer engines?"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "httpx>=0.27",
+    "trafilatura>=1.12",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "numpy>=2.0",
+    "pydantic>=2.7",
+    "python-docx>=1.1",
+    "google-genai>=1.0",
+    "python-dotenv>=1.0",
+]
+
+[tool.vercel]
+entrypoint = "api.index:app"

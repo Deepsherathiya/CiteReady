@@ -21,7 +21,7 @@ Phases 0–7b are built and committed. The rest needs your accounts or your judg
 5. Your GitHub repo URL, for the header link (currently `https://github.com/`)
 
 **For Phase 9 (eval):**
-6. `eval/labels.csv`: 20–30 real pages (mix of blogs, product pages, guides), one target query each. Fill `url` and `query` only; I'll generate the chunk lists for labelling
+6. ✅ `eval/labels.csv`: 24 pages added. ~~20–30 real pages (mix of blogs, product pages, guides), one target query each. Fill `url` and `query` only; I'll generate the chunk lists for labelling
 7. Optional: the free-tier limits of the two Gemini models (AI Studio → rate limits), so the eval run can pace itself
 
 ---
@@ -342,13 +342,25 @@ Settle these in Phase 0. A few of them change how later phases are built.
 ### Phase 8 — Deploy
 **Deliverable:** live Vercel link, rate limit, examples.
 
-- [ ] **Vercel serves every project file as static by default** (core/*.py, PLAN.md, tests). Move the four front-end files + examples into a `public/` output folder, or set `outputDirectory`, so only they are public
-- [ ] Check the bundle size is well under 500 MB uncompressed (no PyTorch, no sentence-transformers)
-- [ ] Per-IP rate limit (5 audits/hour) with the backend chosen in Phase 0 → `429`
-- [ ] Run 2–3 audits on good showcase pages; save the JSON to `/examples`; wire up the example cards
-- [ ] Check that examples load with the API key removed (quota-exhausted case)
-- [ ] Test on the live URL: health, 3 audits, DOCX download, SSRF block, oversize page, JS-only page
-- [ ] Confirm the key never appears in the browser network tab or the JS bundle
+- [x] **Vercel serves every project file as static by default** (core/*.py, PLAN.md, tests). Move the four front-end files + examples into a `public/` output folder, or set `outputDirectory`, so only they are public
+- [x] Check the bundle size is well under 500 MB uncompressed (no PyTorch, no sentence-transformers)
+- [ ] Per-IP rate limit (5 audits/hour) → `429`: Firewall rule **staged**, waiting for your approval to publish
+- [x] Run 2–3 audits on good showcase pages; save the JSON to `/examples`; wire up the example cards
+- [x] Examples load with no API call at all (static JSON from the CDN), so they work when the quota is used up
+- [x] Test on the live URL: health, 3 audits, DOCX download, SSRF block, oversize page, JS-only page
+- [x] Confirm the key never appears in the browser network tab or the JS bundle
+
+**Results and decisions:**
+- [x] Live: **https://citeready-puce.vercel.app** (first deploy went straight to production, as Vercel does for a new project)
+- [x] Layout for Vercel's FastAPI preset: front end + examples in `public/` (served from the CDN); `pyproject.toml` names the entrypoint `api.index:app`; Python 3.12 pinned
+- [x] First deploy crashed (`No module named 'fastapi'`): with a `pyproject.toml` present, Vercel installs from it and ignores `requirements.txt`. Dependencies now listed in both; `tests/test_config.py` fails if they drift
+- [x] Function: 59 MB (limit 500 MB), 60 s max duration accepted on Hobby, 2 GB memory
+- [x] Exposure check: `/core/fetch.py`, `/.env`, `/PLAN.md`, `/requirements.txt` → 404; API key not in any public file or in git history
+- [x] Security headers: `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`
+- [x] Live tests: web.dev audit 200 (score 78, 12.9 s: LLM 10.7 s of it), DOCX 200, metadata IP 403, localhost:8080 403, JS-only app 422, bad input 400
+- [x] Examples regenerated (`scripts/make_examples.py`): reasons now name sections by heading; inline-code backticks no longer leave a space before punctuation
+- [x] Note: re-running the same audits moved scores by 1–2 points (LLM variation, sometimes the fallback model). Measure run-to-run variance in Phase 9
+- [x] README stub; repo pushed to GitHub
 
 **Done when:** the public link works end-to-end and rate limiting is checked.
 **Explain-check:** What is the bundle size limit, and why does it rule out PyTorch?
@@ -390,7 +402,7 @@ Settle these in Phase 0. A few of them change how later phases are built.
 | 2 | 6. Scoring + API | ☑ (thresholds provisional) |
 | 3 | 7. UI | ☑ |
 | 3 | 7b. DOCX report | ☑ |
-| 3 | 8. Deploy | ☐ |
+| 3 | 8. Deploy | ☑ (rate limit staged) |
 | 3 | 9. Eval + README | ☐ |
 
 **Critical path:** 0 → 1 → 3 → 4 → 5 → 6 → 7 → 8. Phase 2 can run alongside Phase 1, and Phase 7b alongside Phase 7 once the response model exists. Eval labelling starts on Day 1 and runs alongside the build.

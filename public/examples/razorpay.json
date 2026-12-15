@@ -5,32 +5,32 @@
   "query": "what payment methods does razorpay support",
   "title": "Razorpay - Best Payment Solution for Online Payments India",
   "lang": "en-IN",
-  "fetched_at": "2026-12-15T14:57:40+00:00",
+  "fetched_at": "2026-12-15T16:31:15+00:00",
   "word_count": 2254,
   "main_source": "trafilatura",
   "warnings": [],
   "models": {
-   "llm": "gemini-3.5-flash-lite",
+   "llm": "gemini-3.1-flash-lite",
    "embedding": "gemini-embedding-001"
   },
   "timings": {
-   "fetch": 0.35,
-   "extract": 1.29,
-   "embed": 1.97,
-   "llm": 4.94,
-   "total": 8.55
+   "fetch": 0.4,
+   "extract": 1.47,
+   "embed": 2.06,
+   "llm": 14.14,
+   "total": 18.08
   }
  },
  "score": {
-  "total": 56,
+  "total": 53,
   "max_available": 100.0,
   "partial": false,
   "components": {
    "relevance": 6,
    "structure": 22,
-   "evidence": 14,
+   "evidence": 13,
    "credibility": 9,
-   "coverage": 5
+   "coverage": 3
   },
   "breakdown": {
    "relevance": {
@@ -96,7 +96,7 @@
     ]
    },
    "evidence": {
-    "points": 14,
+    "points": 13,
     "max": 20,
     "max_available": 20.0,
     "items": [
@@ -114,9 +114,9 @@
      },
      {
       "label": "Few vague claims",
-      "points": 4.0,
+      "points": 3.0,
       "max": 5.0,
-      "detail": "1 verified vague claim (−1 pt each)"
+      "detail": "2 verified vague claims (−1 pt each)"
      }
     ]
    },
@@ -158,15 +158,15 @@
     ]
    },
    "coverage": {
-    "points": 5,
+    "points": 3,
     "max": 15,
     "max_available": 15.0,
     "items": [
      {
       "label": "Covers the expected subtopics",
-      "points": 2.0,
+      "points": 0.0,
       "max": 10.0,
-      "detail": "4 missing subtopics (−2 pts each)"
+      "detail": "5 missing subtopics (−2 pts each)"
      },
      {
       "label": "Uses the searcher's words",
@@ -511,31 +511,37 @@
  "analysis": {
   "answers_query_directly": false,
   "best_passage_chunk_id": 2,
-  "best_passage_reason": "The page mentions general payment acceptance products like payment gateway and links, but fails to list specific payment methods supported.",
+  "best_passage_reason": "The page lists various payment products like Payment Gateway, Payment Links, and POS, but it does not explicitly list the specific payment methods (e.g., credit cards, UPI, net banking) supported by these products.",
   "missing_subtopics": [
-   "Credit and debit cards",
-   "UPI and Netbanking",
-   "Popular wallets",
-   "EMI options"
+   "Supported credit and debit cards",
+   "UPI payment support",
+   "Net banking options",
+   "Digital wallet support",
+   "EMI and Pay Later options"
   ],
   "vague_claims": [
    {
     "chunk_id": 2,
     "text": "Offer a seamless payment experience on your website or app",
-    "suggestion": "Accept payments via [supported payment methods, e.g., UPI, credit cards, debit cards, and netbanking] on your website or app"
+    "suggestion": "Offer a seamless payment experience on your website or app, supporting [list of payment methods, e.g., Credit/Debit Cards, UPI, Netbanking, and Wallets]."
+   },
+   {
+    "chunk_id": 0,
+    "text": "Accept seamless in-store payments with India's best POS solution",
+    "suggestion": "Accept seamless in-store payments with our POS solution, which supports [list of payment methods, e.g., QR codes, card swipes, and NFC]."
    }
   ],
   "suggested_faqs": [
    {
-    "question": "What payment methods does Razorpay support?",
-    "answer": "Razorpay supports multiple payment methods including credit cards, debit cards, netbanking, UPI, and popular mobile wallets."
+    "question": "What payment methods can I accept with Razorpay?",
+    "answer": "Razorpay supports a wide range of payment methods including [Credit/Debit Cards, UPI, Net Banking, Digital Wallets, and EMI options]. You can integrate these methods through our Payment Gateway or use our no-code products like Payment Links and Pages."
    },
    {
     "question": "Does Razorpay support international payments?",
-    "answer": "Yes, Razorpay allows you to accept international payments and receive ACH, SWIFT, SEPA, and BACS transfers."
+    "answer": "Yes, Razorpay allows you to accept international payments. You can receive payments via [ACH, SWIFT, SEPA, and BACS] through our virtual account solutions."
    }
   ],
-  "intro_rewrite": "Razorpay supports a comprehensive suite of payment methods including credit cards, debit cards, netbanking, UPI, and mobile wallets for online and in-store transactions."
+  "intro_rewrite": "Razorpay supports a comprehensive range of payment methods, including [Credit and Debit Cards, UPI, Net Banking, Digital Wallets, and EMI options], allowing businesses to accept payments seamlessly online and in-store. Whether you are using our Payment Gateway, Payment Links, or POS solutions, you can provide your customers with a flexible checkout experience. We also support international transactions through [ACH, SWIFT, SEPA, and BACS] to help your business scale globally."
  },
  "analysis_info": {
   "first_try_valid": true,
@@ -543,7 +549,7 @@
   "partial": false,
   "dropped_claims": 0,
   "dropped_subtopics": [
-   "International payments"
+   "International payment methods"
   ],
   "best_passage_fallback": false
  },

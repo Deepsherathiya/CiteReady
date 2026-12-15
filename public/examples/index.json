@@ -4,20 +4,20 @@
   "title": "HTTP caching - HTTP | MDN",
   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
   "query": "how does the browser decide if a cached response is still fresh",
-  "score": 73
+  "score": 72
  },
  {
   "file": "webdev.json",
   "title": "Web Vitals | Articles | web.dev",
   "url": "https://web.dev/articles/vitals",
   "query": "what are the core web vitals metrics and their good thresholds",
-  "score": 78
+  "score": 79
  },
  {
   "file": "razorpay.json",
   "title": "Razorpay - Best Payment Solution for Online Payments India",
   "url": "https://razorpay.com",
   "query": "what payment methods does razorpay support",
-  "score": 56
+  "score": 53
  }
 ]

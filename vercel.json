@@ -3,10 +3,17 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 60,
-      "includeFiles": "core/**"
+      "excludeFiles": "{tests/**,eval/**,scripts/**,public/**,.venv/**,**/__pycache__/**,*.md}"
     }
   },
-  "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index" }
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    }
   ]
 }
