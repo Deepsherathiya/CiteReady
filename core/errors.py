@@ -42,3 +42,9 @@ class UnreadablePage(AuditError):
 class FetchFailed(AuditError):
     status = 502
     code = "fetch_failed"
+
+
+class ModelUnavailable(AuditError):
+    """Gemini (embeddings or LLM) failed or hit its quota. The API still returns what it can."""
+    status = 503
+    code = "model_unavailable"

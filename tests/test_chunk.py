@@ -159,3 +159,10 @@ def test_exact_repeats_are_dropped():
     result = C.chunk(md)
     assert len(result.chunks) == 2 and result.duplicates_removed == 1
     assert [c["id"] for c in result.chunks] == [0, 1]  # ids stay contiguous
+
+
+def test_text_before_any_heading_has_no_path():
+    md = para(60, "hero") + "\n\n# Customer story\n\n" + para(60, "story")
+    chunks = C.chunk(md).chunks
+    assert chunks[0]["heading_path"] == [] and chunks[0]["heading_level"] == 0
+    assert chunks[1]["heading_path"] == ["Customer story"]

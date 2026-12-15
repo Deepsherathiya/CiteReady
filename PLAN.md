@@ -149,14 +149,24 @@ Settle these in Phase 0. A few of them change how later phases are built.
 ### Phase 4 — Embeddings + ranking
 **Deliverable:** `core/embed.py`, cosine in numpy.
 
-- [ ] Embed chunks as `"{last heading}: {chunk text}"` with the document task type
-- [ ] Embed the query once with the query task type
-- [ ] Batch the chunk embeddings (respect API batch limits); one retry on a transient error
-- [ ] Cosine similarity in numpy (normalise, then dot product) → ranked list with a `relevance` score per chunk
-- [ ] Keyword coverage: query key terms (stopwords removed, lowercased, simple stemming optional) found in the top passage and in the whole page
-- [ ] Lexical-overlap ranking function (for the Phase 9 ablation)
-- [ ] Unit test cosine on known vectors; sanity-check rankings on 2 real pages
-- [ ] Log raw top-k scores across eval pages (input for calibrating the threshold). Note: in the Phase 0 check an unrelated passage still scored 0.59 (relevant one 0.80), so raw cosine has a high floor and a guessed threshold would be wrong
+- [x] Embed chunks as `"{last heading}: {chunk text}"` with the document task type
+- [x] Embed the query once with the query task type
+- [x] Batch the chunk embeddings (respect API batch limits); one retry on a transient error
+- [x] Cosine similarity in numpy (normalise, then dot product) → ranked list with a `relevance` score per chunk
+- [x] Keyword coverage: query key terms (stopwords removed, lowercased, simple stemming optional) found in the top passage and in the whole page
+- [x] Lexical-overlap ranking function (for the Phase 9 ablation)
+- [x] Unit test cosine on known vectors; sanity-check rankings on 2 real pages
+- [ ] *(needs your eval list)* Log raw top-k scores across eval pages (input for calibrating the threshold). Note: in the Phase 0 check an unrelated passage still scored 0.59 (relevant one 0.80), so raw cosine has a high floor and a guessed threshold would be wrong
+
+**Results and decisions:**
+- [x] Vectors at **768 dimensions** (gemini-embedding-001 supports 768/1536/3072); normalised before the dot product
+- [x] One retry on 429/5xx with a 20 s timeout, so a struggling model fails fast (Phase 0 saw a 288 s call); failures raise `ModelUnavailable` (503) so the API can still return rules
+- [x] Real-page check: MDN "is a cached response still fresh?" → "Fresh and stale based on age" first; web.dev "core web vitals metrics" → "Core Web Vitals" first. Lexical top-3 on MDN included two off-topic chunks
+- [x] Speed: 2.4–3.2 s for up to 34 chunks + query (two requests)
+- [x] **Score band is narrow:** top 0.70–0.79, median 0.64–0.71 on every page. A fixed 0.6 cutoff would call everything relevant. Calibrate on labels; consider the top-vs-median gap as a signal
+- [x] Fixed: text before any heading no longer borrows a later H1 as its heading (Stripe hero text was labelled with a customer story; its top score rose 0.697 → 0.734 after the fix)
+- [x] Fixed: markdown escapes (`\&`, `\*`) removed from chunk text, so LLM quotes can match it in Phase 5
+- [x] Known limit: the tiny stemmer doesn't map using/used → use (a diagnostic only)
 
 **Done when:** for 2 hand-checked pages the obvious best passage ranks in the top 3.
 **Explain-check:** What does cosine similarity measure? Why dense over BM25/SPLADE for one page?
@@ -304,7 +314,7 @@ Settle these in Phase 0. A few of them change how later phases are built.
 | 1 | 1. Fetch + extract | ☑ |
 | 1 | 2. Rules | ☑ |
 | 2 | 3. Chunking (+ freeze + label) | ☑ code · ☐ labels |
-| 2 | 4. Embeddings + ranking | ☐ |
+| 2 | 4. Embeddings + ranking | ☑ |
 | 2 | 5. LLM analysis | ☐ |
 | 2 | 6. Scoring + API | ☐ |
 | 3 | 7. UI | ☐ |

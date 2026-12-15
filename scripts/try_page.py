@@ -3,6 +3,7 @@
 Run:  .venv\\Scripts\\python scripts\\try_page.py https://example.com/article [more urls...]
 Add --save to keep the HTML in tests/fixtures/live/ (git-ignored) for offline experiments.
 Add --chunks to list every chunk with its heading path and word count.
+Add --query "your question" to rank chunks by relevance (calls the Gemini embedding API).
 """
 
 import re
@@ -15,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 from core.chunk import chunk  # noqa: E402
+from core.embed import dense_rank, keyword_coverage, lexical_rank  # noqa: E402
 from core.errors import AuditError  # noqa: E402
 from core.extract import extract  # noqa: E402
 from core.fetch import fetch  # noqa: E402
@@ -23,7 +25,7 @@ from core.rules import run_rules  # noqa: E402
 LIVE = Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "live"
 
 
-def main(urls: list[str], save: bool, show_chunks: bool):
+def main(urls: list[str], save: bool, show_chunks: bool, query: str | None):
     for url in urls:
         print("=" * 80)
         print(url)
@@ -62,6 +64,8 @@ def main(urls: list[str], save: bool, show_chunks: bool):
                 path = " > ".join(p[:35] for p in c["heading_path"]) or "(no heading)"
                 flags = ("Q " if c["heading_is_question"] else "") + ("# " if c["has_numbers"] else "") + ("M" if c["merged_paths"] else "")
                 print(f"    {c['id']:>2} {c['word_count']:>4}w {flags:6} {path[:90]}")
+        if query:
+            show_ranking(query, page, cr.chunks)
         rules = run_rules(page, cr.chunks)
         counts = {s: sum(r["status"] == s for r in rules) for s in ("pass", "warn", "fail")}
         print(f"  rules       : {counts['pass']} pass, {counts['warn']} warn, {counts['fail']} fail")
@@ -69,8 +73,37 @@ def main(urls: list[str], save: bool, show_chunks: bool):
             print(f"    {r['status'].upper():4}  {r['label'][:42]:42}  {r['detail'][:90]}")
 
 
+def show_ranking(query: str, page, chunks: list[dict]):
+    t = time.monotonic()
+    try:
+        dense = dense_rank(query, chunks)
+    except AuditError as e:
+        print(f"  ranking     : ERROR {e.status} {e.code}: {e.message}")
+        return
+    took = time.monotonic() - t
+    by_id = {c["id"]: c for c in chunks}
+    scores = [r["relevance"] for r in dense]
+    print(f"  query       : {query!r}")
+    print(f"  dense       : {len(chunks)} chunks embedded in {took:.1f}s; cosine top {scores[0]:.3f}, "
+          f"median {scores[len(scores) // 2]:.3f}, bottom {scores[-1]:.3f}, gap top-1 to top-2 {scores[0] - scores[1] if len(scores) > 1 else 0:.3f}")
+    for r in dense[:5]:
+        c = by_id[r["id"]]
+        path = " > ".join(p[:30] for p in c["heading_path"]) or "(no heading)"
+        print(f"    #{r['id']:<3} {r['relevance']:.3f}  {path[:60]:60}  {c['text'][:70]!r}")
+    lex = lexical_rank(query, chunks)
+    print(f"  lexical top3: " + ", ".join(f"#{r['id']} ({r['relevance']:.2f})" for r in lex[:3]))
+    cov = keyword_coverage(query, page.main_text, by_id[dense[0]["id"]])
+    print(f"  keywords    : terms {cov['terms']}, page {cov['page']:.0%}, top passage {cov['top_passage']:.0%}, missing {cov['missing_from_page']}")
+
+
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    argv = sys.argv[1:]
+    query = None
+    if "--query" in argv:
+        i = argv.index("--query")
+        query = argv[i + 1] if i + 1 < len(argv) else None
+        del argv[i:i + 2]
+    args = [a for a in argv if not a.startswith("--")]
     if not args:
         sys.exit(__doc__)
-    main(args, save="--save" in sys.argv, show_chunks="--chunks" in sys.argv)
+    main(args, save="--save" in argv, show_chunks="--chunks" in argv, query=query)

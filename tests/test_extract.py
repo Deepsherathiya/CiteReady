@@ -135,3 +135,8 @@ def test_dom_fallback_restores_headings(monkeypatch):
 def test_markdown_to_text_keeps_underscores_inside_words():
     from core.extract import markdown_to_text
     assert markdown_to_text("Set **user_id** and _note_ in `config`") == "Set user_id and note in config"
+
+
+def test_markdown_to_text_removes_escapes():
+    from core.extract import markdown_to_text
+    assert markdown_to_text(r"One-Click Checkout \ T\&C apply, 5 \* 3, \#1") == "One-Click Checkout T&C apply, 5 * 3, #1"

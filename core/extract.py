@@ -177,13 +177,19 @@ def site_key(host: str) -> str:
     return ".".join(labels[-2:])
 
 
+_MD_ESCAPE = re.compile(r"\\([\\`*_{}\[\]()#+\-.!|~>&<\s])")
+
+
 def markdown_to_text(md: str) -> str:
     text = _MD_IMAGE.sub("", md)
     text = _MD_LINK.sub(r"\1", text)
     text = re.sub(r"^\s{0,3}(#{1,6}|[-*+]|\d+[.)]|>)\s+", "", text, flags=re.M)
-    # emphasis markers sit at word edges (*bold*, _it_); underscores inside words (user_id) stay
-    text = re.sub(r"(?<!\w)[*_]+|[*_]+(?!\w)", " ", text)
-    text = re.sub(r"[`|]+", " ", text)
+    # emphasis markers sit at word edges (*bold*, _it_); underscores inside words (user_id) and
+    # escaped characters (\*) stay
+    text = re.sub(r"(?<![\w\\])[*_]+|(?<!\\)[*_]+(?!\w)", " ", text)
+    text = re.sub(r"(?<!\\)[`|]+", " ", text)
+    # undo markdown escapes last ("\*" -> "*", "\&" -> "&"); a backslash before a space is dropped
+    text = _MD_ESCAPE.sub(lambda m: " " if m.group(1).isspace() else m.group(1), text)
     return re.sub(r"[ \t]+", " ", text).strip()
 
 

@@ -24,7 +24,8 @@ chunks, inflate "how many passages answer the query", and hide a passage that on
 with its neighbour, which is exactly the weakness being audited.
 
 The heading path leaves out the page's first H1 (it is the page title and would prefix every
-chunk); it is kept only for the intro text that sits directly under it.
+chunk); it is kept only for the text that sits directly under it. Text before any heading has
+an empty path.
 """
 
 from __future__ import annotations
@@ -106,9 +107,9 @@ def split_sections(markdown: str) -> list[Section]:
 
     for s in sections:
         s.body = s.body.strip()
-    # Text before the first heading has no path; give it the page H1 if there is one.
-    if sections and sections[0].level == 0 and main_h1:
-        sections[0].path = [main_h1]
+    # Text before the first heading keeps an empty path. (It used to borrow the first H1, but on
+    # pages where that H1 comes later, e.g. a customer-story heading on stripe.com, it mislabelled
+    # the hero text.)
     return [s for s in sections if s.body]  # heading-only sections carry no text
 
 
