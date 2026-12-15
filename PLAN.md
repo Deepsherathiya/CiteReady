@@ -205,18 +205,34 @@ Settle these in Phase 0. A few of them change how later phases are built.
 ### Phase 6 — Scoring + API
 **Deliverable:** `core/score.py`, `POST /api/audit`.
 
-- [ ] Write the formula for each component (docstring + README):
-  - [ ] **Relevance (25):** top cosine + number of chunks above threshold + `answers_query_directly`
-  - [ ] **Structure (25):** hierarchy, question headings, FAQ, share of chunks in the 40–300 word band
-  - [ ] **Evidence (20):** share of chunks with numbers, outbound citations, vague-claim penalty
-  - [ ] **Credibility (15):** author, date, JSON-LD, meta
-  - [ ] **Coverage (15):** missing-subtopic penalty (capped) + keyword coverage
-- [ ] Provisional relevance threshold (recalibrate in Phase 9 — gap #1)
-- [ ] When the LLM is unavailable: score LLM-dependent parts as unknown/0 and flag it; never invent points
-- [ ] Response Pydantic model matching PRD §7 (`meta`, `score`, `rules`, `chunks`, `keyword_coverage`, `analysis`, `errors`)
-- [ ] Orchestrate the pipeline in `api/index.py`; map exceptions → 400/403/413/422/429/502/503
-- [ ] Score tests: hand-built inputs → expected points per component; total = sum of components
-- [ ] End-to-end `curl` against local `uvicorn` on 3 URLs
+- [x] Write the formula for each component (docstring + README):
+  - [x] **Relevance (25):** top cosine + number of chunks above threshold + `answers_query_directly`
+  - [x] **Structure (25):** hierarchy, question headings, FAQ, share of chunks in the 40–300 word band
+  - [x] **Evidence (20):** share of chunks with numbers, outbound citations, vague-claim penalty
+  - [x] **Credibility (15):** author, date, JSON-LD, meta
+  - [x] **Coverage (15):** missing-subtopic penalty (capped) + keyword coverage
+- [x] Provisional relevance thresholds: 0 pts at top cosine ≤0.60, full at ≥0.80, "strong match" ≥0.72; response says `calibrated: false` (recalibrate in Phase 9, gap #1)
+- [ ] Recalibrate the thresholds on the labelled eval set (needs your list)
+- [x] When the LLM is unavailable: score LLM-dependent parts as unknown/0 and flag it; never invent points
+- [x] Response Pydantic model matching PRD §7 (`meta`, `score`, `rules`, `chunks`, `keyword_coverage`, `analysis`, `errors`)
+- [x] Orchestrate the pipeline in `api/index.py`; map exceptions → 400/403/413/422/429/502/503
+- [x] Score tests: hand-built inputs → expected points per component; total = sum of components
+- [x] End-to-end `curl` against local `uvicorn` on 3 URLs
+
+**Formulas (all in `core/score.py`, every item returned with points, max and reason):**
+- **Relevance 25:** match strength 10 (top-cosine ramp) · strong passages 5 (0/1/2/3+ → 0/3/4/5) · answers directly 10
+- **Structure 25:** hierarchy 5 (0 skips 5, 1–2 skips 3) · question headings 6 (2 each, max 3) · FAQ 4 (section or schema 3, both 4) · passages 40–300 words 6 (share) · single H1 4
+- **Evidence 20:** figures 10 (full at 50% of passages) · outbound links 5 (0/1/2/3+ → 0/3/4/5) · vague claims 5 (−1 per verified claim)
+- **Credibility 15:** author 4 · date 4 · JSON-LD 4 · title 1.5 · meta description 1.5 (warn = half)
+- **Coverage 15:** missing subtopics 10 (−2 each) · query words 5 (3 × page share + 2 × top-passage share)
+- Model down → its items are "not assessed": no points, removed from `max_available`, `partial: true`, HTTP 503 with the full body
+
+**Results and decisions:**
+- [x] `core/pipeline.py` runs the whole audit (reused by the eval script); `core/schema.py` holds the response models (reused by `/api/report.docx`)
+- [x] Embeddings down → passages ordered by keyword overlap, LLM still runs; LLM down → rules + relevance still returned
+- [x] Error contract: `{"error": {"code", "message"}}`; bad JSON / missing fields → 400 (not FastAPI's default 422); unexpected errors → 500 with no internals
+- [x] **Missing-subtopic check:** the LLM listed 5–6 "missing" subtopics on every page, and 4 of MDN's 5 had their own headings ("Vary", "Shared cache", "Reload"…). Fix: prompt asks only for gaps essential to this query (empty list is normal), and a subtopic is dropped when one heading contains all its distinctive words. MDN 5 → 2 plausible gaps, web.dev 5 → 0, razorpay 6 → 4 real ones
+- [x] Live over HTTP: MDN **73**, web.dev **78**, razorpay.com **56**; 8.8–14.7 s per audit; metadata IP → 403 in 0.4 s; excalidraw.com → 422 in 0.5 s
 
 **Done when:** `/api/audit` returns a valid response for 3 URLs and every point traces to a formula.
 **Explain-check:** Walk through how each of the 100 points is earned on one real result.
@@ -326,7 +342,7 @@ Settle these in Phase 0. A few of them change how later phases are built.
 | 2 | 3. Chunking (+ freeze + label) | ☑ code · ☐ labels |
 | 2 | 4. Embeddings + ranking | ☑ |
 | 2 | 5. LLM analysis | ☑ |
-| 2 | 6. Scoring + API | ☐ |
+| 2 | 6. Scoring + API | ☑ (thresholds provisional) |
 | 3 | 7. UI | ☐ |
 | 3 | 7b. DOCX report | ☐ |
 | 3 | 8. Deploy | ☐ |

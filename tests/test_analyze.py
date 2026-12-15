@@ -208,3 +208,32 @@ def test_outline_is_capped():
     heads = [{"level": 2, "text": f"H {i}"} for i in range(A.MAX_OUTLINE + 5)]
     prompt = A.build_prompt("q", "t", heads, CHUNKS[:1], "")
     assert "(5 more headings)" in prompt
+
+
+def test_subtopic_with_its_own_heading_is_dropped():
+    heads = [{"level": 2, "text": "Vary"}, {"level": 2, "text": "Shared cache"}, {"level": 2, "text": "Reload"}]
+    kept, dropped = A.check_subtopics(
+        ["Vary header impact", "Proxy cache behavior", "Client-side reload behavior", "Clock skew"],
+        heads, "how does the browser decide if a cached response is still fresh")
+    assert dropped == ["Vary header impact"]  # "header", "impact" are generic: only "vary" is distinctive
+    assert kept == ["Proxy cache behavior", "Client-side reload behavior", "Clock skew"]  # not every word in one heading
+
+
+def test_real_gap_is_kept_even_when_words_overlap_the_query():
+    heads = [{"level": 2, "text": "Payment Gateway"}, {"level": 2, "text": "Accept payments in store"}]
+    kept, dropped = A.check_subtopics(["UPI payment support", "Supported credit and debit cards"], heads,
+                                      "what payment methods does razorpay support")
+    assert kept == ["UPI payment support", "Supported credit and debit cards"] and dropped == []
+
+
+def test_dropped_subtopics_reported(fake):
+    fake(good(missing_subtopics=["Hidden fees", "Contract length"]))
+    heads = HEADINGS + [{"level": 3, "text": "Hidden fees to check"}]
+    r = A.analyze("how much does a CRM cost", "CRM guide", heads, CHUNKS, "")
+    assert r.analysis["missing_subtopics"] == ["Contract length"]
+    assert r.dropped_subtopics == ["Hidden fees"]
+
+
+def test_subtopic_made_only_of_query_words_is_kept():
+    kept, _ = A.check_subtopics(["CRM cost"], [{"level": 2, "text": "What does a CRM cost?"}], "how much does a CRM cost")
+    assert kept == ["CRM cost"]  # nothing distinctive to match on, so no evidence it's covered
