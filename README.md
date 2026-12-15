@@ -11,7 +11,27 @@ Given a URL and a target query, it returns:
 - **concrete fixes**: vague claims to sharpen (quotes verified word for word), missing subtopics, suggested FAQs, an answer-first intro
 - a **client-ready report**: PDF (browser print), editable DOCX, Markdown, JSON
 
-> Status: built and deployed. The evaluation on a hand-labelled set of 24 pages (accuracy, hit@k, ablations, latency) is in progress and will be reported here with real numbers only.
+## Evaluation
+
+17 real pages (explainers, product pages, docs), one target query each, labelled by hand and blind
+(no model output shown while labelling). Page HTML is frozen by SHA-256 so labels and runs use the
+same bytes. Run: [`eval/runs/20261215-222423-baseline`](eval/runs/20261215-222423-baseline/report.md), every page audited twice.
+
+| Metric | Result | n |
+|---|---|---|
+| Verdict agreement ("answers the query directly") | **75%** (TP 7, TN 5, FP 4, FN 0) | 16 |
+| Best passage, dense ranking: hit@1 / hit@3 / MRR | **54% / 85% / 0.73** | 13 |
+| Best passage, lexical-overlap ranking (ablation) | 31% / 62% / 0.50 | 13 |
+| LLM's best-passage pick matches the label | 69% | 13 |
+| Structured output valid on first try | **100%** | 16 |
+| Latency per audit, excl. fetch (median / p90) | 16 s / 45 s | 17 |
+| Score change between two runs (median / max) | 2 / 12 points | 17 |
+
+- Dense retrieval beats lexical overlap on every ranking metric, which supports the PRD's choice of embeddings over BM25 for single-page retrieval.
+- The LLM errs towards "yes" (4 false positives, 0 false negatives): it is generous about whether a page answers the query.
+- Labelled best passages score higher cosine than the rest (AUC 0.85); the strong-match threshold (0.70) and the score ramp (0.67–0.77) are now calibrated from this run instead of guessed.
+- Worst-case latency comes from model overload and the fallback model; 6 of 16 analyses used the fallback.
+- Small sample, one annotator: treat these as indicative, not definitive.
 
 ## How it works
 
@@ -47,7 +67,7 @@ No LangChain or LlamaIndex: every step is plain Python you can read.
 | Credibility signals | 15 | author, date, JSON-LD, title, meta description |
 | Topic coverage | 15 | missing subtopics, query-term coverage |
 
-Weights are v1 design heuristics. Relevance thresholds are provisional until calibrated on the labelled set; every response says so (`score.calibrated`).
+Weights are v1 design heuristics. Relevance thresholds are calibrated on the labelled set (see Evaluation).
 
 ## Run locally
 

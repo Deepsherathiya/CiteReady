@@ -21,11 +21,14 @@ from __future__ import annotations
 
 WEIGHTS = {"relevance": 25, "structure": 25, "evidence": 20, "credibility": 15, "coverage": 15}
 
-# --- provisional relevance calibration (see module docstring)
-COSINE_FLOOR = 0.60  # top passage at or below this earns 0 for "best match strength"
-COSINE_CEIL = 0.80  # at or above this earns full points
-STRONG_MATCH = 0.72  # a chunk at or above this counts as a strong match
-CALIBRATED = False
+# --- relevance calibration (eval run 20261215-222423-baseline, 17 hand-labelled pages, 1 annotator)
+# Top cosine ranged 0.67–0.77 across all pages, so the ramp spans that band instead of the old guess
+# (0.60–0.80). STRONG_MATCH is the Youden-J cut-off separating labelled best passages from the rest
+# (TPR 0.92, FPR 0.27, AUC 0.85). Small sample: re-check as labels grow.
+COSINE_FLOOR = 0.67  # lowest top cosine seen on any page
+COSINE_CEIL = 0.77  # highest top cosine on a page you labelled as answering the query
+STRONG_MATCH = 0.70
+CALIBRATED = True
 
 CHUNK_BAND = (40, 300)  # words; passages in this band stand alone well
 

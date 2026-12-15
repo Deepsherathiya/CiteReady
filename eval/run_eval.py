@@ -265,7 +265,7 @@ def main():
     labels = load_labels()
 
     if a.metrics_only:
-        folder = Path(a.metrics_only)
+        folder = Path(a.metrics_only).resolve()
         meta = json.loads((folder / "metrics.json").read_text(encoding="utf-8"))["meta"]
         results = json.loads((folder / "results.json").read_text(encoding="utf-8"))
     else:

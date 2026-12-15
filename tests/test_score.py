@@ -18,7 +18,7 @@ def rules(**over):
 
 
 CHUNKS = [{"id": i, "word_count": 150} for i in range(4)]
-RANKING = [{"id": 0, "relevance": 0.85}, {"id": 1, "relevance": 0.80}, {"id": 2, "relevance": 0.75}, {"id": 3, "relevance": 0.6}]
+RANKING = [{"id": 0, "relevance": 0.85}, {"id": 1, "relevance": 0.80}, {"id": 2, "relevance": 0.75}, {"id": 3, "relevance": 0.6}]  # 3 strong
 ANALYSIS = {"answers_query_directly": True, "vague_claims": [], "missing_subtopics": []}
 COVERAGE = {"terms": ["crm", "cost"], "page": 1.0, "top_passage": 1.0, "missing_from_page": []}
 
@@ -30,7 +30,7 @@ def item(result, component, label):
 def test_perfect_page_scores_100():
     r = S.score(rules(), CHUNKS, RANKING, ANALYSIS, COVERAGE)
     assert r["total"] == 100 and r["components"] == S.WEIGHTS
-    assert r["max_available"] == 100 and not r["partial"] and r["calibrated"] is False
+    assert r["max_available"] == 100 and not r["partial"] and r["calibrated"] is True
 
 
 def test_worst_page_scores_0():
@@ -41,7 +41,7 @@ def test_worst_page_scores_0():
     analysis = {"answers_query_directly": False, "vague_claims": [{}] * 5, "missing_subtopics": ["x"] * 6}
     cov = {"terms": ["a"], "page": 0.0, "top_passage": 0.0, "missing_from_page": ["a"]}
     chunks = [{"id": 0, "word_count": 500}]
-    r = S.score(bad, chunks, [{"id": 0, "relevance": 0.55}], analysis, cov)
+    r = S.score(bad, chunks, [{"id": 0, "relevance": 0.50}], analysis, cov)
     assert r["total"] == 0
 
 
@@ -56,7 +56,8 @@ def test_total_is_sum_of_components_and_items_sum_to_weights():
 
 
 def test_match_strength_ramp():
-    for top, pts in [(0.60, 0), (0.70, 5), (0.80, 10), (0.95, 10), (0.5, 0)]:
+    mid = (S.COSINE_FLOOR + S.COSINE_CEIL) / 2
+    for top, pts in [(S.COSINE_FLOOR, 0), (mid, 5), (S.COSINE_CEIL, 10), (0.95, 10), (0.5, 0)]:
         r = S.score(rules(), CHUNKS, [{"id": 0, "relevance": top}], ANALYSIS, COVERAGE)
         assert item(r, "relevance", "Best passage match strength")["points"] == pts
 
