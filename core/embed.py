@@ -23,64 +23,33 @@ guessed, and relative position matters as much as the raw number.
 
 from __future__ import annotations
 
-import os
 import re
 from typing import Callable
 
 import numpy as np
 
 from core.chunk import embedding_text
+from core import gemini
 from core.errors import ModelUnavailable
 
 EMBED_DIM = 768  # gemini-embedding-001 supports 768/1536/3072 (Matryoshka); 768 keeps payloads small
 BATCH_SIZE = 100  # max texts per embed request
-TIMEOUT_MS = 20_000
-ATTEMPTS = 2  # first try + one retry on 429/5xx
 
 # embed(texts, task_type) -> array of shape (len(texts), dim)
 Embedder = Callable[[list[str], str], np.ndarray]
-
-_client = None
-
-
-def _get_client():
-    global _client
-    if _client is None:
-        from google import genai
-        from google.genai import types
-
-        key = os.getenv("GEMINI_API_KEY")
-        if not key:  # local dev: read .env; on Vercel the env var is set directly
-            from dotenv import load_dotenv
-            load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env"))
-            key = os.getenv("GEMINI_API_KEY")
-        if not key:
-            raise ModelUnavailable("GEMINI_API_KEY is not configured.", code="missing_api_key")
-        _client = genai.Client(
-            api_key=key,
-            http_options=types.HttpOptions(
-                timeout=TIMEOUT_MS,
-                retry_options=types.HttpRetryOptions(attempts=ATTEMPTS, http_status_codes=[429, 500, 502, 503, 504]),
-            ),
-        )
-    return _client
-
-
-def embed_model() -> str:
-    return os.getenv("GEMINI_EMBED_MODEL", "gemini-embedding-001")
 
 
 def gemini_embed(texts: list[str], task_type: str) -> np.ndarray:
     """Embed texts in batches with the Gemini API. Raises ModelUnavailable (503) on failure."""
     from google.genai import errors, types
 
-    client = _get_client()
+    client = gemini.get_client()
     vectors: list[list[float]] = []
     for start in range(0, len(texts), BATCH_SIZE):
         batch = texts[start:start + BATCH_SIZE]
         try:
             resp = client.models.embed_content(
-                model=embed_model(),
+                model=gemini.embed_model(),
                 contents=batch,
                 config=types.EmbedContentConfig(task_type=task_type, output_dimensionality=EMBED_DIM),
             )

@@ -4,6 +4,8 @@ Run:  .venv\\Scripts\\python scripts\\try_page.py https://example.com/article [m
 Add --save to keep the HTML in tests/fixtures/live/ (git-ignored) for offline experiments.
 Add --chunks to list every chunk with its heading path and word count.
 Add --query "your question" to rank chunks by relevance (calls the Gemini embedding API).
+Add --analyze (with --query) to run the LLM analysis on the top passages.
+A path to a local .html file works in place of a URL (no fetch, for fixtures).
 """
 
 import re
@@ -16,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 from core.chunk import chunk  # noqa: E402
+from core.analyze import analyze  # noqa: E402
 from core.embed import dense_rank, keyword_coverage, lexical_rank  # noqa: E402
 from core.errors import AuditError  # noqa: E402
 from core.extract import extract  # noqa: E402
@@ -25,13 +28,18 @@ from core.rules import run_rules  # noqa: E402
 LIVE = Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "live"
 
 
-def main(urls: list[str], save: bool, show_chunks: bool, query: str | None):
+def main(urls: list[str], save: bool, show_chunks: bool, query: str | None, run_llm: bool = False):
     for url in urls:
         print("=" * 80)
         print(url)
         t = time.monotonic()
         try:
-            fr = fetch(url)
+            if Path(url).is_file():  # local fixture: skip the fetch
+                html = Path(url).read_text(encoding="utf-8")
+                fr = type("F", (), {"html": html, "final_url": f"https://local.test/{Path(url).name}",
+                                    "redirects": [], "size_bytes": len(html.encode())})()
+            else:
+                fr = fetch(url)
             page = extract(fr.html, fr.final_url)
         except AuditError as e:
             print(f"  ERROR {e.status} {e.code}: {e.message}  ({time.monotonic() - t:.1f}s)")
@@ -64,13 +72,39 @@ def main(urls: list[str], save: bool, show_chunks: bool, query: str | None):
                 path = " > ".join(p[:35] for p in c["heading_path"]) or "(no heading)"
                 flags = ("Q " if c["heading_is_question"] else "") + ("# " if c["has_numbers"] else "") + ("M" if c["merged_paths"] else "")
                 print(f"    {c['id']:>2} {c['word_count']:>4}w {flags:6} {path[:90]}")
-        if query:
-            show_ranking(query, page, cr.chunks)
         rules = run_rules(page, cr.chunks)
+        if query:
+            dense = show_ranking(query, page, cr.chunks)
+            if run_llm and dense:
+                by_id = {c["id"]: c for c in cr.chunks}
+                show_analysis(query, page, [by_id[r["id"]] for r in dense], rules)
         counts = {s: sum(r["status"] == s for r in rules) for s in ("pass", "warn", "fail")}
         print(f"  rules       : {counts['pass']} pass, {counts['warn']} warn, {counts['fail']} fail")
         for r in rules:
             print(f"    {r['status'].upper():4}  {r['label'][:42]:42}  {r['detail'][:90]}")
+
+
+def show_analysis(query, page, ranked_chunks, rules):
+    from core.rules import summarize
+    try:
+        r = analyze(query, page.title, page.headings, ranked_chunks, summarize(rules))
+    except AuditError as e:
+        print(f"  analysis    : ERROR {e.status} {e.code}: {e.message}")
+        return
+    print(f"  analysis    : {r.model}, {r.latency_s}s, attempts {r.attempts}, first-try valid {r.first_try_valid}, "
+          f"partial {r.partial}, claims dropped {len(r.dropped_claims)}, best-id fallback {r.best_passage_fallback}")
+    a = r.analysis or {}
+    print(f"    answers directly : {a.get('answers_query_directly')}   best passage #{a.get('best_passage_chunk_id')}: {a.get('best_passage_reason')}")
+    print(f"    missing subtopics: {a.get('missing_subtopics')}")
+    for c in a.get("vague_claims", []):
+        print(f"    vague  #{c['chunk_id']}: {c['text']!r}  ->  {c['suggestion']!r}")
+    for d in r.dropped_claims:
+        print(f"    DROPPED #{d['chunk_id']} ({d['reason']}): {d['text']!r}")
+    for f in a.get("suggested_faqs", []):
+        print(f"    faq    : {f['question']}  ->  {f['answer'][:110]!r}")
+    print(f"    intro ({len(a.get('intro_rewrite', '').split())}w): {a.get('intro_rewrite')!r}")
+    for e in r.errors:
+        print(f"    ERROR  : {e}")
 
 
 def show_ranking(query: str, page, chunks: list[dict]):
@@ -79,7 +113,7 @@ def show_ranking(query: str, page, chunks: list[dict]):
         dense = dense_rank(query, chunks)
     except AuditError as e:
         print(f"  ranking     : ERROR {e.status} {e.code}: {e.message}")
-        return
+        return None
     took = time.monotonic() - t
     by_id = {c["id"]: c for c in chunks}
     scores = [r["relevance"] for r in dense]
@@ -94,6 +128,7 @@ def show_ranking(query: str, page, chunks: list[dict]):
     print(f"  lexical top3: " + ", ".join(f"#{r['id']} ({r['relevance']:.2f})" for r in lex[:3]))
     cov = keyword_coverage(query, page.main_text, by_id[dense[0]["id"]])
     print(f"  keywords    : terms {cov['terms']}, page {cov['page']:.0%}, top passage {cov['top_passage']:.0%}, missing {cov['missing_from_page']}")
+    return dense
 
 
 if __name__ == "__main__":
@@ -106,4 +141,4 @@ if __name__ == "__main__":
     args = [a for a in argv if not a.startswith("--")]
     if not args:
         sys.exit(__doc__)
-    main(args, save="--save" in argv, show_chunks="--chunks" in argv, query=query)
+    main(args, save="--save" in argv, show_chunks="--chunks" in argv, query=query, run_llm="--analyze" in argv)

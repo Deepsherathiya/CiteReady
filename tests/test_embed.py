@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from core import embed as E
+from core import gemini
 from core.errors import ModelUnavailable
 
 
@@ -109,7 +110,7 @@ class FakeModels:
 def fake_client(monkeypatch):
     def install(**kwargs):
         models = FakeModels(**kwargs)
-        monkeypatch.setattr(E, "_client", type("C", (), {"models": models})())
+        monkeypatch.setattr(gemini, "_client", type("C", (), {"models": models})())
         return models
     return install
 
@@ -143,11 +144,11 @@ def test_incomplete_response_rejected(fake_client):
 
 
 def test_missing_key_is_503(monkeypatch):
-    monkeypatch.setattr(E, "_client", None)
+    monkeypatch.setattr(gemini, "_client", None)
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.setattr("dotenv.load_dotenv", lambda *a, **k: None)
     with pytest.raises(ModelUnavailable) as e:
-        E._get_client()
+        gemini.get_client()
     assert e.value.code == "missing_api_key"
 
 
