@@ -162,8 +162,8 @@ async function open(id) {
   const list = el("div", {});
   const pick = (v) => { for (const c of list.children) c.classList.toggle("picked", c.dataset.id === v); };
   for (const c of p.chunks) {
-    const text = el("div", { class: "text" + (c.word_count > 70 ? " clamped" : "") }, c.text);
-    const more = c.word_count > 70 ? el("button", { class: "more", type: "button", onclick: (e) => { text.classList.toggle("clamped"); e.target.textContent = text.classList.contains("clamped") ? "show all" : "show less"; } }, "show all") : null;
+    const text = el("div", { class: "text" }, c.text);
+    const more = null;
     list.append(el("div", { class: "chunk", "data-id": String(c.id) },
       el("label", {}, el("input", { type: "radio", name: "best", value: String(c.id), checked: L.best_passage_chunk_id === String(c.id), onchange: () => pick(String(c.id)) }),
         el("span", {}, el("span", { class: "path" }, c.heading_path.join(" › ") || "(no heading)"), el("span", { class: "muted small" }, `  · chunk ${c.id} · ${c.word_count} words`))),

@@ -1,9 +1,9 @@
 url,query,answers_query_directly,best_passage_chunk_id,best_passage_anchor,notes
 https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/,"What is a DDoS attack, how does it work, and how can a website defend against one?",,,,
 https://aws.amazon.com/what-is/cloud-computing/,What is cloud computing and what are its main benefits for businesses?,,,,
-https://www.shopify.com/blog/what-is-ecommerce,What is ecommerce and what do beginners need to start an online store?,,,,
+https://www.shopify.com/blog/what-is-ecommerce,What is ecommerce and what do beginners need to start an online store?,no,16,"How to start an ecommerce business :: If you’ve decided to start an online business, begin by","Provides practical steps for starting an ecommerce business, but the definition of ecommerce is covered in a separate passage."
 https://stripe.com/resources/more/what-is-a-payment-gateway,What is a payment gateway and how does it securely process online payments?,,,,
-https://www.atlassian.com/agile/project-management,What is agile project management and when should a team use it?,,,,
+https://www.atlassian.com/agile/project-management,What is agile project management and when should a team use it?,no,0,What is Agile Project Management? :: Key Takeaways Agile project management (APM) is an iterative approach,
 https://blog.hubspot.com/marketing/digital-marketing,What is digital marketing and which channels should a small business consider?,,,,
 https://developers.google.com/machine-learning/crash-course,What machine learning concepts should a beginner learn first?,,,,
 https://github.blog/2023-06-08-how-to-use-github-copilot/,How can developers use an AI coding assistant to improve their workflow?,,,,
