@@ -3,16 +3,165 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CiteReady</title>
+  <title>CiteReady · GEO readiness audit</title>
+  <meta name="description" content="Check how likely a page is to be retrieved and quoted by AI answer engines for a target query, with concrete fixes.">
+  <!-- Set the theme before CSS paints, so there is no flash of the wrong theme. -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Placeholder until Phase 7 (UI). -->
-  <h1>CiteReady</h1>
-  <p>API status: <span id="status">checking…</span></p>
-  <script>
-    fetch("/api/health").then(r => r.json())
-      .then(d => { document.getElementById("status").textContent = d.ok ? "ok" : "down"; })
-      .catch(() => { document.getElementById("status").textContent = "unreachable"; });
-  </script>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="./" aria-label="CiteReady home">CiteReady</a>
+      <nav class="header-actions" aria-label="Site">
+        <a class="icon-link" id="github-link" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- A. Landing / input -->
+    <section id="landing" class="wrap landing" aria-labelledby="hero-title">
+      <div class="hero">
+        <h1 id="hero-title" class="display">Will AI answer engines quote this page?</h1>
+        <p class="lede">Audit one page against the question it should answer. See the passage an engine would most likely quote, a readiness score you can explain line by line, and the fixes that would help.</p>
+      </div>
+
+      <form id="audit-form" class="card input-card" novalidate>
+        <div class="field">
+          <label for="url">Page URL</label>
+          <input id="url" name="url" type="url" inputmode="url" autocomplete="url" placeholder="https://example.com/guide" required>
+        </div>
+        <div class="field">
+          <label for="query">Target query</label>
+          <input id="query" name="query" type="text" autocomplete="off" placeholder="how to choose a CRM for a small agency" minlength="3" maxlength="200" required>
+          <p class="hint" id="query-hint">The question this page should answer, as a searcher would ask it.</p>
+        </div>
+        <div class="form-actions">
+          <button id="run-button" class="button button-primary" type="submit">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="button-label">Run audit</span>
+          </button>
+          <p class="status" id="form-status" role="status" aria-live="polite"></p>
+        </div>
+        <div id="form-error" class="notice notice-bad" role="alert" hidden></div>
+      </form>
+
+      <div class="examples" aria-labelledby="examples-title">
+        <h2 id="examples-title" class="section-label">See an example</h2>
+        <p class="muted small">Pre-run reports. These load instantly and work even when the live audit is unavailable.</p>
+        <ul id="example-list" class="example-list"></ul>
+      </div>
+    </section>
+
+    <!-- B. Loading -->
+    <section id="loading" class="wrap" hidden>
+      <p class="status loading-status" role="status" aria-live="polite">Running audit… this usually takes 10–20 seconds.</p>
+      <div class="summary skeleton-summary" aria-hidden="true">
+        <div class="skeleton skeleton-ring"></div>
+        <div class="skeleton-lines">
+          <div class="skeleton skeleton-line w-60"></div>
+          <div class="skeleton skeleton-line w-90"></div>
+          <div class="skeleton skeleton-line w-80"></div>
+          <div class="skeleton skeleton-line w-90"></div>
+          <div class="skeleton skeleton-line w-70"></div>
+        </div>
+      </div>
+      <div class="skeleton skeleton-tabs" aria-hidden="true"></div>
+      <div class="skeleton skeleton-block" aria-hidden="true"></div>
+    </section>
+
+    <!-- C. Results -->
+    <section id="results" class="wrap results" hidden aria-labelledby="result-title">
+      <p class="print-only print-header" id="print-header"></p>
+
+      <div class="summary card">
+        <div class="score-block">
+          <svg class="score-ring" viewBox="0 0 120 120" role="img" aria-labelledby="score-ring-label">
+            <title id="score-ring-label">Score</title>
+            <circle class="ring-track" cx="60" cy="60" r="52"/>
+            <circle class="ring-value" id="ring-value" cx="60" cy="60" r="52"/>
+          </svg>
+          <div class="score-number">
+            <span class="display" id="score-total">0</span>
+            <span class="score-of">/ 100</span>
+          </div>
+          <p class="score-band" id="score-band"></p>
+        </div>
+
+        <div class="summary-body">
+          <h2 class="page-title display" id="result-title"></h2>
+          <p class="page-meta">
+            <a id="result-url" href="#" target="_blank" rel="noopener noreferrer"></a>
+          </p>
+          <p class="page-meta muted small" id="result-query"></p>
+          <p class="page-meta muted small" id="result-fetched"></p>
+          <dl class="components" id="components"></dl>
+          <p class="muted small" id="score-note"></p>
+        </div>
+      </div>
+
+      <div id="result-notices"></div>
+
+      <div class="tabs" role="tablist" aria-label="Audit sections">
+        <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
+        <button role="tab" id="tab-passages" aria-controls="panel-passages" aria-selected="false" tabindex="-1">Passages</button>
+        <button role="tab" id="tab-fixes" aria-controls="panel-fixes" aria-selected="false" tabindex="-1">Fixes</button>
+        <button role="tab" id="tab-technical" aria-controls="panel-technical" aria-selected="false" tabindex="-1">Technical</button>
+      </div>
+
+      <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0" class="panel">
+        <h3 class="print-only panel-print-title">Overview</h3>
+      </div>
+      <div role="tabpanel" id="panel-passages" aria-labelledby="tab-passages" tabindex="0" class="panel" hidden>
+        <h3 class="print-only panel-print-title">Passages</h3>
+      </div>
+      <div role="tabpanel" id="panel-fixes" aria-labelledby="tab-fixes" tabindex="0" class="panel" hidden>
+        <h3 class="print-only panel-print-title">Fixes</h3>
+      </div>
+      <div role="tabpanel" id="panel-technical" aria-labelledby="tab-technical" tabindex="0" class="panel" hidden>
+        <h3 class="print-only panel-print-title">Technical</h3>
+      </div>
+
+      <div class="actions" role="group" aria-label="Report actions">
+        <button class="button" type="button" id="dl-pdf">Download PDF</button>
+        <button class="button" type="button" id="dl-docx">
+          <span class="spinner" aria-hidden="true"></span><span class="button-label">Download DOCX</span>
+        </button>
+        <button class="button" type="button" id="dl-md">Download Markdown</button>
+        <button class="button" type="button" id="dl-json">Download JSON</button>
+        <button class="button button-primary" type="button" id="new-audit">New audit</button>
+      </div>
+      <div id="docx-error" class="notice notice-bad" role="alert" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="muted small">CiteReady estimates how ready a page is to be quoted by AI answer engines. It does not measure real citations. Score weights are v1 design heuristics, and each report says whether its relevance thresholds have been calibrated on labelled pages yet.</p>
+    </div>
+  </footer>
+
+  <template id="copy-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg></template>
+
+  <script src="app.js" defer></script>
 </body>
 </html>

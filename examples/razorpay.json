@@ -1,0 +1,554 @@
+{
+ "meta": {
+  "url": "https://razorpay.com",
+  "final_url": "https://razorpay.com",
+  "query": "what payment methods does razorpay support",
+  "title": "Razorpay - Best Payment Solution for Online Payments India",
+  "lang": "en-IN",
+  "fetched_at": "2026-12-15T14:57:40+00:00",
+  "word_count": 2254,
+  "main_source": "trafilatura",
+  "warnings": [],
+  "models": {
+   "llm": "gemini-3.5-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.35,
+   "extract": 1.29,
+   "embed": 1.97,
+   "llm": 4.94,
+   "total": 8.55
+  }
+ },
+ "score": {
+  "total": 56,
+  "max_available": 100.0,
+  "partial": false,
+  "components": {
+   "relevance": 6,
+   "structure": 22,
+   "evidence": 14,
+   "credibility": 9,
+   "coverage": 5
+  },
+  "breakdown": {
+   "relevance": {
+    "points": 6,
+    "max": 25,
+    "max_available": 25.0,
+    "items": [
+     {
+      "label": "Best passage match strength",
+      "points": 5.63,
+      "max": 10.0,
+      "detail": "top cosine 0.713 (0 pts at ≤0.6, full at ≥0.8)"
+     },
+     {
+      "label": "Passages that strongly match",
+      "points": 0.0,
+      "max": 5.0,
+      "detail": "0 passages at ≥0.72 cosine"
+     },
+     {
+      "label": "Answers the query directly",
+      "points": 0.0,
+      "max": 10.0,
+      "detail": "no passage answers the query on its own"
+     }
+    ]
+   },
+   "structure": {
+    "points": 22,
+    "max": 25,
+    "max_available": 25.0,
+    "items": [
+     {
+      "label": "Heading hierarchy",
+      "points": 5.0,
+      "max": 5.0,
+      "detail": "107 headings, no skips"
+     },
+     {
+      "label": "Question-style headings",
+      "points": 6.0,
+      "max": 6.0,
+      "detail": "24 question headings (2 pts each, max 3)"
+     },
+     {
+      "label": "FAQ section or schema",
+      "points": 3.0,
+      "max": 4.0,
+      "detail": "“Frequently asked questions” section (no FAQPage schema)"
+     },
+     {
+      "label": "Passages of quotable length",
+      "points": 5.62,
+      "max": 6.0,
+      "detail": "15 of 16 passages are 40–300 words"
+     },
+     {
+      "label": "Single H1",
+      "points": 2.0,
+      "max": 4.0,
+      "detail": "4 H1s found (some repeated, often mobile/desktop copies of one banner): “Razorpay for FREE”; “Razorpay — India's All-in-One Finance Platform”"
+     }
+    ]
+   },
+   "evidence": {
+    "points": 14,
+    "max": 20,
+    "max_available": 20.0,
+    "items": [
+     {
+      "label": "Specific figures in passages",
+      "points": 10.0,
+      "max": 10.0,
+      "detail": "75% of passages contain a figure (full points at 50%)"
+     },
+     {
+      "label": "Links to outside sources",
+      "points": 0.0,
+      "max": 5.0,
+      "detail": "0 outbound links in the main content"
+     },
+     {
+      "label": "Few vague claims",
+      "points": 4.0,
+      "max": 5.0,
+      "detail": "1 verified vague claim (−1 pt each)"
+     }
+    ]
+   },
+   "credibility": {
+    "points": 9,
+    "max": 15,
+    "max_available": 15.0,
+    "items": [
+     {
+      "label": "Author",
+      "points": 0.0,
+      "max": 4.0,
+      "detail": "No author found"
+     },
+     {
+      "label": "Published or updated date",
+      "points": 2.0,
+      "max": 4.0,
+      "detail": "published 2026-12-10 guessed from page text; not in markup"
+     },
+     {
+      "label": "Structured data",
+      "points": 4.0,
+      "max": 4.0,
+      "detail": "Organization, Person, Country, ContactPoint, SoftwareApplication, Offer +1 more"
+     },
+     {
+      "label": "Title",
+      "points": 1.5,
+      "max": 1.5,
+      "detail": "58 characters"
+     },
+     {
+      "label": "Meta description",
+      "points": 1.5,
+      "max": 1.5,
+      "detail": "151 characters"
+     }
+    ]
+   },
+   "coverage": {
+    "points": 5,
+    "max": 15,
+    "max_available": 15.0,
+    "items": [
+     {
+      "label": "Covers the expected subtopics",
+      "points": 2.0,
+      "max": 10.0,
+      "detail": "4 missing subtopics (−2 pts each)"
+     },
+     {
+      "label": "Uses the searcher's words",
+      "points": 3.25,
+      "max": 5.0,
+      "detail": "query terms found: 75% on the page, 50% in the top passage"
+     }
+    ]
+   }
+  },
+  "calibrated": false
+ },
+ "rules": [
+  {
+   "id": "title",
+   "label": "Title present, 10–60 characters",
+   "status": "pass",
+   "detail": "58 characters",
+   "value": 58
+  },
+  {
+   "id": "meta_description",
+   "label": "Meta description, 50–160 characters",
+   "status": "pass",
+   "detail": "151 characters",
+   "value": 151
+  },
+  {
+   "id": "single_h1",
+   "label": "Exactly one H1",
+   "status": "warn",
+   "detail": "4 H1s found (some repeated, often mobile/desktop copies of one banner): “Razorpay for FREE”; “Razorpay — India's All-in-One Finance Platform”",
+   "value": 4
+  },
+  {
+   "id": "heading_hierarchy",
+   "label": "Heading hierarchy has no skipped levels",
+   "status": "pass",
+   "detail": "107 headings, no skips",
+   "value": 0
+  },
+  {
+   "id": "question_headings",
+   "label": "At least one H2/H3 phrased as a question",
+   "status": "pass",
+   "detail": "24 found, e.g. “What is Razorpay?”",
+   "value": 24
+  },
+  {
+   "id": "faq",
+   "label": "FAQ section or FAQPage schema",
+   "status": "pass",
+   "detail": "“Frequently asked questions” section (no FAQPage schema)",
+   "value": 1
+  },
+  {
+   "id": "structured_data",
+   "label": "Structured data (JSON-LD)",
+   "status": "pass",
+   "detail": "Organization, Person, Country, ContactPoint, SoftwareApplication, Offer +1 more",
+   "value": 7
+  },
+  {
+   "id": "author",
+   "label": "Author signal",
+   "status": "fail",
+   "detail": "No author found",
+   "value": null
+  },
+  {
+   "id": "date",
+   "label": "Published or updated date",
+   "status": "warn",
+   "detail": "published 2026-12-10 guessed from page text; not in markup",
+   "value": "heuristic"
+  },
+  {
+   "id": "specificity",
+   "label": "Specific numbers and stats in passages",
+   "status": "pass",
+   "detail": "12 of 16 passages (75%) contain a figure",
+   "value": 0.75
+  },
+  {
+   "id": "outbound_citations",
+   "label": "Cites outside sources",
+   "status": "warn",
+   "detail": "No links to other sites in the main content",
+   "value": 0
+  },
+  {
+   "id": "content_depth",
+   "label": "Content depth",
+   "status": "pass",
+   "detail": "2254 words: long",
+   "value": 2254
+  }
+ ],
+ "chunks": [
+  {
+   "id": 0,
+   "heading_path": [],
+   "heading_level": 0,
+   "heading_is_question": false,
+   "word_count": 159,
+   "has_numbers": true,
+   "has_list": true,
+   "relevance": 0.6989,
+   "rank": 2,
+   "text": "Accept International Payments with Razorpay. razorpay vulcan We built India's First AI Payments Foundation Model Accept International Payments with Razorpay. razorpay vulcan We built India's …"
+  },
+  {
+   "id": 1,
+   "heading_path": [
+    "The all in one finance platform you’ve been looking for"
+   ],
+   "heading_level": 2,
+   "heading_is_question": false,
+   "word_count": 118,
+   "has_numbers": false,
+   "has_list": true,
+   "relevance": 0.6765,
+   "rank": 4,
+   "text": "Build AI Native new Accept Payments ##### Payment Gateway Offer a seamless payment experience on your website or app CTR Pre-signup flow PG Payment Gateway …"
+  },
+  {
+   "id": 2,
+   "heading_path": [
+    "The all in one finance platform you’ve been looking for"
+   ],
+   "heading_level": 2,
+   "heading_is_question": false,
+   "word_count": 214,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.7127,
+   "rank": 1,
+   "text": "With Razorpay, you can: 02 / 06 Accept Payments Payment Gateway Offer a seamless payment experience on your website or app CTR Pre-signup flow PG …"
+  },
+  {
+   "id": 3,
+   "heading_path": [
+    "The all in one finance platform you’ve been looking for"
+   ],
+   "heading_level": 2,
+   "heading_is_question": false,
+   "word_count": 214,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.6441,
+   "rank": 10,
+   "text": "Escrow Account Start Business Banking Forex Management Get effortless foreign funding management with expert support CTR Pre-signup flow X Forex Management Start Business Banking Accounting …"
+  },
+  {
+   "id": 4,
+   "heading_path": [
+    "The all in one finance platform you’ve been looking for",
+    "Powering every industry."
+   ],
+   "heading_level": 3,
+   "heading_is_question": false,
+   "word_count": 60,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.597,
+   "rank": 15,
+   "text": "Powering all disruptors. E-Commerce Empower your e-commerce business Streamline payment management with a unified dashboard, enabling both online and in-person payment collection while enhancing conversion …"
+  },
+  {
+   "id": 5,
+   "heading_path": [
+    "Powering every industry. Powering all disruptors.",
+    "Payments for your education business."
+   ],
+   "heading_level": 3,
+   "heading_is_question": false,
+   "word_count": 48,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.6186,
+   "rank": 12,
+   "text": "Effortlessly establish and monitor fee payments and vendor payouts for educational institutions, tutorials, or online courses, whether you have a website or not. + 21,000 …"
+  },
+  {
+   "id": 6,
+   "heading_path": [
+    "Powering every industry. Powering all disruptors.",
+    "Global Payment Solutions for IT & SaaS Providers"
+   ],
+   "heading_level": 3,
+   "heading_is_question": false,
+   "word_count": 48,
+   "has_numbers": true,
+   "has_list": false,
+   "relevance": 0.6071,
+   "rank": 13,
+   "text": "Seamlessly accept payments in over 100 currencies, facilitate customizable subscription payments, and efficiently execute vendor payouts. + 13,500 others The personalized payment solution for freelancers …"
+  },
+  {
+   "id": 7,
+   "heading_path": [
+    "Powering every industry. Powering all disruptors.",
+    "We have innovated at every instance, creating a disruption."
+   ],
+   "heading_level": 3,
+   "heading_is_question": false,
+   "word_count": 80,
+   "has_numbers": true,
+   "has_list": true,
+   "relevance": 0.6036,
+   "rank": 14,
+   "text": "##### MoneySaver Export Account ## Open a virtual account in 200+ countries, save up to 50% on international bank transfer charges. Receive ACH/SWIFT/SEPA/BACS payments ##### …"
+  },
+  {
+   "id": 8,
+   "heading_path": [
+    "Powering every industry. Powering all disruptors.",
+    "We have innovated at every instance, creating a disruption."
+   ],
+   "heading_level": 3,
+   "heading_is_question": false,
+   "word_count": 80,
+   "has_numbers": true,
+   "has_list": true,
+   "relevance": 0.6498,
+   "rank": 7,
+   "text": "CURL • JAVA • PYTHON • PHP • NODE JS • CURL • JAVA • PYTHON • PHP • NODE JS • CURL • JAVA …"
+  },
+  {
+   "id": 9,
+   "heading_path": [
+    "Razorpay is built"
+   ],
+   "heading_level": 2,
+   "heading_is_question": false,
+   "word_count": 63,
+   "has_numbers": true,
+   "has_list": true,
+   "relevance": 0.6434,
+   "rank": 11,
+   "text": "<for developers by developers> Try it out for yourself curl -X POST https://api.razorpay.com/v1/orders -U [YOUR_KEY_ID]:[YOUR_KEY_SECRET] -H 'content-type:application/json' -d '{ \"amount\": 500, \"currency\": \"INR\", \"receipt\": \"qwsaq1\", …"
+  },
+  {
+   "id": 10,
+   "heading_path": [
+    "Razorpay is built"
+   ],
+   "heading_level": 2,
+   "heading_is_question": false,
+   "word_count": 51,
+   "has_numbers": false,
+   "has_list": true,
+   "relevance": 0.677,
+   "rank": 3,
+   "text": "<for developers by developers> Integrations Find all popular platform SDKs, plugin, server integrations in our integration stack. API Reference Comprehensive documentation to build powerful payment …"
+  },
+  {
+   "id": 11,
+   "heading_path": [
+    "Razorpay is built"
+   ],
+   "heading_level": 2,
+   "heading_is_question": false,
+   "word_count": 50,
+   "has_numbers": false,
+   "has_list": false,
+   "relevance": 0.67,
+   "rank": 5,
+   "text": "<for developers by developers> Integrations Find all popular platform SDKs, plugin, server integrations in our integration stack. API Reference Comprehensive documentation to build powerful payment …"
+  },
+  {
+   "id": 12,
+   "heading_path": [
+    "Not a developer?"
+   ],
+   "heading_level": 2,
+   "heading_is_question": true,
+   "word_count": 19,
+   "has_numbers": false,
+   "has_list": false,
+   "relevance": 0.5406,
+   "rank": 16,
+   "text": "Our No-Code products have you covered <what html?> Not a developer? Our No-Code products have you covered <what html?>"
+  },
+  {
+   "id": 13,
+   "heading_path": [
+    "Not a developer?"
+   ],
+   "heading_level": 2,
+   "heading_is_question": true,
+   "word_count": 203,
+   "has_numbers": true,
+   "has_list": true,
+   "relevance": 0.6614,
+   "rank": 6,
+   "text": "Our No-Code products have you covered Razorpay grows with you! 1,50,000+ Businesses Nischay AG Co-founder, Jar #### RazorpayX works for most of our needs - …"
+  },
+  {
+   "id": 14,
+   "heading_path": [
+    "Razorpay grows with you!"
+   ],
+   "heading_level": 2,
+   "heading_is_question": false,
+   "word_count": 193,
+   "has_numbers": true,
+   "has_list": true,
+   "relevance": 0.6469,
+   "rank": 9,
+   "text": "1,50,000+ Businesses Nischay AG Co-founder, Jar #### RazorpayX works for most of our needs - be it our salaries, be it our compliance, be it …"
+  },
+  {
+   "id": 15,
+   "heading_path": [
+    "Razorpay grows with you!"
+   ],
+   "heading_level": 2,
+   "heading_is_question": false,
+   "word_count": 193,
+   "has_numbers": true,
+   "has_list": true,
+   "relevance": 0.6487,
+   "rank": 8,
+   "text": "1,50,000+ Businesses Nischay AG Co-founder, Jar ### RazorpayX works for most of our needs - be it our salaries, be it our compliance, be it …"
+  }
+ ],
+ "ranking_method": "dense",
+ "keyword_coverage": {
+  "terms": [
+   "payment",
+   "method",
+   "razorpay",
+   "support"
+  ],
+  "page": 0.75,
+  "top_passage": 0.5,
+  "missing_from_page": [
+   "method"
+  ]
+ },
+ "analysis": {
+  "answers_query_directly": false,
+  "best_passage_chunk_id": 2,
+  "best_passage_reason": "The page mentions general payment acceptance products like payment gateway and links, but fails to list specific payment methods supported.",
+  "missing_subtopics": [
+   "Credit and debit cards",
+   "UPI and Netbanking",
+   "Popular wallets",
+   "EMI options"
+  ],
+  "vague_claims": [
+   {
+    "chunk_id": 2,
+    "text": "Offer a seamless payment experience on your website or app",
+    "suggestion": "Accept payments via [supported payment methods, e.g., UPI, credit cards, debit cards, and netbanking] on your website or app"
+   }
+  ],
+  "suggested_faqs": [
+   {
+    "question": "What payment methods does Razorpay support?",
+    "answer": "Razorpay supports multiple payment methods including credit cards, debit cards, netbanking, UPI, and popular mobile wallets."
+   },
+   {
+    "question": "Does Razorpay support international payments?",
+    "answer": "Yes, Razorpay allows you to accept international payments and receive ACH, SWIFT, SEPA, and BACS transfers."
+   }
+  ],
+  "intro_rewrite": "Razorpay supports a comprehensive suite of payment methods including credit cards, debit cards, netbanking, UPI, and mobile wallets for online and in-store transactions."
+ },
+ "analysis_info": {
+  "first_try_valid": true,
+  "attempts": 1,
+  "partial": false,
+  "dropped_claims": 0,
+  "dropped_subtopics": [
+   "International payments"
+  ],
+  "best_passage_fallback": false
+ },
+ "errors": [],
+ "example": {
+  "source_note": "Passage text shortened to previews; the page belongs to its owner."
+ }
+}

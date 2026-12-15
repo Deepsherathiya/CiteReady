@@ -140,3 +140,8 @@ def test_markdown_to_text_keeps_underscores_inside_words():
 def test_markdown_to_text_removes_escapes():
     from core.extract import markdown_to_text
     assert markdown_to_text(r"One-Click Checkout \ T\&C apply, 5 \* 3, \#1") == "One-Click Checkout T&C apply, 5 * 3, #1"
+
+
+def test_markdown_to_text_leaves_no_space_before_punctuation():
+    from core.extract import markdown_to_text
+    assert markdown_to_text("two states: **fresh** and **stale**.") == "two states: fresh and stale."

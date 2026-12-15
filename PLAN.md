@@ -245,29 +245,42 @@ Settle these in Phase 0. A few of them change how later phases are built.
 **Deliverable:** `index.html`, `styles.css`, `app.js`, themes, print.
 
 **Foundation**
-- [ ] Design tokens from PRD §8.3 as CSS custom properties (light + dark)
-- [ ] Inline `<head>` script sets `data-theme` before paint (system preference → `localStorage` override, wrapped in try/catch)
-- [ ] Fonts: Instrument Serif, Inter, JetBrains Mono; `tabular-nums` on numbers
-- [ ] 1080 px max width, 8 px spacing scale, 10/8 px radii, hairline borders, single column under 760 px
+- [x] Design tokens from PRD §8.3 as CSS custom properties (light + dark)
+- [x] Inline `<head>` script sets `data-theme` before paint (system preference → `localStorage` override, wrapped in try/catch)
+- [x] Fonts: Instrument Serif, Inter, JetBrains Mono; `tabular-nums` on numbers
+- [x] 1080 px max width, 8 px spacing scale, 10/8 px radii, hairline borders, single column under 760 px
 
 **Screens**
-- [ ] A. Landing: header (wordmark, GitHub link, theme toggle), hero, input card, Enter submits, "See an example" cards
-- [ ] B. Loading: spinner + disabled button, skeletons, "Running audit…" (no fake timers)
-- [ ] C. Summary band: SVG score ring, 5 component bars (points/weight), title + URL + fetched time, warnings banner
-- [ ] C. Tabs with ARIA roles: Overview · Passages · Fixes · Technical
-  - [ ] Overview: verdict, best passage (accent left border, heading path), keyword coverage
-  - [ ] Passages: ranked rows, relevance bar, badges, expand to full text
-  - [ ] Fixes: vague claims (original → suggestion, linked section), subtopic chips, FAQs, intro rewrite, Copy buttons
-  - [ ] Technical: rule table with icon + text label (never colour alone)
-- [ ] Actions: PDF (print) · DOCX · Markdown · JSON · New audit
-- [ ] D. Errors: specific message per API code + retry
+- [x] A. Landing: header (wordmark, GitHub link, theme toggle), hero, input card, Enter submits, "See an example" cards
+- [x] B. Loading: spinner + disabled button, skeletons, "Running audit…" (no fake timers)
+- [x] C. Summary band: SVG score ring, 5 component bars (points/weight), title + URL + fetched time, warnings banner
+- [x] C. Tabs with ARIA roles: Overview · Passages · Fixes · Technical
+  - [x] Overview: verdict, best passage (accent left border, heading path), keyword coverage
+  - [x] Passages: ranked rows, relevance bar, badges, expand to full text
+  - [x] Fixes: vague claims (original → suggestion, linked section), subtopic chips, FAQs, intro rewrite, Copy buttons
+  - [x] Technical: rule table with icon + text label (never colour alone)
+- [x] Actions: PDF (print) · DOCX · Markdown · JSON · New audit (DOCX button calls `/api/report.docx`, built in 7b)
+- [x] D. Errors: specific message per API code + retry
 
 **Print / PDF**
-- [ ] `@media print`: hide chrome, show all tabs one after another, force the light palette, page breaks, URL + date header line
+- [x] `@media print`: hide chrome, show all tabs one after another, force the light palette, page breaks, URL + date header line
 
 **Accessibility**
-- [ ] Visible focus rings, full keyboard flow, `prefers-reduced-motion`
-- [ ] Check WCAG AA contrast for every text/background pair in both themes (dark `--text-muted` on `--surface-2` and light `--warn` on `--bg` are the ones to check closely)
+- [x] Visible focus rings, full keyboard flow, `prefers-reduced-motion`
+- [x] Check WCAG AA contrast for every text/background pair in both themes (dark `--text-muted` on `--surface-2` and light `--warn` on `--bg` are the ones to check closely)
+
+**Results and decisions:**
+- [x] Every piece of page content is inserted as text (`textContent` via a small `h()` helper), never `innerHTML`: passages and quotes come from third-party pages
+- [x] **Contrast:** all 19 text/background pairs checked in both themes. The PRD's light `--warn` `#A86A00` was 4.11:1 on the page background (needs 4.5:1), so it's now `#9A6100` (4.76:1). Everything else passes as specified
+- [x] Added `--on-accent` (button text on the accent): white in light, near-black in dark (dark accent is a light green)
+- [x] "Not assessed" bars use a dashed outline, not a gradient (PRD: no gradients)
+- [x] Technical tab also shows **how the score was calculated** (every item, points, reason) and run details (models, timings, dropped quotes/subtopics)
+- [x] Example reports in `examples/`: MDN (CC BY-SA 2.5) and web.dev (CC BY 4.0) in full with attribution; razorpay.com passage text cut to 25-word previews
+- [x] Local dev: `scripts/dev.py` serves the API + only the four front-end paths by name (mounting the project folder would serve `.env`)
+- [x] Browser-checked: landing, loading, results, all four tabs, section links, light/dark toggle (persists), mobile 375 px, live audit (web.dev → 80), blocked-address error, keyboard tabs (arrows/Home/End wrap), print layout (light palette, all panels, all passages expanded)
+- [x] Fixed while testing: mobile component bars were pushed off-screen by CSS `order`; titles next to Copy buttons were too small; heading-path separator nearly invisible; tab bar showed scroll arrows; "Running audit…" was hidden with the form; after an error focus went nowhere
+- [x] Fixed in the text cleaner: bold markers left a space before punctuation ("stale ." → "stale.")
+- [ ] Regenerate the example reports in Phase 8 (current ones predate the spacing fix)
 
 **Done when:** a full audit renders in both themes, the print preview looks like a report, and it's keyboard-only usable.
 **Explain-check:** How does CSS-variable theming work? Trace the fetch flow from click to render.
@@ -298,6 +311,7 @@ Settle these in Phase 0. A few of them change how later phases are built.
 ### Phase 8 — Deploy
 **Deliverable:** live Vercel link, rate limit, examples.
 
+- [ ] **Vercel serves every project file as static by default** (core/*.py, PLAN.md, tests). Move the four front-end files + examples into a `public/` output folder, or set `outputDirectory`, so only they are public
 - [ ] Check the bundle size is well under 500 MB uncompressed (no PyTorch, no sentence-transformers)
 - [ ] Per-IP rate limit (5 audits/hour) with the backend chosen in Phase 0 → `429`
 - [ ] Run 2–3 audits on good showcase pages; save the JSON to `/examples`; wire up the example cards
@@ -343,7 +357,7 @@ Settle these in Phase 0. A few of them change how later phases are built.
 | 2 | 4. Embeddings + ranking | ☑ |
 | 2 | 5. LLM analysis | ☑ |
 | 2 | 6. Scoring + API | ☑ (thresholds provisional) |
-| 3 | 7. UI | ☐ |
+| 3 | 7. UI | ☑ |
 | 3 | 7b. DOCX report | ☐ |
 | 3 | 8. Deploy | ☐ |
 | 3 | 9. Eval + README | ☐ |
