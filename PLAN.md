@@ -290,18 +290,29 @@ Settle these in Phase 0. A few of them change how later phases are built.
 ### Phase 7b — DOCX report
 **Deliverable:** `core/report_docx.py`, `POST /api/report.docx`, download button.
 
-- [ ] Reject bodies > 1 MB; validate against the same response model
-- [ ] Cover: "GEO Readiness Report", title, URL, query, date, large total score
-- [ ] Score breakdown table (component · points · weight)
-- [ ] Summary: verdict + quoted best passage with heading path
-- [ ] Fixes: vague claims (with section), missing subtopics, FAQs, intro rewrite
-- [ ] Technical checks table (Pass/Warn/Fail as text)
-- [ ] Fixed "Method & limitations" paragraph
-- [ ] Built-in Word heading styles, one accent colour, light table borders, no logo
-- [ ] Headers: correct MIME type + `filename="geo-audit-<domain>-<YYYY-MM-DD>.docx"`
-- [ ] Frontend: spinner on the button, blob download, inline error + retry
-- [ ] Open the output in Word / Google Docs; check that the navigation pane shows the headings
-- [ ] Markdown + JSON downloads built client-side
+- [x] Reject bodies > 1 MB; validate against the same response model
+- [x] Cover: "GEO Readiness Report", title, URL, query, date, large total score
+- [x] Score breakdown table (component · points · weight)
+- [x] Summary: verdict + quoted best passage with heading path
+- [x] Fixes: vague claims (with section), missing subtopics, FAQs, intro rewrite
+- [x] Technical checks table (Pass/Warn/Fail as text)
+- [x] Fixed "Method & limitations" paragraph
+- [x] Built-in Word heading styles, one accent colour, light table borders, no logo
+- [x] Headers: correct MIME type + `filename="geo-audit-<domain>-<YYYY-MM-DD>.docx"`
+- [x] Frontend: spinner on the button, blob download, inline error + retry
+- [x] Opened in Word (converted to PDF via Word itself and checked page by page): 5 pages, headings in the navigation pane
+- [x] Markdown + JSON downloads built client-side
+
+**Results and decisions:**
+- [x] Extra section under the breakdown: **"How each point was earned"**, every score item with its reason, same as the Technical tab
+- [x] White-label: no logo; author and last-modified-by empty (python-docx otherwise writes "python-docx" as the author); title/subject set from the page and query
+- [x] Fonts: Georgia headings + Calibri body. Word's built-in heading styles point at *theme* fonts (Calibri Light) that override a font name, so the theme references are removed
+- [x] Page-numbered footer: "GEO readiness report · domain · page N"
+- [x] Text from the audited page passes through `clean()`: XML rejects control characters some pages contain
+- [x] Endpoint: 1 MB limit checked from the header and the real body, JSON validated against `AuditResponse` (a tampered score of 250 is rejected), document built in a worker thread
+- [x] UI: download names `geo-audit-<domain>-<date>.docx/.md/.json`; busy state "Preparing DOCX…" with spinner; failure shows an inline error with Try again
+- [x] Prompt fix found in the report: the AI wrote "Passage 2 explicitly lists…"; it must now name passages by heading (ids mean nothing to a reader)
+- [ ] Example reports still contain the old wording; regenerate in Phase 8
 
 **Done when:** the DOCX opens cleanly and is editable, and all 4 export formats work.
 **Explain-check:** Why DOCX on the server and PDF on the client?
@@ -358,7 +369,7 @@ Settle these in Phase 0. A few of them change how later phases are built.
 | 2 | 5. LLM analysis | ☑ |
 | 2 | 6. Scoring + API | ☑ (thresholds provisional) |
 | 3 | 7. UI | ☑ |
-| 3 | 7b. DOCX report | ☐ |
+| 3 | 7b. DOCX report | ☑ |
 | 3 | 8. Deploy | ☐ |
 | 3 | 9. Eval + README | ☐ |
 

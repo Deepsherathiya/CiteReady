@@ -10,6 +10,7 @@ Error contract (PRD §7): every failure returns {"error": {"code", "message"}} w
 body with whatever could be computed, plus the reason in `errors`.
 """
 
+import json
 import logging
 import os
 import sys
@@ -19,11 +20,17 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from fastapi import FastAPI, Request  # noqa: E402
 from fastapi.exceptions import RequestValidationError  # noqa: E402
-from fastapi.responses import JSONResponse  # noqa: E402
+from fastapi.concurrency import run_in_threadpool  # noqa: E402
+from fastapi.responses import JSONResponse, Response  # noqa: E402
+from pydantic import ValidationError  # noqa: E402
 
 from core.errors import AuditError  # noqa: E402
 from core.pipeline import run_audit  # noqa: E402
-from core.schema import AuditRequest  # noqa: E402
+from core.report_docx import build_docx, filename  # noqa: E402
+from core.schema import AuditRequest, AuditResponse  # noqa: E402
+
+MAX_REPORT_BODY = 1_000_000  # an audit is ~20–60 KB; Vercel's own request limit is 4.5 MB
+DOCX_TYPE = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
 log = logging.getLogger("citeready")
 
@@ -63,3 +70,32 @@ def audit(req: AuditRequest):
     # calls don't stall the event loop.
     status, body = run_audit(req.url, req.query)
     return JSONResponse(status_code=status, content=body)
+
+
+@app.post("/api/report.docx")
+async def report_docx(request: Request):
+    """Build the editable Word report from an audit the browser already has.
+
+    No re-fetch and no model calls: the body is the /api/audit response, validated against the
+    same AuditResponse model before a single paragraph is written.
+    """
+    declared = request.headers.get("content-length")
+    if declared and declared.isdigit() and int(declared) > MAX_REPORT_BODY:
+        return error_response(413, "report_too_large", "That audit is larger than the 1 MB limit.")
+    raw = await request.body()
+    if len(raw) > MAX_REPORT_BODY:
+        return error_response(413, "report_too_large", "That audit is larger than the 1 MB limit.")
+    try:
+        audit = AuditResponse.model_validate(json.loads(raw)).model_dump(mode="json")
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return error_response(400, "invalid_report", "The request body isn't valid JSON.")
+    except ValidationError as e:
+        first = e.errors()[0]
+        where = ".".join(str(p) for p in first["loc"])
+        return error_response(400, "invalid_report", f"That isn't a complete audit ({where}: {first['msg']}).")
+    document = await run_in_threadpool(build_docx, audit)  # CPU work off the event loop
+    return Response(
+        content=document,
+        media_type=DOCX_TYPE,
+        headers={"Content-Disposition": f'attachment; filename="{filename(audit)}"', "Cache-Control": "no-store"},
+    )

@@ -108,6 +108,7 @@ Rules:
 - suggested_faqs: up to 5 questions real searchers ask about this query that the page doesn't already answer as a heading. Answers use only facts from the page; where the page lacks the fact, use [placeholders].
 - intro_rewrite: an answer-first opening paragraph for this page, at most {INTRO_MAX_WORDS} words. Its first sentence must directly answer the query, even when the page lacks the facts: then the answer is built from [placeholders]. Example for "how much does X cost": "X costs $[price] per user per month, with [plan names] for larger teams." Never deflect ("contact us to find out") in place of an answer. Use only facts from the page.
 - suggestion, FAQ answers and intro_rewrite are copy the site owner could publish on this page: write them in the site's own voice. Never say the page or site "does not state", "does not list" or "does not publish" something; put a [placeholder] where that fact belongs instead.
+- In best_passage_reason and anywhere else you write prose, refer to passages by their heading, never by id or number ("the 'Core Web Vitals' section", not "passage 2"): readers never see ids.
 - Write in plain, neutral English. Return only the JSON object."""
 
 
