@@ -1,0 +1,2881 @@
+[
+ {
+  "pid": "p03",
+  "status": 200,
+  "wall_s": 16.76,
+  "n_chunks": 41,
+  "ranking_method": "dense",
+  "dense_order": [
+   40,
+   1,
+   4,
+   0,
+   16,
+   37,
+   17,
+   39,
+   19,
+   2,
+   5,
+   6,
+   3,
+   23,
+   38,
+   20,
+   9,
+   18,
+   14,
+   24,
+   15,
+   32,
+   26,
+   8,
+   12,
+   13,
+   7,
+   10,
+   28,
+   25,
+   21,
+   11,
+   33,
+   30,
+   29,
+   22,
+   34,
+   35,
+   27,
+   31,
+   36
+  ],
+  "dense_scores": {
+   "40": 0.7295,
+   "1": 0.727,
+   "4": 0.7227,
+   "0": 0.7175,
+   "16": 0.7137,
+   "37": 0.7105,
+   "17": 0.7078,
+   "39": 0.7051,
+   "19": 0.7036,
+   "2": 0.7023,
+   "5": 0.7021,
+   "6": 0.6985,
+   "3": 0.6938,
+   "23": 0.6922,
+   "38": 0.6824,
+   "20": 0.6778,
+   "9": 0.6756,
+   "18": 0.6735,
+   "14": 0.6729,
+   "24": 0.671,
+   "15": 0.6677,
+   "32": 0.6668,
+   "26": 0.6591,
+   "8": 0.659,
+   "12": 0.6575,
+   "13": 0.6534,
+   "7": 0.6492,
+   "10": 0.6463,
+   "28": 0.6437,
+   "25": 0.6412,
+   "21": 0.6406,
+   "11": 0.6213,
+   "33": 0.6182,
+   "30": 0.6179,
+   "29": 0.6076,
+   "22": 0.6074,
+   "34": 0.5995,
+   "35": 0.5968,
+   "27": 0.5942,
+   "31": 0.5697,
+   "36": 0.5578
+  },
+  "lexical_order": [
+   40,
+   21,
+   28,
+   6,
+   18,
+   16,
+   17,
+   24,
+   10,
+   3,
+   34,
+   0,
+   29,
+   8,
+   20,
+   25,
+   12,
+   23,
+   30,
+   22,
+   26,
+   39,
+   1,
+   2,
+   37,
+   32,
+   4,
+   14,
+   5,
+   13,
+   15,
+   31,
+   11,
+   19,
+   38,
+   9,
+   33,
+   27,
+   7,
+   35,
+   36
+  ],
+  "score": 86,
+  "components": {
+   "relevance": 21,
+   "structure": 23,
+   "evidence": 19,
+   "credibility": 9,
+   "coverage": 14
+  },
+  "score_partial": false,
+  "verdict_pred": true,
+  "best_pred": 0,
+  "missing_subtopics": [],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.5-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.22,
+   "embed": 2.55,
+   "llm": 13.99,
+   "total": 16.76
+  },
+  "errors": [],
+  "repeat": 0
+ },
+ {
+  "pid": "p05",
+  "status": 200,
+  "wall_s": 16.5,
+  "n_chunks": 18,
+  "ranking_method": "dense",
+  "dense_order": [
+   1,
+   0,
+   13,
+   2,
+   16,
+   9,
+   3,
+   4,
+   11,
+   14,
+   12,
+   10,
+   5,
+   15,
+   6,
+   7,
+   8,
+   17
+  ],
+  "dense_scores": {
+   "1": 0.7552,
+   "0": 0.7518,
+   "13": 0.7374,
+   "2": 0.7354,
+   "16": 0.7231,
+   "9": 0.7226,
+   "3": 0.7166,
+   "4": 0.7149,
+   "11": 0.7069,
+   "14": 0.7032,
+   "12": 0.7022,
+   "10": 0.7021,
+   "5": 0.6764,
+   "15": 0.676,
+   "6": 0.658,
+   "7": 0.6554,
+   "8": 0.6416,
+   "17": 0.5865
+  },
+  "lexical_order": [
+   16,
+   1,
+   3,
+   4,
+   13,
+   12,
+   0,
+   9,
+   2,
+   7,
+   6,
+   10,
+   11,
+   5,
+   14,
+   15,
+   17,
+   8
+  ],
+  "score": 82,
+  "components": {
+   "relevance": 23,
+   "structure": 24,
+   "evidence": 7,
+   "credibility": 15,
+   "coverage": 13
+  },
+  "score_partial": false,
+  "verdict_pred": true,
+  "best_pred": 1,
+  "missing_subtopics": [
+   "Signs your team needs Agile"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [
+    "When to use Agile vs Waterfall"
+   ],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.5-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.58,
+   "embed": 2.05,
+   "llm": 13.87,
+   "total": 16.5
+  },
+  "errors": [],
+  "repeat": 0
+ },
+ {
+  "pid": "p07",
+  "status": 200,
+  "wall_s": 15.96,
+  "n_chunks": 6,
+  "ranking_method": "dense",
+  "dense_order": [
+   2,
+   1,
+   3,
+   0,
+   4,
+   5
+  ],
+  "dense_scores": {
+   "2": 0.7035,
+   "1": 0.6955,
+   "3": 0.6812,
+   "0": 0.6523,
+   "4": 0.6481,
+   "5": 0.6383
+  },
+  "lexical_order": [
+   0,
+   1,
+   4,
+   5,
+   3,
+   2
+  ],
+  "score": 44,
+  "components": {
+   "relevance": 15,
+   "structure": 17,
+   "evidence": 3,
+   "credibility": 8,
+   "coverage": 1
+  },
+  "score_partial": false,
+  "verdict_pred": true,
+  "best_pred": 1,
+  "missing_subtopics": [
+   "Mathematics for ML",
+   "Programming languages for ML",
+   "ML development environments",
+   "Supervised vs Unsupervised learning",
+   "Model evaluation techniques",
+   "Bias and variance trade-off"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.1-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.09,
+   "embed": 1.94,
+   "llm": 13.93,
+   "total": 15.96
+  },
+  "errors": [],
+  "repeat": 0
+ },
+ {
+  "pid": "p09",
+  "status": 200,
+  "wall_s": 8.87,
+  "n_chunks": 5,
+  "ranking_method": "dense",
+  "dense_order": [
+   0,
+   4,
+   2,
+   1,
+   3
+  ],
+  "dense_scores": {
+   "0": 0.6889,
+   "4": 0.6759,
+   "2": 0.6744,
+   "1": 0.6486,
+   "3": 0.6472
+  },
+  "lexical_order": [
+   4,
+   0,
+   1,
+   3,
+   2
+  ],
+  "score": 56,
+  "components": {
+   "relevance": 14,
+   "structure": 15,
+   "evidence": 14,
+   "credibility": 5,
+   "coverage": 8
+  },
+  "score_partial": false,
+  "verdict_pred": true,
+  "best_pred": 1,
+  "missing_subtopics": [
+   "API endpoints and libraries",
+   "Rate limits and quotas",
+   "Fine-tuning capabilities"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.5-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.15,
+   "embed": 1.15,
+   "llm": 7.57,
+   "total": 8.87
+  },
+  "errors": [],
+  "repeat": 0
+ },
+ {
+  "pid": "p10",
+  "status": 200,
+  "wall_s": 9.52,
+  "n_chunks": 4,
+  "ranking_method": "dense",
+  "dense_order": [
+   0,
+   3,
+   1,
+   2
+  ],
+  "dense_scores": {
+   "0": 0.6721,
+   "3": 0.6292,
+   "1": 0.6213,
+   "2": 0.6042
+  },
+  "lexical_order": [
+   3,
+   0,
+   1,
+   2
+  ],
+  "score": 37,
+  "components": {
+   "relevance": 4,
+   "structure": 13,
+   "evidence": 13,
+   "credibility": 4,
+   "coverage": 3
+  },
+  "score_partial": false,
+  "verdict_pred": false,
+  "best_pred": 0,
+  "missing_subtopics": [
+   "Vertex AI Model Garden",
+   "Vertex AI Workbench",
+   "AutoML capabilities",
+   "Model monitoring and MLOps",
+   "Custom training pipelines"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.5-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.36,
+   "embed": 1.13,
+   "llm": 8.03,
+   "total": 9.52
+  },
+  "errors": [],
+  "repeat": 0
+ },
+ {
+  "pid": "p12",
+  "status": 200,
+  "wall_s": 45.18,
+  "n_chunks": 9,
+  "ranking_method": "dense",
+  "dense_order": [
+   0,
+   1,
+   3,
+   7,
+   2,
+   5,
+   6,
+   4,
+   8
+  ],
+  "dense_scores": {
+   "0": 0.7446,
+   "1": 0.7385,
+   "3": 0.6984,
+   "7": 0.696,
+   "2": 0.6834,
+   "5": 0.6577,
+   "6": 0.6547,
+   "4": 0.6531,
+   "8": 0.5261
+  },
+  "lexical_order": [
+   0,
+   4,
+   1,
+   7,
+   3,
+   6,
+   2,
+   5,
+   8
+  ],
+  "score": 69,
+  "components": {
+   "relevance": 21,
+   "structure": 22,
+   "evidence": 12,
+   "credibility": 10,
+   "coverage": 4
+  },
+  "score_partial": false,
+  "verdict_pred": true,
+  "best_pred": 0,
+  "missing_subtopics": [
+   "API and SDK integration",
+   "Regional data residency options",
+   "Versioning and object locking",
+   "Event-driven triggers",
+   "Cross-region replication"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.1-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.19,
+   "embed": 1.92,
+   "llm": 43.07,
+   "total": 45.18
+  },
+  "errors": [],
+  "repeat": 0
+ },
+ {
+  "pid": "p13",
+  "status": 200,
+  "wall_s": 19.22,
+  "n_chunks": 2,
+  "ranking_method": "dense",
+  "dense_order": [
+   0,
+   1
+  ],
+  "dense_scores": {
+   "0": 0.7181,
+   "1": 0.6898
+  },
+  "lexical_order": [
+   0,
+   1
+  ],
+  "score": 68,
+  "components": {
+   "relevance": 16,
+   "structure": 21,
+   "evidence": 16,
+   "credibility": 7,
+   "coverage": 8
+  },
+  "score_partial": false,
+  "verdict_pred": true,
+  "best_pred": 0,
+  "missing_subtopics": [
+   "Inventory management tools",
+   "Payment gateway integration",
+   "Analytics and reporting"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.5-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.43,
+   "embed": 1.08,
+   "llm": 17.71,
+   "total": 19.22
+  },
+  "errors": [],
+  "repeat": 0
+ },
+ {
+  "pid": "p14",
+  "status": 200,
+  "wall_s": 6.15,
+  "n_chunks": 7,
+  "ranking_method": "dense",
+  "dense_order": [
+   0,
+   2,
+   5,
+   4,
+   3,
+   1,
+   6
+  ],
+  "dense_scores": {
+   "0": 0.6976,
+   "2": 0.6945,
+   "5": 0.6716,
+   "4": 0.6696,
+   "3": 0.662,
+   "1": 0.641,
+   "6": 0.641
+  },
+  "lexical_order": [
+   6,
+   3,
+   1,
+   0,
+   4,
+   5,
+   2
+  ],
+  "score": 62,
+  "components": {
+   "relevance": 15,
+   "structure": 13,
+   "evidence": 17,
+   "credibility": 7,
+   "coverage": 10
+  },
+  "score_partial": false,
+  "verdict_pred": true,
+  "best_pred": 0,
+  "missing_subtopics": [
+   "Specific payout schedules",
+   "Supported credit card brands"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.5-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.69,
+   "embed": 1.59,
+   "llm": 3.87,
+   "total": 6.15
+  },
+  "errors": [],
+  "repeat": 0
+ },
+ {
+  "pid": "p15",
+  "status": 200,
+  "wall_s": 19.6,
+  "n_chunks": 4,
+  "ranking_method": "dense",
+  "dense_order": [
+   3,
+   1,
+   2,
+   0
+  ],
+  "dense_scores": {
+   "3": 0.7377,
+   "1": 0.702,
+   "2": 0.702,
+   "0": 0.6985
+  },
+  "lexical_order": [
+   3,
+   0,
+   1,
+   2
+  ],
+  "score": 54,
+  "components": {
+   "relevance": 10,
+   "structure": 19,
+   "evidence": 13,
+   "credibility": 9,
+   "coverage": 3
+  },
+  "score_partial": false,
+  "verdict_pred": false,
+  "best_pred": 1,
+  "missing_subtopics": [
+   "Task assignment",
+   "Project views (Kanban, Gantt, List)",
+   "File sharing",
+   "Time tracking",
+   "Dependencies",
+   "Custom fields"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.1-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.14,
+   "embed": 1.17,
+   "llm": 18.29,
+   "total": 19.6
+  },
+  "errors": [],
+  "repeat": 0
+ },
+ {
+  "pid": "p16",
+  "status": 200,
+  "wall_s": 8.89,
+  "n_chunks": 27,
+  "ranking_method": "dense",
+  "dense_order": [
+   8,
+   9,
+   0,
+   24,
+   1,
+   14,
+   10,
+   25,
+   15,
+   3,
+   5,
+   22,
+   20,
+   26,
+   4,
+   23,
+   17,
+   18,
+   21,
+   16,
+   11,
+   12,
+   7,
+   19,
+   13,
+   2,
+   6
+  ],
+  "dense_scores": {
+   "8": 0.7645,
+   "9": 0.7182,
+   "0": 0.7042,
+   "24": 0.7001,
+   "1": 0.6992,
+   "14": 0.6953,
+   "10": 0.695,
+   "25": 0.6898,
+   "15": 0.6885,
+   "3": 0.6885,
+   "5": 0.6869,
+   "22": 0.6855,
+   "20": 0.6848,
+   "26": 0.6839,
+   "4": 0.6817,
+   "23": 0.6808,
+   "17": 0.6777,
+   "18": 0.6753,
+   "21": 0.6741,
+   "16": 0.6711,
+   "11": 0.6701,
+   "12": 0.6699,
+   "7": 0.6629,
+   "19": 0.6605,
+   "13": 0.6587,
+   "2": 0.6558,
+   "6": 0.6288
+  },
+  "lexical_order": [
+   8,
+   17,
+   25,
+   24,
+   10,
+   23,
+   21,
+   20,
+   7,
+   15,
+   9,
+   5,
+   22,
+   26,
+   19,
+   12,
+   11,
+   14,
+   1,
+   4,
+   18,
+   0,
+   3,
+   2,
+   13,
+   16,
+   6
+  ],
+  "score": 77,
+  "components": {
+   "relevance": 21,
+   "structure": 25,
+   "evidence": 15,
+   "credibility": 8,
+   "coverage": 8
+  },
+  "score_partial": false,
+  "verdict_pred": true,
+  "best_pred": 8,
+  "missing_subtopics": [
+   "Code completion features",
+   "Chat and explanation capabilities",
+   "Supported programming languages list"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.5-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.3,
+   "embed": 2.11,
+   "llm": 6.48,
+   "total": 8.89
+  },
+  "errors": [],
+  "repeat": 0
+ },
+ {
+  "pid": "p17",
+  "status": 200,
+  "wall_s": 27.89,
+  "n_chunks": 21,
+  "ranking_method": "dense",
+  "dense_order": [
+   0,
+   1,
+   3,
+   2,
+   17,
+   7,
+   18,
+   16,
+   10,
+   9,
+   8,
+   4,
+   13,
+   6,
+   19,
+   12,
+   11,
+   5,
+   14,
+   15,
+   20
+  ],
+  "dense_scores": {
+   "0": 0.77,
+   "1": 0.7684,
+   "3": 0.759,
+   "2": 0.7505,
+   "17": 0.7028,
+   "7": 0.69,
+   "18": 0.69,
+   "16": 0.6899,
+   "10": 0.6882,
+   "9": 0.6881,
+   "8": 0.6872,
+   "4": 0.6848,
+   "13": 0.6801,
+   "6": 0.6789,
+   "19": 0.675,
+   "12": 0.6666,
+   "11": 0.6622,
+   "5": 0.6596,
+   "14": 0.6573,
+   "15": 0.652,
+   "20": 0.6147
+  },
+  "lexical_order": [
+   2,
+   0,
+   1,
+   8,
+   3,
+   17,
+   11,
+   9,
+   19,
+   10,
+   4,
+   6,
+   13,
+   15,
+   18,
+   7,
+   16,
+   20,
+   12,
+   14,
+   5
+  ],
+  "score": 67,
+  "components": {
+   "relevance": 24,
+   "structure": 14,
+   "evidence": 18,
+   "credibility": 4,
+   "coverage": 7
+  },
+  "score_partial": false,
+  "verdict_pred": true,
+  "best_pred": 0,
+  "missing_subtopics": [
+   "API key management best practices",
+   "Handling API errors",
+   "Understanding rate limits",
+   "API usage billing and credits"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.1-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 1.5,
+   "embed": 2.16,
+   "llm": 24.24,
+   "total": 27.89
+  },
+  "errors": [],
+  "repeat": 0
+ },
+ {
+  "pid": "p18",
+  "status": 200,
+  "wall_s": 23.21,
+  "n_chunks": 4,
+  "ranking_method": "dense",
+  "dense_order": [
+   0,
+   2,
+   3,
+   1
+  ],
+  "dense_scores": {
+   "0": 0.6915,
+   "2": 0.6744,
+   "3": 0.6671,
+   "1": 0.6619
+  },
+  "lexical_order": [
+   0,
+   2,
+   1,
+   3
+  ],
+  "score": 33,
+  "components": {
+   "relevance": 5,
+   "structure": 15,
+   "evidence": 3,
+   "credibility": 8,
+   "coverage": 2
+  },
+  "score_partial": false,
+  "verdict_pred": false,
+  "best_pred": 0,
+  "missing_subtopics": [
+   "Setting up a Google Cloud project",
+   "Enabling the Vertex AI API",
+   "Authentication and IAM roles",
+   "Installing the Vertex AI SDK",
+   "Creating a notebook instance",
+   "Cost estimation and billing"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.1-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.33,
+   "embed": 1.07,
+   "llm": 21.81,
+   "total": 23.21
+  },
+  "errors": [],
+  "repeat": 0
+ },
+ {
+  "pid": "p19",
+  "status": 200,
+  "wall_s": 15.99,
+  "n_chunks": 4,
+  "ranking_method": "dense",
+  "dense_order": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "dense_scores": {
+   "0": 0.733,
+   "1": 0.7103,
+   "2": 0.6856,
+   "3": 0.6551
+  },
+  "lexical_order": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "score": 48,
+  "components": {
+   "relevance": 10,
+   "structure": 15,
+   "evidence": 8,
+   "credibility": 11,
+   "coverage": 4
+  },
+  "score_partial": false,
+  "verdict_pred": false,
+  "best_pred": 0,
+  "missing_subtopics": [
+   "WAF dashboard navigation",
+   "Creating custom rules via UI",
+   "Deploying managed rulesets",
+   "Testing rules in simulation mode",
+   "Managing rule priority and order",
+   "Viewing WAF security events"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.1-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.12,
+   "embed": 1.12,
+   "llm": 14.75,
+   "total": 15.99
+  },
+  "errors": [],
+  "repeat": 0
+ },
+ {
+  "pid": "p20",
+  "status": 200,
+  "wall_s": 8.9,
+  "n_chunks": 32,
+  "ranking_method": "dense",
+  "dense_order": [
+   26,
+   9,
+   2,
+   21,
+   11,
+   3,
+   0,
+   10,
+   29,
+   25,
+   27,
+   30,
+   14,
+   28,
+   16,
+   19,
+   7,
+   12,
+   5,
+   1,
+   13,
+   6,
+   4,
+   31,
+   8,
+   15,
+   18,
+   20,
+   22,
+   23,
+   24,
+   17
+  ],
+  "dense_scores": {
+   "26": 0.7361,
+   "9": 0.7359,
+   "2": 0.7329,
+   "21": 0.7197,
+   "11": 0.7077,
+   "3": 0.7076,
+   "0": 0.7023,
+   "10": 0.7006,
+   "29": 0.7004,
+   "25": 0.6951,
+   "27": 0.6951,
+   "30": 0.6946,
+   "14": 0.6898,
+   "28": 0.6876,
+   "16": 0.6858,
+   "19": 0.6829,
+   "7": 0.6825,
+   "12": 0.6808,
+   "5": 0.6801,
+   "1": 0.6791,
+   "13": 0.6781,
+   "6": 0.6774,
+   "4": 0.6663,
+   "31": 0.6634,
+   "8": 0.6598,
+   "15": 0.6593,
+   "18": 0.655,
+   "20": 0.6546,
+   "22": 0.6523,
+   "23": 0.6414,
+   "24": 0.6373,
+   "17": 0.6293
+  },
+  "lexical_order": [
+   13,
+   1,
+   25,
+   4,
+   3,
+   6,
+   28,
+   21,
+   9,
+   12,
+   26,
+   0,
+   2,
+   29,
+   19,
+   10,
+   11,
+   18,
+   20,
+   7,
+   5,
+   30,
+   14,
+   31,
+   8,
+   22,
+   15,
+   27,
+   17,
+   24,
+   23,
+   16
+  ],
+  "score": 72,
+  "components": {
+   "relevance": 22,
+   "structure": 17,
+   "evidence": 14,
+   "credibility": 9,
+   "coverage": 10
+  },
+  "score_partial": false,
+  "verdict_pred": true,
+  "best_pred": 9,
+  "missing_subtopics": [
+   "Deleting buckets and objects",
+   "Setting bucket permissions"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.5-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.15,
+   "embed": 2.7,
+   "llm": 6.05,
+   "total": 8.9
+  },
+  "errors": [],
+  "repeat": 0
+ },
+ {
+  "pid": "p21",
+  "status": 200,
+  "wall_s": 9.43,
+  "n_chunks": 1,
+  "ranking_method": "dense",
+  "dense_order": [
+   0
+  ],
+  "dense_scores": {
+   "0": 0.7406
+  },
+  "lexical_order": [
+   0
+  ],
+  "score": 45,
+  "components": {
+   "relevance": 20,
+   "structure": 13,
+   "evidence": 4,
+   "credibility": 2,
+   "coverage": 6
+  },
+  "score_partial": false,
+  "verdict_pred": true,
+  "best_pred": 0,
+  "missing_subtopics": [
+   "Theme Editor customization steps",
+   "Adding products and collections",
+   "Configuring payment gateways",
+   "Setting up shipping rates"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.5-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.06,
+   "embed": 0.83,
+   "llm": 8.54,
+   "total": 9.43
+  },
+  "errors": [],
+  "repeat": 0
+ },
+ {
+  "pid": "p22",
+  "status": 200,
+  "wall_s": 7.67,
+  "n_chunks": 1,
+  "ranking_method": "dense",
+  "dense_order": [
+   0
+  ],
+  "dense_scores": {
+   "0": 0.6839
+  },
+  "lexical_order": [
+   0
+  ],
+  "score": 21,
+  "components": {
+   "relevance": 4,
+   "structure": 6,
+   "evidence": 5,
+   "credibility": 4,
+   "coverage": 2
+  },
+  "score_partial": false,
+  "verdict_pred": false,
+  "best_pred": 0,
+  "missing_subtopics": [
+   "Prerequisites and account setup",
+   "Creating a Checkout Session",
+   "Client-side redirection",
+   "Handling webhook events",
+   "Testing the integration"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.5-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.14,
+   "embed": 0.99,
+   "llm": 6.54,
+   "total": 7.67
+  },
+  "errors": [],
+  "repeat": 0
+ },
+ {
+  "pid": "p24",
+  "status": 503,
+  "wall_s": 52.5,
+  "n_chunks": 5,
+  "ranking_method": "dense",
+  "dense_order": [
+   0,
+   1,
+   3,
+   2,
+   4
+  ],
+  "dense_scores": {
+   "0": 0.6996,
+   "1": 0.6886,
+   "3": 0.6696,
+   "2": 0.6452,
+   "4": 0.6231
+  },
+  "lexical_order": [
+   2,
+   3,
+   0,
+   1,
+   4
+  ],
+  "score": 31,
+  "components": {
+   "relevance": 5,
+   "structure": 19,
+   "evidence": 0,
+   "credibility": 4,
+   "coverage": 3
+  },
+  "score_partial": true,
+  "verdict_pred": null,
+  "best_pred": null,
+  "missing_subtopics": [],
+  "analysis_info": null,
+  "models": {
+   "llm": null,
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.12,
+   "embed": 1.12,
+   "llm": 51.26,
+   "total": 52.5
+  },
+  "errors": [
+   "llm_failed"
+  ],
+  "repeat": 0
+ },
+ {
+  "pid": "p03",
+  "status": 200,
+  "wall_s": 53.86,
+  "n_chunks": 41,
+  "ranking_method": "dense",
+  "dense_order": [
+   40,
+   1,
+   4,
+   0,
+   16,
+   37,
+   17,
+   39,
+   19,
+   2,
+   5,
+   6,
+   3,
+   23,
+   38,
+   20,
+   9,
+   18,
+   14,
+   24,
+   15,
+   32,
+   26,
+   8,
+   12,
+   13,
+   7,
+   10,
+   28,
+   25,
+   21,
+   11,
+   33,
+   30,
+   29,
+   22,
+   34,
+   35,
+   27,
+   31,
+   36
+  ],
+  "dense_scores": {
+   "40": 0.7295,
+   "1": 0.727,
+   "4": 0.7227,
+   "0": 0.7175,
+   "16": 0.7137,
+   "37": 0.7105,
+   "17": 0.7078,
+   "39": 0.7051,
+   "19": 0.7036,
+   "2": 0.7023,
+   "5": 0.7021,
+   "6": 0.6985,
+   "3": 0.6938,
+   "23": 0.6922,
+   "38": 0.6824,
+   "20": 0.6778,
+   "9": 0.6756,
+   "18": 0.6735,
+   "14": 0.6729,
+   "24": 0.671,
+   "15": 0.6677,
+   "32": 0.6668,
+   "26": 0.6591,
+   "8": 0.659,
+   "12": 0.6575,
+   "13": 0.6534,
+   "7": 0.6492,
+   "10": 0.6463,
+   "28": 0.6437,
+   "25": 0.6412,
+   "21": 0.6406,
+   "11": 0.6213,
+   "33": 0.6182,
+   "30": 0.6179,
+   "29": 0.6076,
+   "22": 0.6074,
+   "34": 0.5995,
+   "35": 0.5968,
+   "27": 0.5942,
+   "31": 0.5697,
+   "36": 0.5578
+  },
+  "lexical_order": [
+   40,
+   21,
+   28,
+   6,
+   18,
+   16,
+   17,
+   24,
+   10,
+   3,
+   34,
+   0,
+   29,
+   8,
+   20,
+   25,
+   12,
+   23,
+   30,
+   22,
+   26,
+   39,
+   1,
+   2,
+   37,
+   32,
+   4,
+   14,
+   5,
+   13,
+   15,
+   31,
+   11,
+   19,
+   38,
+   9,
+   33,
+   27,
+   7,
+   35,
+   36
+  ],
+  "score": 78,
+  "components": {
+   "relevance": 21,
+   "structure": 23,
+   "evidence": 19,
+   "credibility": 9,
+   "coverage": 6
+  },
+  "score_partial": false,
+  "verdict_pred": true,
+  "best_pred": 0,
+  "missing_subtopics": [
+   "Product sourcing",
+   "Shipping and logistics setup",
+   "Digital marketing basics",
+   "Customer service setup"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.1-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.16,
+   "embed": 2.61,
+   "llm": 51.09,
+   "total": 53.86
+  },
+  "errors": [],
+  "repeat": 1
+ },
+ {
+  "pid": "p05",
+  "status": 200,
+  "wall_s": 15.02,
+  "n_chunks": 18,
+  "ranking_method": "dense",
+  "dense_order": [
+   1,
+   0,
+   13,
+   2,
+   16,
+   9,
+   3,
+   4,
+   11,
+   14,
+   12,
+   10,
+   5,
+   15,
+   6,
+   7,
+   8,
+   17
+  ],
+  "dense_scores": {
+   "1": 0.7552,
+   "0": 0.7518,
+   "13": 0.7374,
+   "2": 0.7354,
+   "16": 0.7231,
+   "9": 0.7226,
+   "3": 0.7166,
+   "4": 0.7149,
+   "11": 0.7069,
+   "14": 0.7032,
+   "12": 0.7022,
+   "10": 0.7021,
+   "5": 0.6764,
+   "15": 0.676,
+   "6": 0.658,
+   "7": 0.6554,
+   "8": 0.6416,
+   "17": 0.5865
+  },
+  "lexical_order": [
+   16,
+   1,
+   3,
+   4,
+   13,
+   12,
+   0,
+   9,
+   2,
+   7,
+   6,
+   10,
+   11,
+   5,
+   14,
+   15,
+   17,
+   8
+  ],
+  "score": 82,
+  "components": {
+   "relevance": 23,
+   "structure": 24,
+   "evidence": 7,
+   "credibility": 15,
+   "coverage": 13
+  },
+  "score_partial": false,
+  "verdict_pred": true,
+  "best_pred": 1,
+  "missing_subtopics": [
+   "Signs your team needs Agile"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [
+    "When to use Agile vs Waterfall"
+   ],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.5-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.65,
+   "embed": 2.03,
+   "llm": 12.34,
+   "total": 15.02
+  },
+  "errors": [],
+  "repeat": 1
+ },
+ {
+  "pid": "p07",
+  "status": 200,
+  "wall_s": 10.8,
+  "n_chunks": 6,
+  "ranking_method": "dense",
+  "dense_order": [
+   2,
+   1,
+   3,
+   0,
+   4,
+   5
+  ],
+  "dense_scores": {
+   "2": 0.7035,
+   "1": 0.6955,
+   "3": 0.6812,
+   "0": 0.6523,
+   "4": 0.6481,
+   "5": 0.6383
+  },
+  "lexical_order": [
+   0,
+   1,
+   4,
+   5,
+   3,
+   2
+  ],
+  "score": 50,
+  "components": {
+   "relevance": 15,
+   "structure": 17,
+   "evidence": 3,
+   "credibility": 8,
+   "coverage": 7
+  },
+  "score_partial": false,
+  "verdict_pred": true,
+  "best_pred": 1,
+  "missing_subtopics": [
+   "Supervised vs unsupervised learning",
+   "Prerequisite mathematics and programming"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.5-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.07,
+   "embed": 1.61,
+   "llm": 9.11,
+   "total": 10.8
+  },
+  "errors": [],
+  "repeat": 1
+ },
+ {
+  "pid": "p09",
+  "status": 200,
+  "wall_s": 9.4,
+  "n_chunks": 5,
+  "ranking_method": "dense",
+  "dense_order": [
+   0,
+   4,
+   2,
+   1,
+   3
+  ],
+  "dense_scores": {
+   "0": 0.6889,
+   "4": 0.6759,
+   "2": 0.6744,
+   "1": 0.6486,
+   "3": 0.6472
+  },
+  "lexical_order": [
+   4,
+   0,
+   1,
+   3,
+   2
+  ],
+  "score": 51,
+  "components": {
+   "relevance": 14,
+   "structure": 15,
+   "evidence": 13,
+   "credibility": 5,
+   "coverage": 4
+  },
+  "score_partial": false,
+  "verdict_pred": true,
+  "best_pred": 1,
+  "missing_subtopics": [
+   "API rate limits",
+   "Authentication methods",
+   "Supported programming languages",
+   "Latency and performance metrics",
+   "Model token limits",
+   "Fine-tuning capabilities"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.1-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.16,
+   "embed": 1.17,
+   "llm": 8.08,
+   "total": 9.4
+  },
+  "errors": [],
+  "repeat": 1
+ },
+ {
+  "pid": "p10",
+  "status": 200,
+  "wall_s": 15.14,
+  "n_chunks": 4,
+  "ranking_method": "dense",
+  "dense_order": [
+   0,
+   3,
+   1,
+   2
+  ],
+  "dense_scores": {
+   "0": 0.6721,
+   "3": 0.6292,
+   "1": 0.6213,
+   "2": 0.6042
+  },
+  "lexical_order": [
+   3,
+   0,
+   1,
+   2
+  ],
+  "score": 39,
+  "components": {
+   "relevance": 4,
+   "structure": 13,
+   "evidence": 13,
+   "credibility": 4,
+   "coverage": 5
+  },
+  "score_partial": false,
+  "verdict_pred": false,
+  "best_pred": 0,
+  "missing_subtopics": [
+   "Model Garden",
+   "Vertex AI Workbench",
+   "Custom model training",
+   "MLOps and pipelines"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [
+    "Vertex AI platform overview"
+   ],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.5-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.38,
+   "embed": 1.06,
+   "llm": 13.7,
+   "total": 15.14
+  },
+  "errors": [],
+  "repeat": 1
+ },
+ {
+  "pid": "p12",
+  "status": 200,
+  "wall_s": 17.98,
+  "n_chunks": 9,
+  "ranking_method": "dense",
+  "dense_order": [
+   0,
+   1,
+   3,
+   7,
+   2,
+   5,
+   6,
+   4,
+   8
+  ],
+  "dense_scores": {
+   "0": 0.7446,
+   "1": 0.7385,
+   "3": 0.6984,
+   "7": 0.696,
+   "2": 0.6834,
+   "5": 0.6577,
+   "6": 0.6547,
+   "4": 0.6531,
+   "8": 0.5261
+  },
+  "lexical_order": [
+   0,
+   4,
+   1,
+   7,
+   3,
+   6,
+   2,
+   5,
+   8
+  ],
+  "score": 69,
+  "components": {
+   "relevance": 21,
+   "structure": 22,
+   "evidence": 12,
+   "credibility": 10,
+   "coverage": 4
+  },
+  "score_partial": false,
+  "verdict_pred": true,
+  "best_pred": 0,
+  "missing_subtopics": [
+   "API and SDK integration",
+   "Regional data residency options",
+   "Event-driven triggers",
+   "Object versioning",
+   "Bucket policies and IAM integration"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.1-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.18,
+   "embed": 8.3,
+   "llm": 9.49,
+   "total": 17.98
+  },
+  "errors": [],
+  "repeat": 1
+ },
+ {
+  "pid": "p13",
+  "status": 200,
+  "wall_s": 13.78,
+  "n_chunks": 2,
+  "ranking_method": "dense",
+  "dense_order": [
+   0,
+   1
+  ],
+  "dense_scores": {
+   "0": 0.7181,
+   "1": 0.6898
+  },
+  "lexical_order": [
+   0,
+   1
+  ],
+  "score": 68,
+  "components": {
+   "relevance": 16,
+   "structure": 21,
+   "evidence": 16,
+   "credibility": 7,
+   "coverage": 8
+  },
+  "score_partial": false,
+  "verdict_pred": true,
+  "best_pred": 0,
+  "missing_subtopics": [
+   "Inventory management",
+   "Order fulfillment",
+   "Analytics and reporting"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.5-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.36,
+   "embed": 1.13,
+   "llm": 12.29,
+   "total": 13.78
+  },
+  "errors": [],
+  "repeat": 1
+ },
+ {
+  "pid": "p14",
+  "status": 200,
+  "wall_s": 12.04,
+  "n_chunks": 7,
+  "ranking_method": "dense",
+  "dense_order": [
+   0,
+   2,
+   5,
+   4,
+   3,
+   1,
+   6
+  ],
+  "dense_scores": {
+   "0": 0.6976,
+   "2": 0.6945,
+   "5": 0.6716,
+   "4": 0.6696,
+   "3": 0.662,
+   "1": 0.641,
+   "6": 0.641
+  },
+  "lexical_order": [
+   6,
+   3,
+   1,
+   0,
+   4,
+   5,
+   2
+  ],
+  "score": 60,
+  "components": {
+   "relevance": 15,
+   "structure": 13,
+   "evidence": 17,
+   "credibility": 7,
+   "coverage": 8
+  },
+  "score_partial": false,
+  "verdict_pred": true,
+  "best_pred": 0,
+  "missing_subtopics": [
+   "Specific supported payment method types (e.g., digital wallets, bank transfers)",
+   "Payout schedules and bank transfer times",
+   "Integration methods for non-web platforms"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 1,
+   "dropped_subtopics": [
+    "Supported card networks"
+   ],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.1-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.74,
+   "embed": 1.36,
+   "llm": 9.94,
+   "total": 12.04
+  },
+  "errors": [],
+  "repeat": 1
+ },
+ {
+  "pid": "p15",
+  "status": 200,
+  "wall_s": 10.32,
+  "n_chunks": 4,
+  "ranking_method": "dense",
+  "dense_order": [
+   3,
+   1,
+   2,
+   0
+  ],
+  "dense_scores": {
+   "3": 0.7377,
+   "1": 0.702,
+   "2": 0.702,
+   "0": 0.6985
+  },
+  "lexical_order": [
+   3,
+   0,
+   1,
+   2
+  ],
+  "score": 54,
+  "components": {
+   "relevance": 10,
+   "structure": 19,
+   "evidence": 13,
+   "credibility": 9,
+   "coverage": 3
+  },
+  "score_partial": false,
+  "verdict_pred": false,
+  "best_pred": 1,
+  "missing_subtopics": [
+   "Task assignment and tracking",
+   "Project views (Kanban, Gantt, List)",
+   "Collaboration and communication tools",
+   "File sharing and attachments",
+   "Time tracking",
+   "Integration with third-party apps"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.1-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.14,
+   "embed": 1.16,
+   "llm": 9.02,
+   "total": 10.32
+  },
+  "errors": [],
+  "repeat": 1
+ },
+ {
+  "pid": "p16",
+  "status": 200,
+  "wall_s": 4.74,
+  "n_chunks": 27,
+  "ranking_method": "dense",
+  "dense_order": [
+   8,
+   9,
+   0,
+   24,
+   1,
+   14,
+   10,
+   25,
+   15,
+   3,
+   5,
+   22,
+   20,
+   26,
+   4,
+   23,
+   17,
+   18,
+   21,
+   16,
+   11,
+   12,
+   7,
+   19,
+   13,
+   2,
+   6
+  ],
+  "dense_scores": {
+   "8": 0.7645,
+   "9": 0.7182,
+   "0": 0.7042,
+   "24": 0.7001,
+   "1": 0.6992,
+   "14": 0.6953,
+   "10": 0.695,
+   "25": 0.6898,
+   "15": 0.6885,
+   "3": 0.6885,
+   "5": 0.6869,
+   "22": 0.6855,
+   "20": 0.6848,
+   "26": 0.6839,
+   "4": 0.6817,
+   "23": 0.6808,
+   "17": 0.6777,
+   "18": 0.6753,
+   "21": 0.6741,
+   "16": 0.6711,
+   "11": 0.6701,
+   "12": 0.6699,
+   "7": 0.6629,
+   "19": 0.6605,
+   "13": 0.6587,
+   "2": 0.6558,
+   "6": 0.6288
+  },
+  "lexical_order": [
+   8,
+   17,
+   25,
+   24,
+   10,
+   23,
+   21,
+   20,
+   7,
+   15,
+   9,
+   5,
+   22,
+   26,
+   19,
+   12,
+   11,
+   14,
+   1,
+   4,
+   18,
+   0,
+   3,
+   2,
+   13,
+   16,
+   6
+  ],
+  "score": 77,
+  "components": {
+   "relevance": 21,
+   "structure": 25,
+   "evidence": 15,
+   "credibility": 8,
+   "coverage": 8
+  },
+  "score_partial": false,
+  "verdict_pred": true,
+  "best_pred": 8,
+  "missing_subtopics": [
+   "Code completion and inline suggestions",
+   "Chat and natural language prompting",
+   "Generating unit tests"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.5-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.29,
+   "embed": 2.09,
+   "llm": 2.36,
+   "total": 4.74
+  },
+  "errors": [],
+  "repeat": 1
+ },
+ {
+  "pid": "p17",
+  "status": 200,
+  "wall_s": 22.44,
+  "n_chunks": 21,
+  "ranking_method": "dense",
+  "dense_order": [
+   0,
+   1,
+   3,
+   2,
+   17,
+   7,
+   18,
+   16,
+   10,
+   9,
+   8,
+   4,
+   13,
+   6,
+   19,
+   12,
+   11,
+   5,
+   14,
+   15,
+   20
+  ],
+  "dense_scores": {
+   "0": 0.77,
+   "1": 0.7684,
+   "3": 0.759,
+   "2": 0.7505,
+   "17": 0.7028,
+   "7": 0.69,
+   "18": 0.69,
+   "16": 0.6899,
+   "10": 0.6882,
+   "9": 0.6881,
+   "8": 0.6872,
+   "4": 0.6848,
+   "13": 0.6801,
+   "6": 0.6789,
+   "19": 0.675,
+   "12": 0.6666,
+   "11": 0.6622,
+   "5": 0.6596,
+   "14": 0.6573,
+   "15": 0.652,
+   "20": 0.6147
+  },
+  "lexical_order": [
+   2,
+   0,
+   1,
+   8,
+   3,
+   17,
+   11,
+   9,
+   19,
+   10,
+   4,
+   6,
+   13,
+   15,
+   18,
+   7,
+   16,
+   20,
+   12,
+   14,
+   5
+  ],
+  "score": 67,
+  "components": {
+   "relevance": 24,
+   "structure": 14,
+   "evidence": 18,
+   "credibility": 4,
+   "coverage": 7
+  },
+  "score_partial": false,
+  "verdict_pred": true,
+  "best_pred": 0,
+  "missing_subtopics": [
+   "API key billing and usage limits",
+   "How to handle API errors",
+   "Rate limits explained",
+   "Security best practices for API keys"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.1-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 1.11,
+   "embed": 2.26,
+   "llm": 19.07,
+   "total": 22.44
+  },
+  "errors": [],
+  "repeat": 1
+ },
+ {
+  "pid": "p18",
+  "status": 200,
+  "wall_s": 11.34,
+  "n_chunks": 4,
+  "ranking_method": "dense",
+  "dense_order": [
+   0,
+   2,
+   3,
+   1
+  ],
+  "dense_scores": {
+   "0": 0.6915,
+   "2": 0.6744,
+   "3": 0.6671,
+   "1": 0.6619
+  },
+  "lexical_order": [
+   0,
+   2,
+   1,
+   3
+  ],
+  "score": 35,
+  "components": {
+   "relevance": 5,
+   "structure": 15,
+   "evidence": 3,
+   "credibility": 8,
+   "coverage": 4
+  },
+  "score_partial": false,
+  "verdict_pred": false,
+  "best_pred": 0,
+  "missing_subtopics": [
+   "Initial setup and prerequisites",
+   "Setting up a Google Cloud project",
+   "Enabling the API",
+   "Authentication and IAM"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.5-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.33,
+   "embed": 1.13,
+   "llm": 9.88,
+   "total": 11.34
+  },
+  "errors": [],
+  "repeat": 1
+ },
+ {
+  "pid": "p19",
+  "status": 200,
+  "wall_s": 9.4,
+  "n_chunks": 4,
+  "ranking_method": "dense",
+  "dense_order": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "dense_scores": {
+   "0": 0.733,
+   "1": 0.7103,
+   "2": 0.6856,
+   "3": 0.6551
+  },
+  "lexical_order": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "score": 49,
+  "components": {
+   "relevance": 10,
+   "structure": 15,
+   "evidence": 9,
+   "credibility": 11,
+   "coverage": 4
+  },
+  "score_partial": false,
+  "verdict_pred": false,
+  "best_pred": 0,
+  "missing_subtopics": [
+   "WAF dashboard navigation",
+   "Creating a custom WAF rule",
+   "Deploying managed rulesets",
+   "Testing WAF rules",
+   "Editing existing rules",
+   "Deleting WAF rules"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.1-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.07,
+   "embed": 1.07,
+   "llm": 8.26,
+   "total": 9.4
+  },
+  "errors": [],
+  "repeat": 1
+ },
+ {
+  "pid": "p20",
+  "status": 200,
+  "wall_s": 18.35,
+  "n_chunks": 32,
+  "ranking_method": "dense",
+  "dense_order": [
+   26,
+   9,
+   2,
+   21,
+   11,
+   3,
+   0,
+   10,
+   29,
+   25,
+   27,
+   30,
+   14,
+   28,
+   16,
+   19,
+   7,
+   12,
+   5,
+   1,
+   13,
+   6,
+   4,
+   31,
+   8,
+   15,
+   18,
+   20,
+   22,
+   23,
+   24,
+   17
+  ],
+  "dense_scores": {
+   "26": 0.7361,
+   "9": 0.7359,
+   "2": 0.7329,
+   "21": 0.7197,
+   "11": 0.7077,
+   "3": 0.7076,
+   "0": 0.7023,
+   "10": 0.7006,
+   "29": 0.7004,
+   "25": 0.6951,
+   "27": 0.6951,
+   "30": 0.6946,
+   "14": 0.6898,
+   "28": 0.6876,
+   "16": 0.6858,
+   "19": 0.6829,
+   "7": 0.6825,
+   "12": 0.6808,
+   "5": 0.6801,
+   "1": 0.6791,
+   "13": 0.6781,
+   "6": 0.6774,
+   "4": 0.6663,
+   "31": 0.6634,
+   "8": 0.6598,
+   "15": 0.6593,
+   "18": 0.655,
+   "20": 0.6546,
+   "22": 0.6523,
+   "23": 0.6414,
+   "24": 0.6373,
+   "17": 0.6293
+  },
+  "lexical_order": [
+   13,
+   1,
+   25,
+   4,
+   3,
+   6,
+   28,
+   21,
+   9,
+   12,
+   26,
+   0,
+   2,
+   29,
+   19,
+   10,
+   11,
+   18,
+   20,
+   7,
+   5,
+   30,
+   14,
+   31,
+   8,
+   22,
+   15,
+   27,
+   17,
+   24,
+   23,
+   16
+  ],
+  "score": 70,
+  "components": {
+   "relevance": 22,
+   "structure": 17,
+   "evidence": 14,
+   "credibility": 9,
+   "coverage": 8
+  },
+  "score_partial": false,
+  "verdict_pred": true,
+  "best_pred": 9,
+  "missing_subtopics": [
+   "Deleting buckets",
+   "Renaming buckets",
+   "Setting up bucket notifications"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [
+    "Monitoring storage usage"
+   ],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.1-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.11,
+   "embed": 2.38,
+   "llm": 15.86,
+   "total": 18.35
+  },
+  "errors": [],
+  "repeat": 1
+ },
+ {
+  "pid": "p21",
+  "status": 200,
+  "wall_s": 12.59,
+  "n_chunks": 1,
+  "ranking_method": "dense",
+  "dense_order": [
+   0
+  ],
+  "dense_scores": {
+   "0": 0.7406
+  },
+  "lexical_order": [
+   0
+  ],
+  "score": 33,
+  "components": {
+   "relevance": 10,
+   "structure": 13,
+   "evidence": 4,
+   "credibility": 2,
+   "coverage": 4
+  },
+  "score_partial": false,
+  "verdict_pred": false,
+  "best_pred": 0,
+  "missing_subtopics": [
+   "Selecting and installing a theme",
+   "Adding products to the catalog",
+   "Configuring payment gateways",
+   "Setting up shipping rates",
+   "Customizing the theme editor",
+   "Configuring store settings and taxes"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.1-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.03,
+   "embed": 1.06,
+   "llm": 11.49,
+   "total": 12.59
+  },
+  "errors": [],
+  "repeat": 1
+ },
+ {
+  "pid": "p22",
+  "status": 200,
+  "wall_s": 15.74,
+  "n_chunks": 1,
+  "ranking_method": "dense",
+  "dense_order": [
+   0
+  ],
+  "dense_scores": {
+   "0": 0.6839
+  },
+  "lexical_order": [
+   0
+  ],
+  "score": 21,
+  "components": {
+   "relevance": 4,
+   "structure": 6,
+   "evidence": 5,
+   "credibility": 4,
+   "coverage": 2
+  },
+  "score_partial": false,
+  "verdict_pred": false,
+  "best_pred": 0,
+  "missing_subtopics": [
+   "Prerequisites and account setup",
+   "Creating a Checkout Session via API",
+   "Redirecting users to Stripe Checkout",
+   "Handling fulfillment and webhooks",
+   "Testing the integration"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.5-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.09,
+   "embed": 1.04,
+   "llm": 14.62,
+   "total": 15.74
+  },
+  "errors": [],
+  "repeat": 1
+ },
+ {
+  "pid": "p24",
+  "status": 200,
+  "wall_s": 14.48,
+  "n_chunks": 5,
+  "ranking_method": "dense",
+  "dense_order": [
+   0,
+   1,
+   3,
+   2,
+   4
+  ],
+  "dense_scores": {
+   "0": 0.6996,
+   "1": 0.6886,
+   "3": 0.6696,
+   "2": 0.6452,
+   "4": 0.6231
+  },
+  "lexical_order": [
+   2,
+   3,
+   0,
+   1,
+   4
+  ],
+  "score": 35,
+  "components": {
+   "relevance": 5,
+   "structure": 19,
+   "evidence": 4,
+   "credibility": 4,
+   "coverage": 3
+  },
+  "score_partial": false,
+  "verdict_pred": false,
+  "best_pred": 0,
+  "missing_subtopics": [
+   "Creating a new repository",
+   "Cloning a repository",
+   "Committing changes",
+   "Pushing to GitHub",
+   "Branching and merging",
+   "Managing repository settings"
+  ],
+  "analysis_info": {
+   "first_try_valid": true,
+   "attempts": 1,
+   "partial": false,
+   "dropped_claims": 0,
+   "dropped_subtopics": [],
+   "best_passage_fallback": false
+  },
+  "models": {
+   "llm": "gemini-3.1-flash-lite",
+   "embedding": "gemini-embedding-001"
+  },
+  "timings": {
+   "fetch": 0.0,
+   "extract": 0.1,
+   "embed": 1.24,
+   "llm": 13.15,
+   "total": 14.48
+  },
+  "errors": [],
+  "repeat": 1
+ }
+]

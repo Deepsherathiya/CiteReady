@@ -1,0 +1,118 @@
+{
+ "meta": {
+  "run": "20261215-222423-baseline",
+  "repeat": 2,
+  "skip_llm": false,
+  "embed_model": "gemini-embedding-001",
+  "llm_model": "gemini-3.5-flash-lite",
+  "fallback_model": "gemini-3.1-flash-lite",
+  "pages": [
+   "p03",
+   "p05",
+   "p07",
+   "p09",
+   "p10",
+   "p12",
+   "p13",
+   "p14",
+   "p15",
+   "p16",
+   "p17",
+   "p18",
+   "p19",
+   "p20",
+   "p21",
+   "p22",
+   "p24"
+  ]
+ },
+ "metrics": {
+  "pages_run": 17,
+  "pages_labelled": 0,
+  "verdict": {
+   "n": 0,
+   "accuracy": null,
+   "tp": 0,
+   "tn": 0,
+   "fp": 0,
+   "fn": 0
+  },
+  "lexical": {
+   "hit@1": {
+    "n": 0,
+    "hits": 0,
+    "rate": null
+   },
+   "hit@3": {
+    "n": 0,
+    "hits": 0,
+    "rate": null
+   },
+   "mrr": null
+  },
+  "llm_best_passage": {
+   "n": 0,
+   "agree": 0,
+   "rate": null
+  },
+  "schema": {
+   "n": 16,
+   "first_try_valid": 16,
+   "rate": 1.0,
+   "partial": 0,
+   "quotes_dropped": 0,
+   "subtopics_dropped": 1
+  },
+  "llm_models": {
+   "gemini-3.1-flash-lite": 6,
+   "gemini-3.5-flash-lite": 10
+  },
+  "fallback_used": 6,
+  "subtopics": {
+   "n": 0,
+   "useful": 0,
+   "precision": null,
+   "suggested": 61,
+   "judged": 0
+  },
+  "latency": {
+   "total": {
+    "n": 17,
+    "median": 15.99,
+    "p90": 45.18,
+    "max": 52.5
+   },
+   "embed": {
+    "n": 17,
+    "median": 1.17,
+    "p90": 2.55,
+    "max": 2.7
+   },
+   "llm": {
+    "n": 17,
+    "median": 13.93,
+    "p90": 43.07,
+    "max": 51.26
+   }
+  },
+  "calibration": {
+   "current": {
+    "floor": 0.6,
+    "ceil": 0.8,
+    "strong_match": 0.72
+   },
+   "best_vs_others_auc": null,
+   "strong_match_suggested": null,
+   "top_cosine_answering_pages": [],
+   "top_cosine_non_answering_pages": [],
+   "top_cosine_verdict_cutoff": null,
+   "top_cosine_verdict_auc": null
+  },
+  "variance": {
+   "pages": 17,
+   "score_range_median": 2,
+   "score_range_max": 12,
+   "verdict_flips": 1
+  }
+ }
+}
