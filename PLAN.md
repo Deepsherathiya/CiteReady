@@ -344,7 +344,8 @@ Settle these in Phase 0. A few of them change how later phases are built.
 
 - [x] **Vercel serves every project file as static by default** (core/*.py, PLAN.md, tests). Move the four front-end files + examples into a `public/` output folder, or set `outputDirectory`, so only they are public
 - [x] Check the bundle size is well under 500 MB uncompressed (no PyTorch, no sentence-transformers)
-- [ ] Per-IP rate limit (5 audits/hour) → `429`: Firewall rule **staged**, waiting for your approval to publish
+- [x] Per-IP rate limit (5 audits/hour) → `429`: Vercel Firewall rule "Audit rate limit" (POST /api/audit, fixed window, key = IP), published with your approval. Verified live: requests 1–5 pass, 6–7 get 429; health, pages and DOCX stay at 200
+- [x] The Firewall's 429 body isn't our error format, so the front end now maps HTTP 429 itself to "Too many audits for now" (no Try again button: retrying won't help for an hour)
 - [x] Run 2–3 audits on good showcase pages; save the JSON to `/examples`; wire up the example cards
 - [x] Examples load with no API call at all (static JSON from the CDN), so they work when the quota is used up
 - [x] Test on the live URL: health, 3 audits, DOCX download, SSRF block, oversize page, JS-only page
@@ -402,7 +403,7 @@ Settle these in Phase 0. A few of them change how later phases are built.
 | 2 | 6. Scoring + API | ☑ (thresholds provisional) |
 | 3 | 7. UI | ☑ |
 | 3 | 7b. DOCX report | ☑ |
-| 3 | 8. Deploy | ☑ (rate limit staged) |
+| 3 | 8. Deploy | ☑ |
 | 3 | 9. Eval + README | ☐ |
 
 **Critical path:** 0 → 1 → 3 → 4 → 5 → 6 → 7 → 8. Phase 2 can run alongside Phase 1, and Phase 7b alongside Phase 7 once the response model exists. Eval labelling starts on Day 1 and runs alongside the build.

@@ -47,7 +47,7 @@ const ERROR_TITLES = {
   fetch_failed: "The page couldn't be fetched", rate_limited: "Too many audits for now", internal_error: "Something went wrong",
   network: "Couldn't reach the audit service",
 };
-const RETRYABLE = new Set(["timeout", "fetch_failed", "internal_error", "network", "rate_limited", "http_error"]);
+const RETRYABLE = new Set(["timeout", "fetch_failed", "internal_error", "network", "http_error"]);  // not rate_limited: retrying won't help for an hour
 
 // ------------------------------------------------------------ theme
 
@@ -106,7 +106,10 @@ async function runAudit(event) {
     if ((res.ok || res.status === 503) && body && body.score) {
       render(body);  // a 503 still carries a partial audit; render() shows what was missing
     } else {
-      const err = (body && body.error) || { code: res.status === 429 ? "rate_limited" : "internal_error", message: `The server answered with HTTP ${res.status}.` };
+      // A 429 comes from the Vercel Firewall rule, not our API, so its body has no code we know.
+      const err = res.status === 429
+        ? { code: "rate_limited", message: "You've run 5 audits in the last hour, the limit that keeps this free demo within its AI quota. Try again later, or open one of the example reports below." }
+        : (body && body.error) || { code: "internal_error", message: `The server answered with HTTP ${res.status}.` };
       show("landing");
       // every other error is about the page at that URL, so put the cursor back there to edit it
       const serviceProblem = ["rate_limited", "internal_error", "network"].includes(err.code);
