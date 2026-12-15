@@ -31,9 +31,10 @@ Settle these in Phase 0. A few of them change how later phases are built.
 - [x] `git init`, `.gitignore` (venv, `.env`, `__pycache__`, `.vercel`)
 - [x] Python venv; `requirements.txt` with `fastapi`, `httpx`, `trafilatura`, `beautifulsoup4`, `numpy`, `pydantic>=2`, `python-docx`, `google-genai` (or REST via httpx)
 - [ ] Create a Gemini API key; store it in `.env` locally and in Vercel env vars (never committed)
-- [ ] Confirm current model names: Flash-tier LLM + embedding model; note free-tier RPM/RPD and embedding batch size
-- [ ] Check that structured output (JSON schema) works on the chosen model with a tiny test call
-- [ ] Check that task types (`RETRIEVAL_QUERY` / `RETRIEVAL_DOCUMENT`) are supported by the embedding model
+- [x] Confirm current model names: **`gemini-3.5-flash-lite`** (LLM; 2.5-flash is closed to new keys, 3.7/3.8-flash returned 503s) + **`gemini-embedding-001`** (3072-dim)
+- [ ] Note free-tier RPM/RPD and embedding batch size (AI Studio → rate limits page)
+- [x] Check that structured output (JSON schema) works on the chosen model with a tiny test call
+- [x] Check that task types (`RETRIEVAL_QUERY` / `RETRIEVAL_DOCUMENT`) are supported by the embedding model
 - [x] Create the flat file structure from PRD §3 (empty modules with docstrings)
 - [x] `api/index.py` with FastAPI app + `GET /api/health` → `{ "ok": true }`
 - [x] `vercel.json`: Python runtime, rewrites for `/api/*`, `maxDuration`
@@ -130,7 +131,7 @@ Settle these in Phase 0. A few of them change how later phases are built.
 - [ ] Keyword coverage: query key terms (stopwords removed, lowercased, simple stemming optional) found in the top passage and in the whole page
 - [ ] Lexical-overlap ranking function (for the Phase 9 ablation)
 - [ ] Unit test cosine on known vectors; sanity-check rankings on 2 real pages
-- [ ] Log raw top-k scores across eval pages (input for calibrating the threshold)
+- [ ] Log raw top-k scores across eval pages (input for calibrating the threshold). Note: in the Phase 0 check an unrelated passage still scored 0.59 (relevant one 0.80), so raw cosine has a high floor and a guessed threshold would be wrong
 
 **Done when:** for 2 hand-checked pages the obvious best passage ranks in the top 3.
 **Explain-check:** What does cosine similarity measure? Why dense over BM25/SPLADE for one page?
