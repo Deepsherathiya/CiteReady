@@ -184,11 +184,17 @@ def test_rejects_large_declared_size():
 
 def test_rejects_large_streamed_body_without_content_length():
     def handler(request):
-        chunks = iter([b"x" * (1024 * 1024)] * 3)  # 3 MB, chunked, no Content-Length
+        chunks = iter([b"x" * (1024 * 1024)] * (F.MAX_BYTES // (1024 * 1024) + 1))  # chunked, no Content-Length
         return httpx.Response(200, headers={"content-type": "text/html"}, content=chunks)
 
     with pytest.raises(PageTooLarge):
         F.fetch("https://site.test/", resolver=PUBLIC_DNS, transport=transport(handler))
+
+
+def test_accepts_page_between_old_and_new_cap():
+    body = b"<html><body>" + b"<div class='x'>word</div>" * (3 * 1024 * 1024 // 25) + b"</body></html>"
+    r = F.fetch("https://site.test/", resolver=PUBLIC_DNS, transport=transport(lambda req: html_response(body)))
+    assert 2 * 1024 * 1024 < r.size_bytes <= F.MAX_BYTES
 
 
 def test_http_error_status_is_fetch_failure():

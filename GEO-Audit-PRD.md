@@ -45,7 +45,7 @@ Given a **URL** and a **target query**, the tool audits how likely the page is t
 
 | Input | Type | Rules |
 |---|---|---|
-| `url` | string | http/https only, public host, ≤ 2 MB HTML |
+| `url` | string | http/https only, public host, ≤ 5 MB HTML (decoded) |
 | `query` | string | 3–200 chars, the question the page should answer |
 
 | Output | Description |
@@ -128,7 +128,7 @@ JSON response → frontend renders results + report
 
 ### 4.1 Fetch
 - Allow only `http`/`https`. Resolve hostname; **reject private, loopback, link-local and metadata IPs** (SSRF guard — re-check after redirects).
-- Timeout 10 s, max 5 redirects, max 2 MB body, `text/html` only.
+- Timeout 10 s, max 5 redirects, max 5 MB decoded body, `text/html` only. *(Raised from 2 MB: real marketing pages such as razorpay.com are ~3 MB, mostly CSS-framework attributes.)*
 - Send a clear User-Agent (e.g. `CiteCheck-Audit/1.0`).
 
 ### 4.2 Extract
@@ -396,7 +396,7 @@ Built with python-docx from the audit JSON:
 | SSRF (fetching internal addresses) | Scheme allowlist, DNS resolve + block private/loopback/link-local/metadata ranges, re-check after redirects |
 | Prompt injection inside the page | Content delimited as data; system prompt says ignore embedded instructions; score computed from components, not taken from the LLM; quotes verified against chunks |
 | Quota abuse | Per-IP rate limit (e.g. 5 audits/hour). Use Vercel Firewall rate-limit rules if available on Hobby; otherwise Upstash Redis free tier — confirm at build time |
-| Huge pages | 2 MB cap, 60-chunk cap |
+| Huge pages | 5 MB decoded cap, 60-chunk cap |
 | LLM down / quota hit | Return rules + relevance + partial score with `errors`; example reports still work |
 | Slow sites | 10 s fetch timeout; whole request well under Vercel's function duration limit |
 

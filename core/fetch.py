@@ -33,7 +33,10 @@ from core.errors import BlockedHost, FetchFailed, InvalidInput, PageTooLarge, Un
 USER_AGENT = "CiteReady-Audit/1.0"
 TIMEOUT_S = 10.0  # whole fetch, all redirects included
 MAX_REDIRECTS = 5
-MAX_BYTES = 2 * 1024 * 1024
+# Cap on *decoded* HTML (after gzip/brotli), so a small compressed download can't unpack into
+# gigabytes. PRD said 2 MB; raised to 5 MB after razorpay.com (2.9 MB, 60% of it class/style
+# attributes from a CSS framework) was refused. Parsing 2.9 MB takes about 2 s locally.
+MAX_BYTES = 5 * 1024 * 1024
 MAX_URL_LEN = 2048
 QUERY_MIN, QUERY_MAX = 3, 200
 ALLOWED_SCHEMES = {"http", "https"}
@@ -192,7 +195,7 @@ def fetch(
     resolver: Resolver = system_resolver,
     transport: httpx.BaseTransport | None = None,
 ) -> FetchResult:
-    """Fetch one public HTML page under the PRD §4.1 limits. Raises an AuditError subclass on failure."""
+    """Fetch one public HTML page under the PRD §4.1 limits (size cap raised to 5 MB). Raises an AuditError subclass on failure."""
     deadline = time.monotonic() + TIMEOUT_S
     current = url
     redirects: list[str] = []
@@ -248,13 +251,13 @@ def fetch(
 
                 declared = response.headers.get("content-length")
                 if declared and declared.isdigit() and int(declared) > MAX_BYTES:
-                    raise PageTooLarge("The page is larger than the 2 MB limit.")
+                    raise PageTooLarge(f"The page is larger than the {MAX_BYTES // (1024 * 1024)} MB limit.")
 
                 body = bytearray()
                 for chunk in response.iter_bytes():
                     body.extend(chunk)
                     if len(body) > MAX_BYTES:  # don't trust Content-Length: count what arrives
-                        raise PageTooLarge("The page is larger than the 2 MB limit.")
+                        raise PageTooLarge(f"The page is larger than the {MAX_BYTES // (1024 * 1024)} MB limit.")
                     if time.monotonic() > deadline:  # stops slow-drip responses
                         raise FetchFailed("The site took longer than 10 seconds to respond.", code="timeout")
             except httpx.TimeoutException:

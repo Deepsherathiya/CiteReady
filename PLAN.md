@@ -54,7 +54,7 @@ Settle these in Phase 0. A few of them change how later phases are built.
 - [x] Validate input: `url` is http/https only; `query` is 3–200 chars → `400` on failure
 - [x] Resolve hostname → reject private, loopback, link-local, multicast, reserved and metadata IPs (`169.254.169.254`, IPv6 equivalents) → `403`
 - [x] Follow redirects **manually** (max 5) and re-run the SSRF check on every hop
-- [x] 10 s timeout; stream the body and abort past 2 MB → `413`
+- [x] 10 s timeout; stream the body and abort past **5 MB decoded** → `413` (raised from the PRD's 2 MB after razorpay.com, 2.9 MB, was refused)
 - [x] Accept only `text/html` content type
 - [x] Set the User-Agent (gap #6): `CiteReady-Audit/1.0` for now, one constant in `fetch.py`
 - [x] Map network failures → `502`
