@@ -86,22 +86,30 @@ Settle these in Phase 0. A few of them change how later phases are built.
 ### Phase 2 — Rule checks
 **Deliverable:** `core/rules.py` + unit tests on 3 pages.
 
-- [ ] Each rule returns `{id, label, status: pass|warn|fail, detail}`
-- [ ] Title present, 10–60 chars
-- [ ] Meta description present, 50–160 chars
-- [ ] Exactly one H1
-- [ ] Heading hierarchy has no skipped levels
-- [ ] ≥ 1 question-style H2/H3 (ends in `?` or starts with how/what/why/when/which/who/can/does/is/are/should)
-- [ ] FAQ section or `FAQPage` schema
-- [ ] Any JSON-LD present
-- [ ] Author found
-- [ ] Published or updated date found
-- [ ] Specificity: share of chunks with numbers/stats *(depends on Phase 3 chunks — stub it now, wire it after Phase 3)*
-- [ ] ≥ 1 outbound citation in main content
-- [ ] Content depth: word count, banded (e.g. <300 thin / 300–800 / 800–2000 / 2000+)
-- [ ] Decide and document pass vs warn vs fail for each rule
-- [ ] Comment in code: length thresholds are SEO conventions, not GEO research
-- [ ] Unit tests with fixture HTML (save the 3 pages from Phase 1 into `tests/fixtures/`)
+- [x] Each rule returns `{id, label, status: pass|warn|fail, detail}`
+- [x] Title present, 10–60 chars
+- [x] Meta description present, 50–160 chars
+- [x] Exactly one H1
+- [x] Heading hierarchy has no skipped levels
+- [x] ≥ 1 question-style H2/H3 (ends in `?` or starts with how/what/why/when/which/who/can/does/is/are/should)
+- [x] FAQ section or `FAQPage` schema
+- [x] Any JSON-LD present
+- [x] Author found
+- [x] Published or updated date found
+- [x] Specificity: share of passages with a specific figure (bare years and step numbers don't count). Uses paragraphs until Phase 3, `run_rules(page, chunks)` switches to chunks
+- [ ] Wire specificity to real chunks after Phase 3
+- [x] ≥ 1 outbound citation in main content
+- [x] Content depth: word count, banded (e.g. <300 thin / 300–800 / 800–2000 / 2000+)
+- [x] Decide and document pass vs warn vs fail for each rule
+- [x] Comment in code: length thresholds are SEO conventions, not GEO research
+- [x] Unit tests per check + all rules on 3 hand-written fixture pages (`article`, `bare`, `product`)
+
+**Status policy (decided while building):**
+- **fail:** a basic signal is missing entirely (no title, H1, JSON-LD, author, date; under 150 words; under 20% of passages with figures)
+- **warn:** present but off-convention, *guessed from text* (heuristic author/date), or a GEO opportunity (no question headings, no FAQ, no outbound links, multiple H1s)
+- Multiple H1s are **warn**, not fail: valid HTML5, and often mobile/desktop copies of one banner (razorpay.com)
+- Auxiliary words (do/is/can…) count as a question only with a `?`: MDN's "Do not share with others" was a false positive
+- Each rule also returns `value` (count/ratio/length) for scoring in Phase 6; `summarize()` gives the compact form for the LLM prompt
 
 **Done when:** tests pass offline against saved fixtures.
 **Explain-check:** Why run deterministic rules before the LLM? (Cheap, testable, repeatable, and they can't be prompt-injected.)
@@ -285,7 +293,7 @@ Settle these in Phase 0. A few of them change how later phases are built.
 |---|---|---|
 | 1 | 0. Setup | ☐ |
 | 1 | 1. Fetch + extract | ☑ |
-| 1 | 2. Rules | ☐ |
+| 1 | 2. Rules | ☑ |
 | 2 | 3. Chunking (+ freeze + label) | ☐ |
 | 2 | 4. Embeddings + ranking | ☐ |
 | 2 | 5. LLM analysis | ☐ |

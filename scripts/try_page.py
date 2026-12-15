@@ -1,4 +1,4 @@
-"""Fetch + extract one or more real URLs and print what came out. Manual check for Phase 1.
+"""Fetch + extract + rule-check one or more real URLs and print what came out. Manual check.
 
 Run:  .venv\\Scripts\\python scripts\\try_page.py https://example.com/article [more urls...]
 Add --save to keep the HTML in tests/fixtures/live/ (git-ignored) for offline experiments.
@@ -10,10 +10,13 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+# Windows consoles default to cp1252, which can't print characters like → or “ ”.
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 from core.errors import AuditError  # noqa: E402
 from core.extract import extract  # noqa: E402
 from core.fetch import fetch  # noqa: E402
+from core.rules import run_rules  # noqa: E402
 
 LIVE = Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "live"
 
@@ -47,6 +50,11 @@ def main(urls: list[str], save: bool):
         print(f"  outbound    : {page.outbound_links} links in main content")
         print(f"  scripts     : {page.script_count} tags, {page.script_bytes:,} inline bytes")
         print(f"  warnings    : {page.warnings}")
+        rules = run_rules(page)
+        counts = {s: sum(r["status"] == s for r in rules) for s in ("pass", "warn", "fail")}
+        print(f"  rules       : {counts['pass']} pass, {counts['warn']} warn, {counts['fail']} fail")
+        for r in rules:
+            print(f"    {r['status'].upper():4}  {r['label'][:42]:42}  {r['detail'][:90]}")
 
 
 if __name__ == "__main__":
