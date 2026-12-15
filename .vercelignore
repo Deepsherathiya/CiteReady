@@ -1,0 +1,9 @@
+.venv
+.env
+__pycache__
+tests
+eval
+scripts
+PLAN.md
+GEO-Audit-PRD.md
+requirements-dev.txt
