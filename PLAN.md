@@ -6,6 +6,26 @@ Source: [GEO-Audit-PRD.md](GEO-Audit-PRD.md) · Target: 3 days · Deploy: Vercel
 
 ---
 
+## ⏸ Waiting on you (before Phase 8 and 9)
+
+Phases 0–7b are built and committed. The rest needs your accounts or your judgement.
+
+**For Phase 8 (deploy), on your laptop:**
+1. Install the Vercel CLI and log in: `npm i -g vercel`, then `vercel login`
+2. In the project folder run `vercel link` (creates the project; don't deploy yet: Phase 8 first moves the public files into their own folder so `core/*.py`, `PLAN.md` and tests aren't served)
+3. In the Vercel dashboard → Project → Settings → Environment Variables, add:
+   `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-3.5-flash-lite`, `GEMINI_EMBED_MODEL=gemini-embedding-001`, `GEMINI_FALLBACK_MODEL=gemini-3.1-flash-lite`
+4. Tell me two things from the dashboard:
+   - the **maximum function duration** on Hobby (Settings → Functions); audits take 9–15 s, up to ~25 s when the fallback model is used
+   - whether **Firewall → Rate limiting** is available on Hobby. If not, create a free **Upstash Redis** database and add `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` to the env vars
+5. Your GitHub repo URL, for the header link (currently `https://github.com/`)
+
+**For Phase 9 (eval):**
+6. `eval/labels.csv`: 20–30 real pages (mix of blogs, product pages, guides), one target query each. Fill `url` and `query` only; I'll generate the chunk lists for labelling
+7. Optional: the free-tier limits of the two Gemini models (AI Studio → rate limits), so the eval run can pace itself
+
+---
+
 ## Before you start: things the PRD leaves open
 
 Settle these in Phase 0. A few of them change how later phases are built.
