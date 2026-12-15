@@ -20,3 +20,6 @@ eval/runs/
 Thumbs.db
 .vscode/
 .idea/
+
+# Real pages saved by scripts/try_page.py --save (third-party HTML, not committed)
+tests/fixtures/live/

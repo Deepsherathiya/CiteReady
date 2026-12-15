@@ -51,24 +51,32 @@ Settle these in Phase 0. A few of them change how later phases are built.
 **Deliverable:** `core/fetch.py`, `core/extract.py`, SSRF guard.
 
 **fetch.py**
-- [ ] Validate input: `url` is http/https only; `query` is 3–200 chars → `400` on failure
-- [ ] Resolve hostname → reject private, loopback, link-local, multicast, reserved and metadata IPs (`169.254.169.254`, IPv6 equivalents) → `403`
-- [ ] Follow redirects **manually** (max 5) and re-run the SSRF check on every hop
-- [ ] 10 s timeout; stream the body and abort past 2 MB → `413`
-- [ ] Accept only `text/html` content type
-- [ ] Set the User-Agent (gap #6)
-- [ ] Map network failures → `502`
-- [ ] Unit tests: `http://127.0.0.1`, `http://localhost`, `http://10.0.0.1`, `http://169.254.169.254`, `ftp://…`, a redirect to a private IP, an oversize body
+- [x] Validate input: `url` is http/https only; `query` is 3–200 chars → `400` on failure
+- [x] Resolve hostname → reject private, loopback, link-local, multicast, reserved and metadata IPs (`169.254.169.254`, IPv6 equivalents) → `403`
+- [x] Follow redirects **manually** (max 5) and re-run the SSRF check on every hop
+- [x] 10 s timeout; stream the body and abort past 2 MB → `413`
+- [x] Accept only `text/html` content type
+- [x] Set the User-Agent (gap #6): `CiteReady-Audit/1.0` for now, one constant in `fetch.py`
+- [x] Map network failures → `502`
+- [x] Unit tests: `http://127.0.0.1`, `http://localhost`, `http://10.0.0.1`, `http://169.254.169.254`, `ftp://…`, a redirect to a private IP, an oversize body
 
 **extract.py**
-- [ ] `title`, meta description, canonical, `lang`
-- [ ] H1–H3 in document order (text + level)
-- [ ] Main text via trafilatura, **with heading markers kept** (e.g. markdown output) for chunking
-- [ ] JSON-LD blocks → list of `@type`s (handle `@graph` and arrays; ignore malformed JSON)
-- [ ] Author + published/updated date (meta tags, `article:*`, JSON-LD)
-- [ ] Outbound link count in main content (different host from page)
-- [ ] JS-rendered detection: main text < 150 words AND large, script-heavy HTML → warning (and `422` if nothing usable)
-- [ ] Test on 3 real pages: a blog, a product page and a JS-heavy SPA
+- [x] `title`, meta description, canonical, `lang`
+- [x] H1–H3 in document order (text + level)
+- [x] Main text via trafilatura, **with heading markers kept** (e.g. markdown output) for chunking
+- [x] JSON-LD blocks → list of `@type`s (handle `@graph` and arrays; ignore malformed JSON)
+- [x] Author + published/updated date (meta tags, `article:*`, JSON-LD)
+- [x] Outbound link count in main content (different host from page)
+- [x] JS-rendered detection: main text < 150 words AND large, script-heavy HTML → warning (and `422` if nothing usable)
+- [x] Test on 3 real pages: a blog, a product page and a JS-heavy SPA
+
+**Added while building (decisions to be able to explain):**
+- [x] **DNS pinning:** connect to the exact IP the guard checked (SNI + cert check still use the real hostname), which closes the DNS-rebinding gap between "check" and "connect"
+- [x] Only ports 80/443; a name with *any* private DNS record is refused; IPv4-mapped / 6to4 / NAT64 IPv6 forms are unwrapped before checking
+- [x] **DOM fallback** for main text when trafilatura keeps the text but drops every heading (seen on stripe.com/payments); `main_source` records which was used
+- [x] **Signal sources:** author/date record where they came from (`jsonld` / `meta` / `rel` / `heuristic`). trafilatura's guesses can be wrong (Stripe: a testimonial name, the copyright year), so Phase 2 should treat `heuristic` as warn, not pass
+- [x] Heading text skips hidden, `aria-hidden` and button content (web.dev H1 had hidden UI text)
+- [x] Fixtures in the repo are hand-written; real pages saved with `scripts/try_page.py --save` go to git-ignored `tests/fixtures/live/`
 
 **Done when:** `extract(fetch(url))` returns a clean dict for 3 real pages and the SSRF tests pass.
 **Explain-check:** What is SSRF, and why re-check after redirects? Why trafilatura plus BeautifulSoup instead of one of them?
@@ -276,7 +284,7 @@ Settle these in Phase 0. A few of them change how later phases are built.
 | Day | Phase | Status |
 |---|---|---|
 | 1 | 0. Setup | ☐ |
-| 1 | 1. Fetch + extract | ☐ |
+| 1 | 1. Fetch + extract | ☑ |
 | 1 | 2. Rules | ☐ |
 | 2 | 3. Chunking (+ freeze + label) | ☐ |
 | 2 | 4. Embeddings + ranking | ☐ |
