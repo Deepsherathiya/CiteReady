@@ -181,7 +181,9 @@ def markdown_to_text(md: str) -> str:
     text = _MD_IMAGE.sub("", md)
     text = _MD_LINK.sub(r"\1", text)
     text = re.sub(r"^\s{0,3}(#{1,6}|[-*+]|\d+[.)]|>)\s+", "", text, flags=re.M)
-    text = re.sub(r"[*_`|]+", " ", text)
+    # emphasis markers sit at word edges (*bold*, _it_); underscores inside words (user_id) stay
+    text = re.sub(r"(?<!\w)[*_]+|[*_]+(?!\w)", " ", text)
+    text = re.sub(r"[`|]+", " ", text)
     return re.sub(r"[ \t]+", " ", text).strip()
 
 

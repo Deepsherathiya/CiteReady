@@ -2,6 +2,7 @@
 
 Run:  .venv\\Scripts\\python scripts\\try_page.py https://example.com/article [more urls...]
 Add --save to keep the HTML in tests/fixtures/live/ (git-ignored) for offline experiments.
+Add --chunks to list every chunk with its heading path and word count.
 """
 
 import re
@@ -13,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 # Windows consoles default to cp1252, which can't print characters like → or “ ”.
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
+from core.chunk import chunk  # noqa: E402
 from core.errors import AuditError  # noqa: E402
 from core.extract import extract  # noqa: E402
 from core.fetch import fetch  # noqa: E402
@@ -21,7 +23,7 @@ from core.rules import run_rules  # noqa: E402
 LIVE = Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "live"
 
 
-def main(urls: list[str], save: bool):
+def main(urls: list[str], save: bool, show_chunks: bool):
     for url in urls:
         print("=" * 80)
         print(url)
@@ -49,8 +51,18 @@ def main(urls: list[str], save: bool):
         print(f"  author/dates: {page.author!r} / published {page.published} / modified {page.modified}   sources: {page.signal_sources}")
         print(f"  outbound    : {page.outbound_links} links in main content")
         print(f"  scripts     : {page.script_count} tags, {page.script_bytes:,} inline bytes")
-        print(f"  warnings    : {page.warnings}")
-        rules = run_rules(page)
+        cr = chunk(page.main_markdown)
+        print(f"  warnings    : {page.warnings + cr.warnings}")
+        wc = sorted(c["word_count"] for c in cr.chunks)
+        print(f"  chunks      : {len(cr.chunks)} (of {cr.total_before_cap}), words min {wc[0]} / median {wc[len(wc) // 2]} / max {wc[-1]}, "
+              f"{sum(c['has_numbers'] for c in cr.chunks)} with figures, {sum(c['heading_is_question'] for c in cr.chunks)} under question headings, "
+              f"{sum(bool(c['merged_paths']) for c in cr.chunks)} merged, {cr.duplicates_removed} repeats dropped")
+        if show_chunks:
+            for c in cr.chunks:
+                path = " > ".join(p[:35] for p in c["heading_path"]) or "(no heading)"
+                flags = ("Q " if c["heading_is_question"] else "") + ("# " if c["has_numbers"] else "") + ("M" if c["merged_paths"] else "")
+                print(f"    {c['id']:>2} {c['word_count']:>4}w {flags:6} {path[:90]}")
+        rules = run_rules(page, cr.chunks)
         counts = {s: sum(r["status"] == s for r in rules) for s in ("pass", "warn", "fail")}
         print(f"  rules       : {counts['pass']} pass, {counts['warn']} warn, {counts['fail']} fail")
         for r in rules:
@@ -58,7 +70,7 @@ def main(urls: list[str], save: bool):
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if a != "--save"]
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if not args:
         sys.exit(__doc__)
-    main(args, save="--save" in sys.argv)
+    main(args, save="--save" in sys.argv, show_chunks="--chunks" in sys.argv)

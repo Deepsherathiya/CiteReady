@@ -97,7 +97,8 @@ Settle these in Phase 0. A few of them change how later phases are built.
 - [x] Author found
 - [x] Published or updated date found
 - [x] Specificity: share of passages with a specific figure (bare years and step numbers don't count). Uses paragraphs until Phase 3, `run_rules(page, chunks)` switches to chunks
-- [ ] Wire specificity to real chunks after Phase 3
+- [x] Wire specificity to real chunks after Phase 3
+- [ ] *(optional)* New rule: question headings with no answer text in the HTML. razorpay.com has 24 FAQ questions inside `<button>`s whose answers only load on click, so AI crawlers can't read them
 - [x] ≥ 1 outbound citation in main content
 - [x] Content depth: word count, banded (e.g. <300 thin / 300–800 / 800–2000 / 2000+)
 - [x] Decide and document pass vs warn vs fail for each rule
@@ -121,16 +122,24 @@ Settle these in Phase 0. A few of them change how later phases are built.
 ### Phase 3 — Chunking
 **Deliverable:** `core/chunk.py` with metadata.
 
-- [ ] Split main content at H2/H3 boundaries → sections
-- [ ] Section > 300 words → split at paragraphs, then sentences, targeting 120–300 words
-- [ ] Section < 40 words → merge with the following section (keep both heading paths)
-- [ ] Cap at 60 chunks; truncate the tail and add a warning
-- [ ] **No overlap**
-- [ ] Metadata per chunk: `id`, `heading_path`, `heading_level`, `heading_is_question`, `position`, `word_count`, `has_numbers`, `has_list`, `text`
-- [ ] Deterministic: same input → same chunks and ids (needed for eval labels)
-- [ ] Wire the Specificity rule from Phase 2 to the chunks
-- [ ] Tests: a long section splits correctly, a tiny section merges, the cap is enforced, a page with no headings still chunks
+- [x] Split main content at H2/H3 boundaries → sections
+- [x] Section > 300 words → split at paragraphs, then sentences, targeting 120–300 words
+- [x] Section < 40 words → merge with the following section (keep both heading paths)
+- [x] Cap at 60 chunks; truncate the tail and add a warning
+- [x] **No overlap**
+- [x] Metadata per chunk: `id`, `heading_path`, `heading_level`, `heading_is_question`, `position`, `word_count`, `has_numbers`, `has_list`, `text`
+- [x] Deterministic: same input → same chunks and ids (needed for eval labels)
+- [x] Wire the Specificity rule from Phase 2 to the chunks
+- [x] Tests: a long section splits correctly, a tiny section merges, the cap is enforced, a page with no headings still chunks
 - [ ] 🔒 **Freeze the chunking rules**, then label `best_passage_chunk_id` for the eval set (gap #2)
+
+**Decisions made while building:**
+- [x] Split at **H1–H3** (not just H2/H3): pages rebuilt by the DOM fallback often use several H1s as section titles (Stripe has 52). H4–H6 stay inside their section
+- [x] Heading path leaves out the page's main H1 (it's the title); the intro chunk keeps it
+- [x] **Exception to the 40-word merge:** a section under a *question* heading with ≥ 15 words stays on its own. Short FAQ answers are the most quotable passages; merging them hid the article fixture's FAQ answer
+- [x] **Exact repeats dropped** (razorpay.com renders the same blocks 2–3 times for different screens); `duplicates_removed` is reported
+- [x] Extra field `merged_paths` lists every heading path in a merged chunk; chunk `text` is plain text (no markdown links), so LLM quotes can be checked against it in Phase 5
+- [x] Fixed in passing: `markdown_to_text` used to split `user_id` into two words
 
 **Done when:** chunk lists look like "how the author structured it" on all fixture pages.
 **Explain-check:** Why heading-based rather than fixed-size or semantic chunking? Why no overlap?
@@ -294,7 +303,7 @@ Settle these in Phase 0. A few of them change how later phases are built.
 | 1 | 0. Setup | ☐ |
 | 1 | 1. Fetch + extract | ☑ |
 | 1 | 2. Rules | ☑ |
-| 2 | 3. Chunking (+ freeze + label) | ☐ |
+| 2 | 3. Chunking (+ freeze + label) | ☑ code · ☐ labels |
 | 2 | 4. Embeddings + ranking | ☐ |
 | 2 | 5. LLM analysis | ☐ |
 | 2 | 6. Scoring + API | ☐ |

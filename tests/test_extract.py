@@ -130,3 +130,8 @@ def test_dom_fallback_restores_headings(monkeypatch):
     assert page.main_source == "dom_fallback"
     assert "## Section 0?" in page.main_markdown
     assert "Menu" not in page.main_markdown and "Copyright" not in page.main_markdown
+
+
+def test_markdown_to_text_keeps_underscores_inside_words():
+    from core.extract import markdown_to_text
+    assert markdown_to_text("Set **user_id** and _note_ in `config`") == "Set user_id and note in config"
