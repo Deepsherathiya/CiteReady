@@ -385,6 +385,21 @@ Settle these in Phase 0. A few of them change how later phases are built.
 - [ ] README: what/why, architecture diagram, live link, screenshots (both themes), stack choices, scoring formulas ("v1 heuristic weights"), eval table with **real numbers only**, sample size, "single annotator" note, limitations, how to run locally
 - [ ] Respect free-tier RPM when running eval (sleep/backoff)
 
+**Built so far (tooling):**
+- [x] `eval/snapshot.py`: each page fetched once into `eval/snapshots/` (git-ignored); `eval/pages.json` keeps its SHA-256 so every run uses the same bytes the labels were made on; an edited URL triggers a re-fetch
+- [x] `eval/label_tool.py` (http://localhost:8790): **blind** labelling, with no scores, ranks or AI verdicts shown; saves straight into `labels.csv` with an anchor (heading path + first words)
+- [x] `eval/run_eval.py`: full pipeline on the snapshots + lexical ranking; `--repeat` for variance, `--skip-llm --embed-model …` for ranking-only model comparisons, `--metrics-only` to recompute. Runs saved (no page text) to `eval/runs/` and committed
+- [x] `eval/metrics.py`: accuracy, hit@k, MRR, nearest-rank percentiles, AUC, Youden-J threshold, precision, spread (unit-tested)
+- [x] Snapshot result: 17 of 24 pages usable. 6 URLs return 404 for any request (moved or renamed), 1 returns 403 (Cloudflare blocks unknown crawlers); confirmed the same without IP pinning, so not a fetcher bug. Bot blocking was not bypassed: the tool identifies itself honestly
+
+**Still to do:**
+- [ ] You: replace the 7 failing URLs (aim for 20+ usable), re-run `eval/snapshot.py`, label every page in the tool
+- [ ] Full run with `--repeat 2` (metrics + run-to-run variance)
+- [ ] Judge each suggested missing subtopic (second tab in the label tool) → precision
+- [ ] Apply calibrated thresholds in `core/score.py`; re-run
+- [ ] Candidate experiments, kept only if the numbers improve: `gemini-embedding-2` vs `-001` (ranking-only run); top 8 vs top 5 passages to the LLM; small ONNX reranker only if dense hit@1 is weak; audit cache (Blob/Upstash)
+- [ ] README: results table from the final run, sample size, single annotator, limitations
+
 **Done when:** README eval table is filled from a real run and linked to the output file.
 **Explain-check:** Point to the run behind every number in the README.
 

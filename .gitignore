@@ -12,8 +12,6 @@ __pycache__/
 # Vercel
 .vercel/
 
-# Eval run outputs (raw runs are kept locally; commit the summary only)
-eval/runs/
 
 # OS / editor
 .DS_Store
@@ -23,3 +21,6 @@ Thumbs.db
 
 # Real pages saved by scripts/try_page.py --save (third-party HTML, not committed)
 tests/fixtures/live/
+
+# Eval page snapshots (third-party HTML, local only; hashes are in eval/pages.json)
+eval/snapshots/
